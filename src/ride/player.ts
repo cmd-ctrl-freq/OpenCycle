@@ -16,9 +16,14 @@ export type RideStatus = 'waiting-spin' | 'riding' | 'paused' | 'reconnecting' |
 export interface RideSample {
   /** workout seconds */
   tS: number;
+  /** wall clock, epoch ms (FIT timestamps) */
+  at: number;
+  /** segment index, for laps */
+  seg: number;
   target?: number;
   powerW?: number;
   cadenceRpm?: number;
+  heartRateBpm?: number;
 }
 
 export interface RideView {
@@ -28,6 +33,7 @@ export interface RideView {
   position?: Position;
   target?: number;
   reading: Reading;
+  heartRateBpm?: number;
   /** 1 = as written. */
   intensity: number;
   message?: string;
@@ -46,7 +52,10 @@ export interface RideSummary {
   /** workout seconds completed */
   elapsedS: number;
   avgPowerW?: number;
+  maxPowerW?: number;
   avgCadence?: number;
+  avgHeartRate?: number;
+  maxHeartRate?: number;
   workKj: number;
   drops: number;
   samples: RideSample[];
@@ -88,6 +97,7 @@ export class WorkoutPlayer {
   private cadSum = 0;
   private cadN = 0;
   private lastSampleS = -1;
+  private heartRate?: () => number | undefined;
 
   constructor(
     private readonly session: TrainerSession,
@@ -129,6 +139,11 @@ export class WorkoutPlayer {
     void this.session.releaseNow();
   }
 
+  /** Attaches (or detaches) a heart rate source; it can change mid-ride. */
+  setHeartRateSource(fn: (() => number | undefined) | undefined): void {
+    this.heartRate = fn;
+  }
+
   adjust(delta: number): void {
     const v = Math.round((this.view.intensity + delta) * 100) / 100;
     this.view.intensity = Math.min(INTENSITY_MAX, Math.max(INTENSITY_MIN, v));
@@ -166,6 +181,8 @@ export class WorkoutPlayer {
     this.view.target = undefined;
     this.session.setTarget(undefined);
     const avg = (sum: number, n: number) => (n ? Math.round((sum / n) * 10) / 10 : undefined);
+    const hr = this.view.samples.map((x) => x.heartRateBpm).filter((x): x is number => x !== undefined);
+    const pw = this.view.samples.map((x) => x.powerW).filter((x): x is number => x !== undefined);
     const summary: RideSummary = {
       workoutId: this.workout.id,
       workoutName: this.workout.name,
@@ -176,7 +193,10 @@ export class WorkoutPlayer {
       intensity: this.view.intensity,
       elapsedS: Math.round(this.view.elapsedS),
       avgPowerW: avg(this.powerSum, this.powerN),
+      maxPowerW: pw.length ? Math.max(...pw) : undefined,
       avgCadence: avg(this.cadSum, this.cadN),
+      avgHeartRate: hr.length ? Math.round(hr.reduce((a, b) => a + b, 0) / hr.length) : undefined,
+      maxHeartRate: hr.length ? Math.max(...hr) : undefined,
       workKj: Math.round(this.workJ / 100) / 10,
       drops: this.session.drops,
       samples: this.view.samples,
@@ -197,6 +217,7 @@ export class WorkoutPlayer {
       last = now;
       const r = this.session.telemetry.current(now);
       this.view.reading = r;
+      this.view.heartRateBpm = this.heartRate?.();
 
       if (this.endRequested) return this.finish('ended', 'Ride ended. Brake released.');
       if (this.session.state === 'lost') return this.finish('failed', 'Lost the trainer connection and could not reconnect.');
@@ -272,7 +293,10 @@ export class WorkoutPlayer {
       const sec = Math.floor(this.view.elapsedS);
       if (sec !== this.lastSampleS) {
         this.lastSampleS = sec;
-        this.view.samples.push({ tS: sec, target: this.view.target, powerW: r.powerW, cadenceRpm: r.cadenceRpm });
+        this.view.samples.push({
+          tS: sec, at: Date.now(), seg: this.view.position.index, target: this.view.target,
+          powerW: r.powerW, cadenceRpm: r.cadenceRpm, heartRateBpm: this.view.heartRateBpm,
+        });
       }
       const cue = [...this.workout.cues].reverse().find((c) => c.atS <= this.view.elapsedS);
       this.view.cue = cue && this.view.elapsedS - cue.atS < CUE_SHOW_S ? cue.text : undefined;

@@ -8,6 +8,8 @@ const SETTINGS_KEY = 'opencycle.settings.v1';
 
 export interface Settings {
   ftpW?: number;
+  /** Interval beeps; on unless turned off. */
+  sounds?: boolean;
 }
 
 interface Store { getItem(k: string): string | null; setItem(k: string, v: string): void }

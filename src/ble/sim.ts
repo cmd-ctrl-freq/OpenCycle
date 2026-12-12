@@ -12,6 +12,7 @@ import { encodeCyclingPowerMeasurement } from '../protocols/cps';
 import { WahooOp } from '../protocols/wahoo';
 import { CycleOpsMode, encodeCycleOpsResponse } from '../protocols/cycleops';
 import { dv } from '../util/bytes';
+import { SimHeartRateStrap } from './simHr';
 
 export interface SimOptions {
   name: string;
@@ -312,12 +313,14 @@ export class SimTrainer implements BleDevice {
 export class SimTransport implements Transport {
   readonly kind = 'sim' as const;
   readonly trainer: SimTrainer;
+  readonly hr: SimHeartRateStrap;
   constructor(opts: Partial<SimOptions> = {}, autoRun = true) {
     this.trainer = new SimTrainer(opts);
+    this.hr = new SimHeartRateStrap(this.trainer);
     if (autoRun) this.trainer.start();
   }
   async isAvailable() { return true; }
-  async requestDevice(_opts: RequestOptions): Promise<BleDevice> {
-    return this.trainer;
+  async requestDevice(opts: RequestOptions): Promise<BleDevice> {
+    return opts.services?.includes(SVC.heartRate) ? this.hr : this.trainer;
   }
 }

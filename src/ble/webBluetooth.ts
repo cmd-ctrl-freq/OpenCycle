@@ -124,8 +124,10 @@ export class WebBluetoothTransport implements Transport {
     }
   }
   async requestDevice(opts: RequestOptions): Promise<BleDevice> {
-    const acceptAll = opts.acceptAllDevices ?? true;
-    const options: RequestDeviceOptions = acceptAll
+    const acceptAll = opts.services?.length ? false : (opts.acceptAllDevices ?? true);
+    const options: RequestDeviceOptions = opts.services?.length
+      ? { filters: [{ services: opts.services }], optionalServices: opts.optionalServices }
+      : acceptAll
       ? { acceptAllDevices: true, optionalServices: opts.optionalServices }
       : {
           filters: (opts.namePrefixes ?? []).map((namePrefix) => ({ namePrefix })),

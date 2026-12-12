@@ -5,6 +5,7 @@ import { ProbePage } from '../pages/ProbePage';
 import { BenchPage } from '../pages/BenchPage';
 import { WorkoutsPage } from '../pages/WorkoutsPage';
 import { RidePage } from '../pages/RidePage';
+import { RidesPage } from '../pages/RidesPage';
 
 function useHashRoute(): string {
   const [route, setRoute] = useState(location.hash.replace(/^#/, '') || '/');
@@ -25,6 +26,7 @@ export function App() {
     case '/probe': page = <ProbePage />; break;
     case '/bench': page = <BenchPage />; break;
     case '/workouts': page = <WorkoutsPage />; break;
+    case '/rides': page = <RidesPage />; break;
     default: page = <Home />;
   }
   return (
@@ -34,6 +36,7 @@ export function App() {
         <nav>
           <a href="#/">Home</a>
           <a href="#/workouts">Workouts</a>
+          <a href="#/rides">Rides</a>
           <a href="#/probe">Probe</a>
           <a href="#/bench">Bench test</a>
         </nav>

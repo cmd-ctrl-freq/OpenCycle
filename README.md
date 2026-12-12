@@ -30,6 +30,7 @@ Web Bluetooth needs Chrome or Edge (desktop or Android) and a secure origin: htt
 - [x] M2 drivers, session/reconnect, command scheduler, **guided bench test** (`#/bench`)
 - [x] M2 result on the real H3: **ERG works** on FTMS and Wahoo, settling in ~3–4 s
 - [x] M3 workouts (.zwo/.erg/.mrc import, built-ins), ERG workout player, ride screen (`#/workouts`, `#/ride/…`)
+- [x] Ride history saved as you ride (IndexedDB, crash-safe), FIT export, heart rate straps, interval sounds
 - [ ] M3 result: first real ride (`docs/testing/tier3.md`)
 
 See `docs/testing/` for the on-bike test protocols.
@@ -43,7 +44,8 @@ src/probe/      Tier 1 probe logic
 src/trainer/    control drivers, command scheduler, telemetry, session with auto-reconnect
 src/bench/      Tier 2 bench test plan, runner and analysis
 src/workout/    workout model, .zwo/.erg/.mrc parsers, timeline maths, built-ins, local library
-src/ride/       workout player: ERG targets, start/resume on cadence, pause/skip/intensity
+src/ride/       workout player, ride history + autosave, interval sounds
+src/export/     FIT activity export
 src/pages/      UI pages
 captures/       JSON captures from real trainers (used as test fixtures)
 ```

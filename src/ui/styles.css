@@ -41,7 +41,7 @@ ol.checklist li { margin-bottom: 0.4rem; }
 .form label { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
 .form label.check { justify-content: flex-start; }
 .form input[type=number] { font: inherit; width: 7rem; padding: 0.4rem; border-radius: 6px; border: 1px solid var(--line); background: #0b0d10; color: var(--text); }
-.big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.5rem 0 1rem; }
+.big { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin: 0.5rem 0 1rem; }
 .big > div { background: #0b0d10; border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem; text-align: center; }
 .big .label { display: block; color: var(--muted); font-size: 0.85rem; }
 .big .value { font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -53,8 +53,7 @@ svg.chart path.power { stroke: var(--accent); }
 button.stop { font-size: 1.1rem; padding: 0.8rem 1.6rem; }
 a.button { display: inline-block; text-decoration: none; font: inherit; padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: #243040; color: var(--text); }
 a.button.primary { background: var(--accent); color: #04121f; border-color: var(--accent); font-weight: 600; }
-.big.four { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 640px) { .big.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .big { grid-template-columns: repeat(2, 1fr); } }
 svg.wchart { display: block; width: 100%; background: #0b0d10; border: 1px solid var(--line); border-radius: 8px; margin: 0.5rem 0; }
 svg.wchart polygon { opacity: 0.85; }
 svg.wchart rect.free { fill: #3a4350; }

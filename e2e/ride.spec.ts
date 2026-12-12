@@ -15,15 +15,46 @@ test('set FTP, import a .zwo, and ride a workout to the end on the simulator', a
   const card = page.getByTestId('workout-card').filter({ hasText: 'Easy spin 20' });
   await card.getByRole('link', { name: 'Ride' }).click();
   await expect(page.getByText('Warm-up: 5:00 80→120 W')).toBeVisible();
+  await page.getByRole('button', { name: 'Connect heart rate (optional)' }).click();
+  await expect(page.getByText(/HR SIM HRM/)).toBeVisible();
   await page.getByRole('button', { name: 'Connect trainer & start' }).click();
   await expect(page.getByTestId('ride-target')).not.toHaveText('free', { timeout: 15_000 });
+  await expect(page.getByTestId('ride-hr')).toHaveText(/^\d+$/);
   await page.getByRole('button', { name: 'Harder' }).click();
   await expect(page.getByTestId('ride-clock')).toContainText('105%');
   await expect(page.getByRole('heading', { name: 'Workout complete' })).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByText(/Average power/)).toBeVisible();
-  const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download ride' }).click();
-  expect((await download).suggestedFilename()).toMatch(/^opencycle-ride-.*\.json$/);
+  await expect(page.getByText(/Average \/ max power/)).toBeVisible();
+  await expect(page.getByText(/Average \/ max heart rate/)).toBeVisible();
+  await expect(page.getByTestId('ride-saved')).toHaveText('Saved to your ride history.');
+  const fit = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download FIT' }).click();
+  const file = await fit;
+  expect(file.suggestedFilename()).toMatch(/^opencycle-\d{4}-\d{2}-\d{2}-\d{4}-easy-spin-20\.fit$/);
+  await file.saveAs(test.info().outputPath('ride.fit'));
+
+  await page.getByRole('link', { name: 'Ride history' }).click();
+  const item = page.getByTestId('ride-item').first();
+  await expect(item).toContainText('Easy spin 20');
+  await expect(item).toContainText('completed');
+  await expect(item).toContainText('bpm avg');
+  await item.getByRole('button', { name: 'Show chart' }).click();
+  await expect(item.locator('svg.wchart')).toBeVisible();
+});
+
+test('a ride survives a page reload: it is already in the history', async ({ page }) => {
+  await page.goto('/?sim=1#/workouts');
+  await page.getByTestId('ftp').fill('200');
+  await page.getByTestId('ftp').blur();
+  await page.goto('/?sim=1&rideScale=10#/ride/builtin%3Aendurance-45');
+  await page.getByRole('button', { name: 'Connect trainer & start' }).click();
+  await expect(page.getByTestId('ride-target')).toHaveText(/^\d+$/, { timeout: 15_000 });
+  await page.waitForTimeout(7000); // past the first autosave
+  await page.reload(); // like a crash or a closed tab
+  await page.goto('/?sim=1#/rides');
+  const item = page.getByTestId('ride-item').first();
+  await expect(item).toContainText('Endurance 45');
+  await expect(item).toContainText('in progress');
+  await expect(item.getByRole('button', { name: 'Download FIT' })).toBeEnabled();
 });
 
 test('ending a ride needs a second tap and releases the brake', async ({ page }) => {

@@ -44,6 +44,8 @@ export interface RequestOptions {
   /** Show every nearby device instead of filtering (default true: the H3 may not advertise FTMS). */
   acceptAllDevices?: boolean;
   namePrefixes?: string[];
+  /** Only show devices advertising one of these services (e.g. heart rate straps). */
+  services?: string[];
 }
 
 export interface Transport {
