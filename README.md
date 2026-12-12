@@ -8,7 +8,7 @@ actually obeys:
 | Path | Where | Notes |
 |---|---|---|
 | FTMS | service `0x1826`, control point `0x2AD9` | Bluetooth SIG standard |
-| Wahoo legacy | `a026e005-…` inside Cycling Power `0x1818` | the only path verified on Saris Hammer units (unlock `20 EE FC`, then `42 <W LE16>`) |
+| Wahoo legacy | `a026e005-…` inside Cycling Power `0x1818` | verified to control the brake on a Hammer H1 (unlock `20 EE FC`, then `42 <W LE16>`) |
 | CycleOps | service `c0f4013a-…`, char `ca31a533-…` | Saris proprietary; unverified on the H3 |
 
 ## Run it
@@ -26,7 +26,9 @@ Web Bluetooth needs Chrome or Edge (desktop or Android) and a secure origin: htt
 
 - [x] M0 scaffold
 - [x] M1 protocol codecs, simulator, capture format, **trainer probe** (`#/probe`)
-- [ ] M2 drivers, session/reconnect, command scheduler, **guided bench test** (`#/bench`)
+- [x] M1 result on a real H3 (fw 31.059): **GO**, FTMS + Wahoo + CycleOps all answer
+- [x] M2 drivers, session/reconnect, command scheduler, **guided bench test** (`#/bench`)
+- [ ] M2 result: bench test on the real H3
 - [ ] M3 workouts (.zwo/.erg/.mrc), ERG engine, ride screen
 
 See `docs/testing/` for the on-bike test protocols.
@@ -37,6 +39,8 @@ See `docs/testing/` for the on-bike test protocols.
 src/ble/        Transport interface, Web Bluetooth, simulator, capture recorder
 src/protocols/  pure byte codecs (FTMS, CPS, Wahoo, CycleOps)
 src/probe/      Tier 1 probe logic
+src/trainer/    control drivers, command scheduler, telemetry, session with auto-reconnect
+src/bench/      Tier 2 bench test plan, runner and analysis
 src/pages/      UI pages
 captures/       JSON captures from real trainers (used as test fixtures)
 ```

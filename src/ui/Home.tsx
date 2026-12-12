@@ -19,11 +19,17 @@ export function Home() {
       </div>
       <div class="panel">
         <h2>Testing status</h2>
-        <p>
-          Step 1 is the <a href="#/probe">trainer probe</a>. It takes about 5 minutes with no riding. It checks whether this
-          browser can see your trainer and which control paths answer, then saves a capture file.
-        </p>
-        <p class="muted">The guided bench test and ERG workouts unlock after the probe results are in.</p>
+        <ol>
+          <li>
+            <a href="#/probe">Trainer probe</a>: about 5 minutes, no riding. Checks that this browser can see the trainer and
+            which control paths answer. <span class="good">Done for the H3 (fw 31.059): GO.</span>
+          </li>
+          <li>
+            <a href="#/bench">Bench test</a>: an easy spin of about 7 minutes with a break. Checks that the trainer really
+            follows ERG targets, and how quickly.
+          </li>
+        </ol>
+        <p class="muted">ERG workouts unlock after the bench test results are in.</p>
         {!isSimMode() && <p class="muted">Developer tip: add <code>?sim=1</code> to the URL to try everything against a simulated H3.</p>}
       </div>
     </>
