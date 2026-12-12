@@ -1,0 +1,28 @@
+{
+  "name": "opencycle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, local-first smart trainer control (ERG workouts) with first-class Saris H3 support.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/web-bluetooth": "^0.0.22",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}

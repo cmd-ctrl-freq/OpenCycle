@@ -1,0 +1,47 @@
+# OpenCycle
+
+Open-source, local-first smart-trainer control: ERG structured workouts with no cloud account.
+It was built because the Saris H3 (discontinued, no more firmware) doesn't work with existing
+open-source apps. OpenCycle supports three control paths and uses whichever one your trainer
+actually obeys:
+
+| Path | Where | Notes |
+|---|---|---|
+| FTMS | service `0x1826`, control point `0x2AD9` | Bluetooth SIG standard |
+| Wahoo legacy | `a026e005-…` inside Cycling Power `0x1818` | the only path verified on Saris Hammer units (unlock `20 EE FC`, then `42 <W LE16>`) |
+| CycleOps | service `c0f4013a-…`, char `ca31a533-…` | Saris proprietary; unverified on the H3 |
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173  (add ?sim=1 for the simulated trainer)
+npm test           # unit tests
+npm run e2e        # Playwright against the simulator
+```
+
+Web Bluetooth needs Chrome or Edge (desktop or Android) and a secure origin: https or `localhost`.
+
+## Status
+
+- [x] M0 scaffold
+- [x] M1 protocol codecs, simulator, capture format, **trainer probe** (`#/probe`)
+- [ ] M2 drivers, session/reconnect, command scheduler, **guided bench test** (`#/bench`)
+- [ ] M3 workouts (.zwo/.erg/.mrc), ERG engine, ride screen
+
+See `docs/testing/` for the on-bike test protocols.
+
+## Layout
+
+```
+src/ble/        Transport interface, Web Bluetooth, simulator, capture recorder
+src/protocols/  pure byte codecs (FTMS, CPS, Wahoo, CycleOps)
+src/probe/      Tier 1 probe logic
+src/pages/      UI pages
+captures/       JSON captures from real trainers (used as test fixtures)
+```
+
+Protocol code is written from the Bluetooth SIG specifications and public reverse-engineering
+notes (credits in `docs/references.md`). It is not copied from GPL/AGPL projects.
+
+MIT licensed.

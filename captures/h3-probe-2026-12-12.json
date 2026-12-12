@@ -1,0 +1,778 @@
+{
+ "version": 1,
+ "kind": "probe",
+ "app": "OpenCycle 0.1.0",
+ "startedAt": "2026-12-12T22:12:18.375Z",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+ "transport": "web-bluetooth",
+ "events": [
+  {
+   "t": 32184.3,
+   "type": "mark",
+   "note": "connect"
+  },
+  {
+   "t": 32407.5,
+   "type": "connect",
+   "note": "Hammer 20858"
+  },
+  {
+   "t": 32408.8,
+   "type": "mark",
+   "note": "enumerate"
+  },
+  {
+   "t": 34900.6,
+   "type": "log",
+   "note": "  svc:fitnessMachine / ftmsFeature (read)"
+  },
+  {
+   "t": 34900.6,
+   "type": "log",
+   "note": "  svc:fitnessMachine / supportedResistanceRange (read)"
+  },
+  {
+   "t": 34900.7,
+   "type": "log",
+   "note": "  svc:fitnessMachine / supportedPowerRange (read)"
+  },
+  {
+   "t": 34900.7,
+   "type": "log",
+   "note": "  svc:fitnessMachine / indoorBikeData (notify)"
+  },
+  {
+   "t": 34900.7,
+   "type": "log",
+   "note": "  svc:fitnessMachine / trainingStatus (read,notify)"
+  },
+  {
+   "t": 34900.7,
+   "type": "log",
+   "note": "  svc:fitnessMachine / machineStatus (notify)"
+  },
+  {
+   "t": 34900.9,
+   "type": "log",
+   "note": "  svc:fitnessMachine / ftmsControlPoint (write,indicate)"
+  },
+  {
+   "t": 34900.9,
+   "type": "log",
+   "note": "  svc:fitnessMachine / 0d18a170-5498-11e9-8647-d663bd873d93 (write,indicate)"
+  },
+  {
+   "t": 34902.6,
+   "type": "log",
+   "note": "  svc:cycleOps / cycleOpsControl (write,indicate)"
+  },
+  {
+   "t": 34903.4,
+   "type": "log",
+   "note": "  svc:deviceInfo / manufacturerName (read)"
+  },
+  {
+   "t": 34903.4,
+   "type": "log",
+   "note": "  svc:deviceInfo / modelNumber (read)"
+  },
+  {
+   "t": 34903.4,
+   "type": "log",
+   "note": "  svc:deviceInfo / hardwareRevision (read)"
+  },
+  {
+   "t": 34903.4,
+   "type": "log",
+   "note": "  svc:deviceInfo / firmwareRevision (read)"
+  },
+  {
+   "t": 34903.4,
+   "type": "log",
+   "note": "  svc:deviceInfo / softwareRevision (read)"
+  },
+  {
+   "t": 34903.4,
+   "type": "log",
+   "note": "  svc:deviceInfo / 00002a50-0000-1000-8000-00805f9b34fb (read)"
+  },
+  {
+   "t": 34904,
+   "type": "log",
+   "note": "  svc:cyclingPower / cpMeasurement (notify)"
+  },
+  {
+   "t": 34904.1,
+   "type": "log",
+   "note": "  svc:cyclingPower / cpFeature (read)"
+  },
+  {
+   "t": 34904.1,
+   "type": "log",
+   "note": "  svc:cyclingPower / sensorLocation (read)"
+  },
+  {
+   "t": 34904.1,
+   "type": "log",
+   "note": "  svc:cyclingPower / cpControlPoint (write,indicate)"
+  },
+  {
+   "t": 34904.1,
+   "type": "log",
+   "note": "  svc:cyclingPower / wahooTrainer (write,indicate)"
+  },
+  {
+   "t": 34904.1,
+   "type": "mark",
+   "note": "read"
+  },
+  {
+   "t": 35360,
+   "type": "read",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002acc-0000-1000-8000-00805f9b34fb",
+   "hex": "86 40 00 00 0c e0 00 00"
+  },
+  {
+   "t": 35459.4,
+   "type": "read",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad6-0000-1000-8000-00805f9b34fb",
+   "hex": "00 00 64 00 01 00"
+  },
+  {
+   "t": 35558,
+   "type": "read",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad8-0000-1000-8000-00805f9b34fb",
+   "hex": "00 00 b8 0b 01 00"
+  },
+  {
+   "t": 35657.9,
+   "type": "read",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad3-0000-1000-8000-00805f9b34fb",
+   "hex": "00 00"
+  },
+  {
+   "t": 35758.2,
+   "type": "read",
+   "svc": "0000180a-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a29-0000-1000-8000-00805f9b34fb",
+   "hex": "53 61 72 69 73"
+  },
+  {
+   "t": 35859.4,
+   "type": "read",
+   "svc": "0000180a-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a24-0000-1000-8000-00805f9b34fb",
+   "hex": "33 32 31"
+  },
+  {
+   "t": 35959.2,
+   "type": "read",
+   "svc": "0000180a-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a27-0000-1000-8000-00805f9b34fb",
+   "hex": "34"
+  },
+  {
+   "t": 36059.6,
+   "type": "read",
+   "svc": "0000180a-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a26-0000-1000-8000-00805f9b34fb",
+   "hex": "33 31 2e 30 35 39"
+  },
+  {
+   "t": 36159.3,
+   "type": "read",
+   "svc": "0000180a-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a28-0000-1000-8000-00805f9b34fb",
+   "hex": "33 37 2e 30 31 33 7c 30 30 39 62 7c 30 30 30 31"
+  },
+  {
+   "t": 36259.3,
+   "type": "read",
+   "svc": "0000180a-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a50-0000-1000-8000-00805f9b34fb",
+   "hex": "02 bb 22 14 00 41 01"
+  },
+  {
+   "t": 36359.2,
+   "type": "read",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a65-0000-1000-8000-00805f9b34fb",
+   "hex": "86 03 01 00"
+  },
+  {
+   "t": 36459.3,
+   "type": "read",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a5d-0000-1000-8000-00805f9b34fb",
+   "hex": "00"
+  },
+  {
+   "t": 36459.8,
+   "type": "mark",
+   "note": "subscribe"
+  },
+  {
+   "t": 36558,
+   "type": "subscribe",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb"
+  },
+  {
+   "t": 36608.3,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 56 4d 03 00 00 00 00"
+  },
+  {
+   "t": 36659.3,
+   "type": "subscribe",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad3-0000-1000-8000-00805f9b34fb"
+  },
+  {
+   "t": 36759.2,
+   "type": "subscribe",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ada-0000-1000-8000-00805f9b34fb"
+  },
+  {
+   "t": 36859.1,
+   "type": "subscribe",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad9-0000-1000-8000-00805f9b34fb"
+  },
+  {
+   "t": 36959.1,
+   "type": "subscribe",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "0d18a170-5498-11e9-8647-d663bd873d93"
+  },
+  {
+   "t": 37059.2,
+   "type": "subscribe",
+   "svc": "c0f4013a-a837-4165-bab9-654ef70747c6",
+   "chr": "ca31a533-a858-4dc7-a650-fdeb6dad4c14"
+  },
+  {
+   "t": 37159.2,
+   "type": "subscribe",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb"
+  },
+  {
+   "t": 37259.1,
+   "type": "subscribe",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a66-0000-1000-8000-00805f9b34fb"
+  },
+  {
+   "t": 37361.1,
+   "type": "subscribe",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "a026e005-0a7d-4ab3-97fa-f1500f9feb8b"
+  },
+  {
+   "t": 37361.7,
+   "type": "mark",
+   "note": "listen 6000ms"
+  },
+  {
+   "t": 37608,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 37608.3,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 2d 4e 03 00 00 00 00"
+  },
+  {
+   "t": 38609.6,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 38610.7,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 04 4f 03 00 00 00 00"
+  },
+  {
+   "t": 39609.5,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 39610.3,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 db 4f 03 00 00 00 00"
+  },
+  {
+   "t": 40609.3,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 40610.2,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 b2 50 03 00 00 00 00"
+  },
+  {
+   "t": 41609.5,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 41610.3,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 89 51 03 00 00 00 00"
+  },
+  {
+   "t": 42608.1,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 42608.3,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 60 52 03 00 00 00 00"
+  },
+  {
+   "t": 43362.8,
+   "type": "mark",
+   "note": "control:ftms"
+  },
+  {
+   "t": 43363.4,
+   "type": "write",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad9-0000-1000-8000-00805f9b34fb",
+   "hex": "00"
+  },
+  {
+   "t": 43459.2,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad9-0000-1000-8000-00805f9b34fb",
+   "hex": "80 00 01"
+  },
+  {
+   "t": 43460.4,
+   "type": "mark",
+   "note": "control:wahoo"
+  },
+  {
+   "t": 43460.5,
+   "type": "write",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "a026e005-0a7d-4ab3-97fa-f1500f9feb8b",
+   "hex": "20 ee fc"
+  },
+  {
+   "t": 43558.1,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "a026e005-0a7d-4ab3-97fa-f1500f9feb8b",
+   "hex": "01 20 02 00"
+  },
+  {
+   "t": 43558.6,
+   "type": "mark",
+   "note": "control:cycleOps"
+  },
+  {
+   "t": 43558.6,
+   "type": "write",
+   "svc": "c0f4013a-a837-4165-bab9-654ef70747c6",
+   "chr": "ca31a533-a858-4dc7-a650-fdeb6dad4c14",
+   "hex": "00 10 00 00 00 00 00 00 00 00"
+  },
+  {
+   "t": 43608.6,
+   "type": "notify",
+   "svc": "00001818-0000-1000-8000-00805f9b34fb",
+   "chr": "00002a63-0000-1000-8000-00805f9b34fb",
+   "hex": "34 18 00 00 32 04 2a 8f 00 00 48 66 54 40 ac e7 28 00"
+  },
+  {
+   "t": 43609.2,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad2-0000-1000-8000-00805f9b34fb",
+   "hex": "74 00 00 00 00 00 37 53 03 00 00 00 00"
+  },
+  {
+   "t": 43659.3,
+   "type": "notify",
+   "svc": "c0f4013a-a837-4165-bab9-654ef70747c6",
+   "chr": "ca31a533-a858-4dc7-a650-fdeb6dad4c14",
+   "hex": "01 00 00 10 00 00 00 00 00 00"
+  },
+  {
+   "t": 43660.5,
+   "type": "write",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad9-0000-1000-8000-00805f9b34fb",
+   "hex": "01"
+  },
+  {
+   "t": 43759.4,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad3-0000-1000-8000-00805f9b34fb",
+   "hex": "00 01"
+  },
+  {
+   "t": 43760.4,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ad9-0000-1000-8000-00805f9b34fb",
+   "hex": "80 01 01"
+  },
+  {
+   "t": 43767,
+   "type": "notify",
+   "svc": "00001826-0000-1000-8000-00805f9b34fb",
+   "chr": "00002ada-0000-1000-8000-00805f9b34fb",
+   "hex": "01"
+  },
+  {
+   "t": 44286.4,
+   "type": "mark",
+   "note": "done"
+  },
+  {
+   "t": 44287.5,
+   "type": "disconnect"
+  }
+ ],
+ "device": {
+  "id": "vXstESWAukr+dr+ZnQtnvg==",
+  "name": "Hammer 20858"
+ },
+ "gatt": [
+  {
+   "uuid": "00001826-0000-1000-8000-00805f9b34fb",
+   "name": "svc:fitnessMachine",
+   "chars": [
+    {
+     "uuid": "00002acc-0000-1000-8000-00805f9b34fb",
+     "name": "ftmsFeature",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002ad6-0000-1000-8000-00805f9b34fb",
+     "name": "supportedResistanceRange",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002ad8-0000-1000-8000-00805f9b34fb",
+     "name": "supportedPowerRange",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002ad2-0000-1000-8000-00805f9b34fb",
+     "name": "indoorBikeData",
+     "props": {
+      "read": false,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": true,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002ad3-0000-1000-8000-00805f9b34fb",
+     "name": "trainingStatus",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": true,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002ada-0000-1000-8000-00805f9b34fb",
+     "name": "machineStatus",
+     "props": {
+      "read": false,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": true,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002ad9-0000-1000-8000-00805f9b34fb",
+     "name": "ftmsControlPoint",
+     "props": {
+      "read": false,
+      "write": true,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": true
+     }
+    },
+    {
+     "uuid": "0d18a170-5498-11e9-8647-d663bd873d93",
+     "props": {
+      "read": false,
+      "write": true,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": true
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "c0f4013a-a837-4165-bab9-654ef70747c6",
+   "name": "svc:cycleOps",
+   "chars": [
+    {
+     "uuid": "ca31a533-a858-4dc7-a650-fdeb6dad4c14",
+     "name": "cycleOpsControl",
+     "props": {
+      "read": false,
+      "write": true,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": true
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+   "name": "svc:deviceInfo",
+   "chars": [
+    {
+     "uuid": "00002a29-0000-1000-8000-00805f9b34fb",
+     "name": "manufacturerName",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a24-0000-1000-8000-00805f9b34fb",
+     "name": "modelNumber",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a27-0000-1000-8000-00805f9b34fb",
+     "name": "hardwareRevision",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a26-0000-1000-8000-00805f9b34fb",
+     "name": "firmwareRevision",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a28-0000-1000-8000-00805f9b34fb",
+     "name": "softwareRevision",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a50-0000-1000-8000-00805f9b34fb",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    }
+   ]
+  },
+  {
+   "uuid": "00001818-0000-1000-8000-00805f9b34fb",
+   "name": "svc:cyclingPower",
+   "chars": [
+    {
+     "uuid": "00002a63-0000-1000-8000-00805f9b34fb",
+     "name": "cpMeasurement",
+     "props": {
+      "read": false,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": true,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a65-0000-1000-8000-00805f9b34fb",
+     "name": "cpFeature",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a5d-0000-1000-8000-00805f9b34fb",
+     "name": "sensorLocation",
+     "props": {
+      "read": true,
+      "write": false,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": false
+     }
+    },
+    {
+     "uuid": "00002a66-0000-1000-8000-00805f9b34fb",
+     "name": "cpControlPoint",
+     "props": {
+      "read": false,
+      "write": true,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": true
+     }
+    },
+    {
+     "uuid": "a026e005-0a7d-4ab3-97fa-f1500f9feb8b",
+     "name": "wahooTrainer",
+     "props": {
+      "read": false,
+      "write": true,
+      "writeWithoutResponse": false,
+      "notify": false,
+      "indicate": true
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "deviceName": "Hammer 20858",
+  "services": [
+   "svc:fitnessMachine",
+   "svc:cycleOps",
+   "svc:deviceInfo",
+   "svc:cyclingPower"
+  ],
+  "notifyRates": {
+   "cpMeasurement": 1,
+   "indoorBikeData": 1
+  },
+  "control": {
+   "ftms": "answered",
+   "wahoo": "answered",
+   "cycleOps": "answered"
+  },
+  "controlDetail": {
+   "ftms": "requestControl -> success [80 00 01]",
+   "wahoo": "unlock -> ack (op 0x20) [01 20 02 00]",
+   "cycleOps": "headless -> mode 0, status speedOkay [01 00 00 10 00 00 00 00 00 00]"
+  },
+  "verdict": "GO: trainer visible and ftms, wahoo, cycleOps control answered. Ready for the Tier 2 bench test.",
+  "ftmsFeatures": {
+   "machine": [
+    "cadence",
+    "totalDistance",
+    "resistanceLevel",
+    "powerMeasurement"
+   ],
+   "target": [
+    "resistanceTarget",
+    "powerTarget",
+    "indoorBikeSimulation",
+    "wheelCircumference",
+    "spinDownControl"
+   ],
+   "raw": {
+    "machine": 16518,
+    "target": 57356
+   }
+  },
+  "powerRange": {
+   "minW": 0,
+   "maxW": 3000,
+   "incrementW": 1
+  },
+  "manufacturer": "Saris",
+  "model": "321",
+  "hardware": "4",
+  "firmware": "31.059",
+  "software": "37.013|009b|0001"
+ }
+}

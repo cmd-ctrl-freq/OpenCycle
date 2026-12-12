@@ -1,0 +1,137 @@
+import type { BleDevice, CharProps, GattCharacteristic, GattService, RequestOptions, Transport, Unsubscribe } from './transport';
+
+/**
+ * Serializes GATT operations: Chrome rejects overlapping operations with
+ * "GATT operation already in progress", which is easy to hit on slow trainers.
+ */
+class GattQueue {
+  private tail: Promise<unknown> = Promise.resolve();
+  run<T>(op: () => Promise<T>): Promise<T> {
+    const next = this.tail.then(op, op);
+    this.tail = next.catch(() => undefined);
+    return next;
+  }
+}
+
+function copy(v: DataView): DataView {
+  return new DataView(v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength));
+}
+
+class WebChar implements GattCharacteristic {
+  readonly uuid: string;
+  readonly serviceUuid: string;
+  readonly properties: CharProps;
+  constructor(private readonly c: BluetoothRemoteGATTCharacteristic, private readonly q: GattQueue) {
+    this.uuid = c.uuid.toLowerCase();
+    this.serviceUuid = c.service.uuid.toLowerCase();
+    const p = c.properties;
+    this.properties = {
+      read: p.read,
+      write: p.write,
+      writeWithoutResponse: p.writeWithoutResponse,
+      notify: p.notify,
+      indicate: p.indicate,
+    };
+  }
+  read(): Promise<DataView> {
+    return this.q.run(async () => copy(await this.c.readValue()));
+  }
+  write(data: Uint8Array, opts?: { withoutResponse?: boolean }): Promise<void> {
+    const buf = data.slice();
+    const noResp = opts?.withoutResponse ?? (!this.properties.write && this.properties.writeWithoutResponse);
+    return this.q.run(() => (noResp ? this.c.writeValueWithoutResponse(buf) : this.c.writeValueWithResponse(buf)));
+  }
+  async subscribe(cb: (value: DataView) => void): Promise<Unsubscribe> {
+    const handler = (ev: Event) => {
+      const v = (ev.target as BluetoothRemoteGATTCharacteristic).value;
+      if (v) cb(copy(v));
+    };
+    this.c.addEventListener('characteristicvaluechanged', handler);
+    try {
+      await this.q.run(() => this.c.startNotifications());
+    } catch (e) {
+      this.c.removeEventListener('characteristicvaluechanged', handler);
+      throw e;
+    }
+    return async () => {
+      this.c.removeEventListener('characteristicvaluechanged', handler);
+      try {
+        await this.q.run(() => this.c.stopNotifications());
+      } catch {
+        /* already disconnected */
+      }
+    };
+  }
+}
+
+class WebService implements GattService {
+  readonly uuid: string;
+  private cache?: GattCharacteristic[];
+  constructor(private readonly s: BluetoothRemoteGATTService, private readonly q: GattQueue) {
+    this.uuid = s.uuid.toLowerCase();
+  }
+  async characteristics(): Promise<GattCharacteristic[]> {
+    if (!this.cache) {
+      const chars = await this.q.run(() => this.s.getCharacteristics());
+      this.cache = chars.map((c) => new WebChar(c, this.q));
+    }
+    return this.cache;
+  }
+}
+
+class WebDevice implements BleDevice {
+  private q = new GattQueue();
+  private serviceCache?: GattService[];
+  constructor(private readonly d: BluetoothDevice) {
+    d.addEventListener('gattserverdisconnected', () => {
+      this.serviceCache = undefined;
+      this.q = new GattQueue();
+    });
+  }
+  get id() { return this.d.id; }
+  get name() { return this.d.name ?? undefined; }
+  async connect(): Promise<void> {
+    if (!this.d.gatt) throw new Error('Device has no GATT server');
+    await this.d.gatt.connect();
+  }
+  disconnect(): void { this.d.gatt?.disconnect(); }
+  isConnected(): boolean { return !!this.d.gatt?.connected; }
+  onDisconnected(cb: () => void): () => void {
+    const h = () => cb();
+    this.d.addEventListener('gattserverdisconnected', h);
+    return () => this.d.removeEventListener('gattserverdisconnected', h);
+  }
+  async services(): Promise<GattService[]> {
+    if (!this.serviceCache) {
+      const gatt = this.d.gatt;
+      if (!gatt?.connected) throw new Error('Not connected');
+      // Only services listed in optionalServices are visible to Web Bluetooth.
+      const svcs = await this.q.run(() => gatt.getPrimaryServices());
+      this.serviceCache = svcs.map((s) => new WebService(s, this.q));
+    }
+    return this.serviceCache;
+  }
+}
+
+export class WebBluetoothTransport implements Transport {
+  readonly kind = 'web-bluetooth' as const;
+  async isAvailable(): Promise<boolean> {
+    if (typeof navigator === 'undefined' || !navigator.bluetooth) return false;
+    try {
+      return await navigator.bluetooth.getAvailability();
+    } catch {
+      return true; // some browsers lack getAvailability but still work
+    }
+  }
+  async requestDevice(opts: RequestOptions): Promise<BleDevice> {
+    const acceptAll = opts.acceptAllDevices ?? true;
+    const options: RequestDeviceOptions = acceptAll
+      ? { acceptAllDevices: true, optionalServices: opts.optionalServices }
+      : {
+          filters: (opts.namePrefixes ?? []).map((namePrefix) => ({ namePrefix })),
+          optionalServices: opts.optionalServices,
+        };
+    const d = await navigator.bluetooth.requestDevice(options);
+    return new WebDevice(d);
+  }
+}

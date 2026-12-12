@@ -1,0 +1,129 @@
+import { useRef, useState } from 'preact/hooks';
+import { getTransport } from '../ble';
+import { CaptureRecorder, describeEvent, downloadCapture } from '../ble/capture';
+import type { BleDevice } from '../ble/transport';
+import { ALL_OPTIONAL_SERVICES } from '../protocols/uuids';
+import { runProbe, type ProbeSummary } from '../probe/runProbe';
+
+type State = 'idle' | 'choosing' | 'running' | 'done' | 'failed';
+
+const PATH_LABEL: Record<string, string> = {
+  absent: 'not present',
+  answered: 'answered ✓',
+  rejected: 'present, rejected',
+  'no-response': 'present, no response',
+  error: 'error',
+};
+
+export function ProbePage() {
+  const [state, setState] = useState<State>('idle');
+  const [lines, setLines] = useState<string[]>([]);
+  const [summary, setSummary] = useState<ProbeSummary>();
+  const [error, setError] = useState<string>();
+  const recRef = useRef<CaptureRecorder | undefined>(undefined);
+  const devRef = useRef<BleDevice | undefined>(undefined);
+
+  async function start() {
+    const transport = getTransport();
+    const rec = new CaptureRecorder('probe', transport.kind);
+    recRef.current = rec;
+    setLines([]);
+    setSummary(undefined);
+    setError(undefined);
+    rec.onEvent((e) => setLines((l) => [...l, describeEvent(e)]));
+    setState('choosing');
+    let device: BleDevice;
+    try {
+      // Must run straight from the click handler: browsers require a user gesture.
+      device = await transport.requestDevice({ optionalServices: ALL_OPTIONAL_SERVICES, acceptAllDevices: true });
+    } catch (e) {
+      const msg = String(e);
+      rec.error(`requestDevice: ${msg}`);
+      setError(
+        /NotFoundError/.test(msg)
+          ? 'No device chosen. If the trainer was not in the list, check that no other app is connected to it, then retry. If it still does not appear, check with nRF Connect (see the checklist).'
+          : msg,
+      );
+      setState('failed');
+      return;
+    }
+    devRef.current = device;
+    setState('running');
+    try {
+      const s = await runProbe(device, rec);
+      setSummary(s);
+      setState('done');
+    } catch (e) {
+      rec.error(String(e));
+      setError(String(e));
+      setState('failed');
+    } finally {
+      device.disconnect();
+    }
+  }
+
+  const busy = state === 'choosing' || state === 'running';
+
+  return (
+    <>
+      <div class="panel">
+        <h2>Tier 1: Trainer probe (no riding, no resistance applied)</h2>
+        <ol class="checklist">
+          <li>Plug in the trainer and wait for its light. Nobody needs to be on the bike.</li>
+          <li>
+            <b>Close every other app that might be connected</b>: the Saris app, Zwift, Zwift Companion, Garmin/Wahoo head units.
+            The H3 accepts <b>only one Bluetooth connection</b>, and a hidden connection makes it vanish from scans. Turning off
+            Bluetooth on your phone is the quickest way to be sure.
+          </li>
+          <li>Press <b>Start probe</b>, then pick the trainer in the browser's list (its name may start with "SARIS", "H3" or a serial number).</li>
+          <li>Wait about 20 seconds, then press <b>Download capture</b> and send me the file (drop it into <code>captures/</code>).</li>
+        </ol>
+        <div class="row">
+          <button class="primary" onClick={start} disabled={busy}>
+            {state === 'choosing' ? 'Choose the trainer…' : state === 'running' ? 'Probing…' : 'Start probe'}
+          </button>
+          <button onClick={() => recRef.current && downloadCapture(recRef.current, 'probe')} disabled={!recRef.current || busy}>
+            Download capture
+          </button>
+        </div>
+        {error && <p class="bad">{error}</p>}
+      </div>
+
+      {summary && (
+        <div class="panel">
+          <h2>Result</h2>
+          <p class={`verdict ${summary.verdict.startsWith('GO') ? 'good' : summary.verdict.startsWith('PARTIAL') ? 'warn' : 'bad'}`}>
+            {summary.verdict}
+          </p>
+          <table class="kv">
+            <tbody>
+              <tr><td>Device</td><td>{summary.deviceName ?? '(no name)'}</td></tr>
+              <tr><td>Manufacturer / model</td><td>{summary.manufacturer ?? '?'} / {summary.model ?? '?'}</td></tr>
+              <tr><td>Firmware / software / hardware</td><td>{summary.firmware ?? '?'} / {summary.software ?? '?'} / {summary.hardware ?? '?'}</td></tr>
+              <tr><td>Services visible</td><td>{summary.services.join(', ')}</td></tr>
+              <tr><td>FTMS targets supported</td><td>{summary.ftmsFeatures?.target.join(', ') ?? '-'}</td></tr>
+              <tr><td>Power range</td><td>{summary.powerRange ? `${summary.powerRange.minW}–${summary.powerRange.maxW} W (step ${summary.powerRange.incrementW})` : '-'}</td></tr>
+              <tr><td>Notification rates (Hz)</td><td>{Object.entries(summary.notifyRates).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}</td></tr>
+              {(['ftms', 'wahoo', 'cycleOps'] as const).map((k) => (
+                <tr key={k}>
+                  <td>Control path: {k}</td>
+                  <td>
+                    {PATH_LABEL[summary.control[k]]}
+                    {summary.controlDetail[k] && <span class="muted"> {summary.controlDetail[k]}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {lines.length > 0 && (
+        <div class="panel">
+          <h2>Log</h2>
+          <pre class="log" data-testid="probe-log">{lines.join('\n')}</pre>
+        </div>
+      )}
+    </>
+  );
+}
