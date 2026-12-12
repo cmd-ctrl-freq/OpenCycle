@@ -35,7 +35,7 @@ describe('real H3 capture (fw 31.059)', () => {
     expect(parseSupportedPowerRange(bytes('read', CHR.supportedPowerRange))).toEqual({ minW: 0, maxW: 3000, incrementW: 1 });
   });
 
-  it('parses idle Indoor Bike Data and Cycling Power Measurement', () => {
+  it('parses Indoor Bike Data and Cycling Power Measurement (rider pedaling, yet all zero: see bench test)', () => {
     const ibd = parseIndoorBikeData(bytes('notify', CHR.indoorBikeData));
     expect(ibd).toMatchObject({ speedKmh: 0, cadenceRpm: 0, powerW: 0, resistanceLevel: 0 });
     const cp = parseCyclingPowerMeasurement(bytes('notify', CHR.cpMeasurement));
