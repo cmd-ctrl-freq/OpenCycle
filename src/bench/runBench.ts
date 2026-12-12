@@ -8,6 +8,7 @@ import type { TrainerSession } from '../trainer/session';
 import type { ControlPath, Reading } from '../trainer/types';
 import { TAIL_MS, analyzeTransition, judgePath, mean, type PathResult, type Sample, type Transition } from './analyze';
 import { MIN_TARGET_W, type BenchStep } from './plan';
+import { PedalGate } from '../trainer/pedalGate';
 
 export type BenchStatus = 'running' | 'paused' | 'waiting' | 'reconnecting' | 'done' | 'stopped' | 'failed';
 
@@ -44,6 +45,11 @@ export interface BenchOptions {
   tickMs?: number;
   /** How long past the first free spin to wait for power and cadence before giving up. */
   liveDataGraceMs?: number;
+  /** Resistance only comes on once cadence has held this for `spinHoldMs`. */
+  spinRpm?: number;
+  /** Hold time to end a free spin (longer) and to resume after a pause (shorter). */
+  spinHoldMs?: number;
+  resumeHoldMs?: number;
   lowCadenceRpm?: number;
   lowCadenceMs?: number;
 }
@@ -68,7 +74,7 @@ export class BenchRunner {
     private readonly rec?: CaptureRecorder,
     opts: BenchOptions = {},
   ) {
-    this.o = { tickMs: 250, liveDataGraceMs: 90_000, lowCadenceRpm: 35, lowCadenceMs: 4000, ...opts };
+    this.o = { tickMs: 250, liveDataGraceMs: 90_000, lowCadenceRpm: 35, lowCadenceMs: 4000, spinRpm: 50, spinHoldMs: 5000, resumeHoldMs: 2000, ...opts };
     this.view = {
       status: 'running', stepIndex: 0, stepElapsedMs: 0, reading: { t: 0 }, intensity: 1,
       transitions: [], results: [], history: [],
@@ -228,6 +234,8 @@ export class BenchRunner {
     let last = performance.now();
     let lowSince: number | undefined;
     const firstFree = step.kind === 'free' && !this.liveSeen;
+    const spinGate = new PedalGate(this.o.spinRpm, this.o.spinHoldMs);
+    const resumeGate = new PedalGate(this.o.spinRpm, this.o.resumeHoldMs);
 
     const off = this.session.telemetry.onReading((r) => {
       if (this.view.status !== 'running') return;
@@ -258,8 +266,17 @@ export class BenchRunner {
           this.rec?.mark(`step ${index}: resumed after reconnect`);
         }
 
+        const spinning = spinGate.update(reading.cadenceRpm, now);
+        const respun = resumeGate.update(reading.cadenceRpm, now);
+
         if (this.view.status === 'paused') {
           if (!this.resumeRequested) { this.emit(); continue; }
+          if (!respun) {
+            // Never put the brake back on a rider who isn't spinning (they may have stopped to click).
+            this.view.message = `Spin up to ${this.o.spinRpm}+ rpm: resistance comes back once you're spinning.`;
+            this.emit();
+            continue;
+          }
           this.resumeRequested = false;
           this.view.status = 'running';
           this.view.message = undefined;
@@ -279,7 +296,7 @@ export class BenchRunner {
           lowSince ??= now;
           if (now - lowSince >= this.o.lowCadenceMs) {
             this.view.status = 'paused';
-            this.view.message = `Cadence fell below ${this.o.lowCadenceRpm} rpm, so the brake was released. Spin up, then press Resume (or Too hard first).`;
+            this.view.message = `Cadence fell below ${this.o.lowCadenceRpm} rpm, so the brake was released. Press Resume, then spin up: resistance comes back once you're spinning (or press Too hard first).`;
             this.rec?.mark(`step ${index}: paused, low cadence ${reading.cadenceRpm} rpm`);
             void this.session.releaseNow();
             this.emit();
@@ -290,10 +307,12 @@ export class BenchRunner {
         }
 
         if (elapsed >= step.durationMs) {
-          if (firstFree && !this.liveSeen) {
-            if (elapsed >= step.durationMs + this.o.liveDataGraceMs)
+          if (step.kind === 'free' && !spinning) {
+            if (firstFree && !this.liveSeen && elapsed >= step.durationMs + this.o.liveDataGraceMs)
               return this.end('failed', 'No power or cadence came from the trainer while pedaling. Send the capture.');
-            this.view.message = 'Waiting for power and cadence: start pedaling.';
+            this.view.message = this.liveSeen || !firstFree
+              ? `Spin up to ${this.o.spinRpm}+ rpm and hold it: resistance starts once you're spinning.`
+              : 'Waiting for power and cadence: start pedaling.';
             this.emit();
             continue;
           }

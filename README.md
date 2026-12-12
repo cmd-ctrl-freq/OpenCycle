@@ -15,7 +15,7 @@ actually obeys:
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173  (add ?sim=1 for the simulated trainer)
+npm run dev        # http://localhost:5173  (add ?sim=1 for the simulated trainer, &rideScale=20 to speed rides up)
 npm test           # unit tests
 npm run e2e        # Playwright against the simulator
 ```
@@ -28,8 +28,9 @@ Web Bluetooth needs Chrome or Edge (desktop or Android) and a secure origin: htt
 - [x] M1 protocol codecs, simulator, capture format, **trainer probe** (`#/probe`)
 - [x] M1 result on a real H3 (fw 31.059): **GO**, FTMS + Wahoo + CycleOps all answer
 - [x] M2 drivers, session/reconnect, command scheduler, **guided bench test** (`#/bench`)
-- [ ] M2 result: bench test on the real H3
-- [ ] M3 workouts (.zwo/.erg/.mrc), ERG engine, ride screen
+- [x] M2 result on the real H3: **ERG works** on FTMS and Wahoo, settling in ~3–4 s
+- [x] M3 workouts (.zwo/.erg/.mrc import, built-ins), ERG workout player, ride screen (`#/workouts`, `#/ride/…`)
+- [ ] M3 result: first real ride (`docs/testing/tier3.md`)
 
 See `docs/testing/` for the on-bike test protocols.
 
@@ -41,6 +42,8 @@ src/protocols/  pure byte codecs (FTMS, CPS, Wahoo, CycleOps)
 src/probe/      Tier 1 probe logic
 src/trainer/    control drivers, command scheduler, telemetry, session with auto-reconnect
 src/bench/      Tier 2 bench test plan, runner and analysis
+src/workout/    workout model, .zwo/.erg/.mrc parsers, timeline maths, built-ins, local library
+src/ride/       workout player: ERG targets, start/resume on cadence, pause/skip/intensity
 src/pages/      UI pages
 captures/       JSON captures from real trainers (used as test fixtures)
 ```

@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); }
 a { color: var(--accent); }
-header.top { display: flex; gap: 1rem; align-items: center; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
+header.top { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
 header.top h1 { font-size: 1.1rem; margin: 0; }
 header.top nav { display: flex; gap: 0.75rem; }
 header.top .sim { margin-left: auto; color: var(--warn); font-size: 0.85rem; }
@@ -51,3 +51,15 @@ svg.chart path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke;
 svg.chart path.target { stroke: var(--muted); stroke-dasharray: 6 4; }
 svg.chart path.power { stroke: var(--accent); }
 button.stop { font-size: 1.1rem; padding: 0.8rem 1.6rem; }
+a.button { display: inline-block; text-decoration: none; font: inherit; padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: #243040; color: var(--text); }
+a.button.primary { background: var(--accent); color: #04121f; border-color: var(--accent); font-weight: 600; }
+.big.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 640px) { .big.four { grid-template-columns: repeat(2, 1fr); } }
+svg.wchart { display: block; width: 100%; background: #0b0d10; border: 1px solid var(--line); border-radius: 8px; margin: 0.5rem 0; }
+svg.wchart polygon { opacity: 0.85; }
+svg.wchart rect.free { fill: #3a4350; }
+svg.wchart path.trace { fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+svg.wchart line.now { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.cue { background: #243040; border-left: 4px solid var(--accent); padding: 0.5rem 0.75rem; border-radius: 6px; }
+ul.segments { columns: 2; font-size: 0.9rem; color: var(--muted); }
+.panel.workout h2 { margin: 0; }

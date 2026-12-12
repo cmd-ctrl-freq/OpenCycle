@@ -1,0 +1,57 @@
+/** Local-first storage: imported workouts and settings live in this browser's localStorage. */
+import { BUILTIN_WORKOUTS } from './builtin';
+import { parseWorkoutFile } from './parse';
+import type { Workout } from './types';
+
+const WORKOUTS_KEY = 'opencycle.workouts.v1';
+const SETTINGS_KEY = 'opencycle.settings.v1';
+
+export interface Settings {
+  ftpW?: number;
+}
+
+interface Store { getItem(k: string): string | null; setItem(k: string, v: string): void }
+
+const store = (): Store | undefined => (typeof localStorage === 'undefined' ? undefined : localStorage);
+
+function readJson<T>(key: string, fallback: T, s = store()): T {
+  try {
+    const raw = s?.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function loadSettings(s = store()): Settings {
+  return readJson<Settings>(SETTINGS_KEY, {}, s);
+}
+
+export function saveSettings(v: Settings, s = store()): void {
+  s?.setItem(SETTINGS_KEY, JSON.stringify(v));
+}
+
+export function importedWorkouts(s = store()): Workout[] {
+  const list = readJson<unknown>(WORKOUTS_KEY, [], s);
+  return Array.isArray(list) ? (list as Workout[]) : [];
+}
+
+export function allWorkouts(s = store()): Workout[] {
+  return [...BUILTIN_WORKOUTS, ...importedWorkouts(s)];
+}
+
+export function findWorkout(id: string, s = store()): Workout | undefined {
+  return allWorkouts(s).find((w) => w.id === id);
+}
+
+/** Parses and stores a workout file. Throws WorkoutParseError with a readable message. */
+export function importWorkout(fileName: string, text: string, s = store()): Workout {
+  const id = `user:${Date.now().toString(36)}:${Math.random().toString(36).slice(2, 7)}`;
+  const w = parseWorkoutFile(fileName, text, id);
+  s?.setItem(WORKOUTS_KEY, JSON.stringify([...importedWorkouts(s), w]));
+  return w;
+}
+
+export function deleteWorkout(id: string, s = store()): void {
+  s?.setItem(WORKOUTS_KEY, JSON.stringify(importedWorkouts(s).filter((w) => w.id !== id)));
+}

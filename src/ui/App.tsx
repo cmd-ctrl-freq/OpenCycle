@@ -3,6 +3,8 @@ import { isSimMode } from '../ble';
 import { Home } from './Home';
 import { ProbePage } from '../pages/ProbePage';
 import { BenchPage } from '../pages/BenchPage';
+import { WorkoutsPage } from '../pages/WorkoutsPage';
+import { RidePage } from '../pages/RidePage';
 
 function useHashRoute(): string {
   const [route, setRoute] = useState(location.hash.replace(/^#/, '') || '/');
@@ -17,9 +19,12 @@ function useHashRoute(): string {
 export function App() {
   const route = useHashRoute();
   let page;
-  switch (route) {
+  const ride = /^\/ride\/(.+)$/.exec(route);
+  if (ride) page = <RidePage key={ride[1]} id={decodeURIComponent(ride[1])} />;
+  else switch (route) {
     case '/probe': page = <ProbePage />; break;
     case '/bench': page = <BenchPage />; break;
+    case '/workouts': page = <WorkoutsPage />; break;
     default: page = <Home />;
   }
   return (
@@ -28,6 +33,7 @@ export function App() {
         <h1>OpenCycle</h1>
         <nav>
           <a href="#/">Home</a>
+          <a href="#/workouts">Workouts</a>
           <a href="#/probe">Probe</a>
           <a href="#/bench">Bench test</a>
         </nav>

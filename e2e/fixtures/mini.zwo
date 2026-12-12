@@ -1,0 +1,3 @@
+<workout_file><name>Mini</name><sportType>bike</sportType><workout>
+<Warmup Duration="120" PowerLow="0.5" PowerHigh="0.6"/><SteadyState Duration="120" Power="0.6"/>
+</workout></workout_file>

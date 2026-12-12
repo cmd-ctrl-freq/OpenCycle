@@ -151,10 +151,36 @@ describe('BenchRunner on the simulated H3', () => {
     await advance(8000);
     expect(runner.view.status).toBe('paused');
     expect(sim.targetW).toBeUndefined();
+    runner.resume(); // pressed while still barely pedaling: brake must stay off
+    await advance(5000);
+    expect(runner.view.status).toBe('paused');
+    expect(sim.targetW).toBeUndefined();
     sim.cadenceRpm = 85;
-    runner.resume();
-    await advance(1000);
+    await advance(4000);
     expect(runner.view.status).toBe('running');
+    expect(sim.targetW).toBe(85);
+    runner.stop();
+    await advance(500);
+    await done;
+    await session.close();
+    sim.stop();
+  });
+
+  it('does not start ERG until the rider has held 50+ rpm for 5 s', async () => {
+    const { sim, session, runner } = await setup();
+    sim.cadenceRpm = 0;
+    const done = runner.run();
+    await advance(40_000); // free spin is over, but nobody is pedaling
+    expect(runner.view.step?.kind).toBe('free');
+    expect(sim.targetW).toBeUndefined();
+    sim.cadenceRpm = 20; // a half-hearted turn of the pedals is not enough
+    await advance(10_000);
+    expect(runner.view.step?.kind).toBe('free');
+    sim.cadenceRpm = 80;
+    await advance(3000);
+    expect(runner.view.step?.kind).toBe('free'); // not held long enough yet
+    await advance(4000);
+    expect(runner.view.step?.kind).toBe('erg');
     expect(sim.targetW).toBe(85);
     runner.stop();
     await advance(500);

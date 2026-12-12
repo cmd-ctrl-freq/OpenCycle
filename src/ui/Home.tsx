@@ -18,18 +18,19 @@ export function Home() {
         )}
       </div>
       <div class="panel">
-        <h2>Testing status</h2>
+        <h2>Ride</h2>
+        <p>
+          Pick a workout on the <a href="#/workouts">workouts page</a>, or import your own .zwo, .erg or .mrc files. The
+          trainer holds each target in ERG mode, and everything stays in this browser.
+        </p>
+        <a class="button primary" href="#/workouts">Choose a workout</a>
+      </div>
+      <div class="panel">
+        <h2>Trainer checks</h2>
         <ol>
-          <li>
-            <a href="#/probe">Trainer probe</a>: about 5 minutes, no riding. Checks that this browser can see the trainer and
-            which control paths answer. <span class="good">Done for the H3 (fw 31.059): GO.</span>
-          </li>
-          <li>
-            <a href="#/bench">Bench test</a>: an easy spin of about 7 minutes with a break. Checks that the trainer really
-            follows ERG targets, and how quickly.
-          </li>
+          <li><a href="#/probe">Trainer probe</a>: done for the H3 (fw 31.059): <span class="good">GO</span>.</li>
+          <li><a href="#/bench">Bench test</a>: done: <span class="good">ERG works on FTMS and Wahoo</span>, settling in ~3–4 s.</li>
         </ol>
-        <p class="muted">ERG workouts unlock after the bench test results are in.</p>
         {!isSimMode() && <p class="muted">Developer tip: add <code>?sim=1</code> to the URL to try everything against a simulated H3.</p>}
       </div>
     </>
