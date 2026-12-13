@@ -160,6 +160,23 @@ Requested 2026-12-12. Post-MVP; it builds on sim (slope) mode.
   - Open question: cheating (each device reports its own power). Fine for friendly rides; races would need more.
 - [ ] Safety as in workouts: a cap on grade resistance, the low-cadence release, and STOP always available.
 
+## Backlog: remote controls (phone, Pebble watch, voice)
+
+Requested 2026-12-12. Control the ride without reaching for the laptop: pause/resume, skip, ±5% intensity, end
+(with confirmation), and glanceable target / power / interval time.
+
+- [ ] **Phone as a remote**: open a page on the phone and pair it with the ride, e.g. by scanning a QR code shown on
+      the ride screen. It needs a link between the two browsers (WebRTC with a tiny signalling service, shared with
+      the multiplayer work, or the dev server when on the same network). Big buttons, works with sweaty hands.
+- [ ] **Pebble watch**: buttons for pause / skip / ± intensity, and the screen shows target, power and time left;
+      a vibration at interval changes. Pebble apps talk to the outside world through the phone (PebbleKit JS in
+      the Pebble phone app), so this builds on the phone link. Check the current Pebble SDK and phone app (PebbleOS
+      is open source now and new Pebble hardware exists) before designing.
+- [ ] **Voice control (maybe)**: short commands ("pause", "resume", "skip", "harder", "easier"). Chrome's speech
+      recognition sends audio to Google's servers, which clashes with local-first; prefer an on-device option, or
+      make it clearly opt-in. Must not mishear "end" during a ride: confirm anything that stops the ride.
+- [ ] Same safety rules as on the laptop: a remote can always pause or release, and stopping never depends on it.
+
 ## Known gaps and ideas
 
 - Not yet ridden on the H3: workout ramps, pause/skip/intensity, heart rate, sounds, FIT upload.
