@@ -4,6 +4,7 @@ import { formatClock, totalDurationS } from '../workout/timeline';
 import { WorkoutChart } from '../ui/WorkoutChart';
 import { CATEGORY_LABEL } from '../workout/builtin';
 import type { Workout, WorkoutCategory } from '../workout/types';
+import { LENGTH_FILTERS, matchesLength, type LengthFilter } from '../workout/lengthFilter';
 
 const SOURCE: Record<string, string> = { builtin: 'built-in', zwo: '.zwo', erg: '.erg', mrc: '.mrc' };
 
@@ -25,6 +26,8 @@ export function WorkoutsPage() {
   const [ftp, setFtp] = useState<number | undefined>(loadSettings().ftpW);
   const [list, setList] = useState(allWorkouts());
   const [filter, setFilter] = useState<Filter>('all');
+  const [length, setLength] = useState<LengthFilter>('any');
+  const shown = list.filter((w) => matches(w, filter) && matchesLength(w, length));
   const [messages, setMessages] = useState<{ ok: boolean; text: string }[]>([]);
 
   function changeFtp(v: string) {
@@ -69,13 +72,20 @@ export function WorkoutsPage() {
         {messages.map((m, i) => <p key={i} class={m.ok ? 'good' : 'bad'}>{m.text}</p>)}
       </div>
 
-      <div class="row filters" role="group" aria-label="Filter workouts">
+      <div class="row filters" role="group" aria-label="Filter by type">
         {FILTERS.map(([f, label]) => (
           <button key={f} class={filter === f ? 'primary' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}</button>
         ))}
       </div>
 
-      {list.filter((w) => matches(w, filter)).map((w) => (
+      <div class="row filters" role="group" aria-label="Filter by length">
+        {LENGTH_FILTERS.map(([f, label]) => (
+          <button key={f} class={length === f ? 'primary' : ''} aria-pressed={length === f} onClick={() => setLength(f)}>{label}</button>
+        ))}
+      </div>
+      {shown.length === 0 && <p class="muted" data-testid="no-workouts">No workouts match these filters.</p>}
+
+      {shown.map((w) => (
         <div class="panel workout" key={w.id} data-testid="workout-card">
           <div class="row spread">
             <h2>{w.name}</h2>

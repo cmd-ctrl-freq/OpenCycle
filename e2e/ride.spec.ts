@@ -84,6 +84,19 @@ test('filter the workout library and ride a short-interval session on the simula
   await expect(card.getByText(/Billat et al\. 2000/)).toBeVisible();
   await expect(card.getByLabel('Difficulty 4 of 5')).toBeVisible();
 
+
+  await page.getByRole('button', { name: '90+ min' }).click();
+  await expect(cards).toHaveCount(0);
+  await expect(page.getByTestId('no-workouts')).toBeVisible();
+  await page.getByRole('button', { name: 'Endurance', exact: true }).click();
+  await expect(cards.filter({ hasText: 'Endurance 90' })).toBeVisible();
+  await expect(cards.filter({ hasText: 'Endurance 60' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Under 30 min' }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('Easy spin 20');
+  await page.getByRole('button', { name: 'Any length' }).click();
+  await page.getByRole('button', { name: 'VO2max', exact: true }).click();
+
   await card.getByRole('link', { name: 'Ride' }).click();
   await expect(page.getByText(/Warm-up: 10:00 113→175 W/)).toBeVisible();
 });

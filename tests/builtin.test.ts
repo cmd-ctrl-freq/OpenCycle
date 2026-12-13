@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BUILTIN_WORKOUTS, CATEGORY_LABEL } from '../src/workout/builtin';
 import { totalDurationS } from '../src/workout/timeline';
 import type { Segment, WorkoutCategory } from '../src/workout/types';
+import { LENGTH_FILTERS, matchesLength } from '../src/workout/lengthFilter';
 
 const peak = (s: Segment) => Math.max(s.start ?? 0, s.end ?? 0);
 const isWork = (s: Segment) => !/^(Warm-up|Cool-down)/.test(s.label ?? '');
@@ -100,5 +101,17 @@ describe('built-in workout library', () => {
       'vandever', 'dicks', 'pettit', 'andrews', 'baxter', 'brasted', 'mount field', 'mills', 'geiger', 'eichorn',
       'bald knob', 'gorby', "jon's mix", 'full frontal', 'half is easy', 'the rookie', 'sufferfest', 'trainerroad workout'];
     for (const b of branded) expect(text.includes(b), b).toBe(false);
+  });
+});
+
+describe('length filter', () => {
+  const mk = (min: number) => ({ id: 'x', name: 'x', source: 'builtin' as const, cues: [], segments: [{ durationS: min * 60, kind: 'steady' as const, unit: 'ftp' as const, start: 0.5, end: 0.5 }] });
+  it('puts each length in one 30-minute range, lower bound included', () => {
+    const cases: [number, string][] = [[20, 'under30'], [29.9, 'under30'], [30, '30-60'], [59, '30-60'], [60, '60-90'], [89, '60-90'], [90, '90+'], [180, '90+']];
+    for (const [min, want] of cases)
+      for (const [f] of LENGTH_FILTERS) expect(matchesLength(mk(min), f), `${min} min in ${f}`).toBe(f === want || f === 'any');
+  });
+  it('every range has built-in workouts', () => {
+    for (const [f] of LENGTH_FILTERS) expect(BUILTIN_WORKOUTS.some((w) => matchesLength(w, f)), f).toBe(true);
   });
 });

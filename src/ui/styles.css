@@ -63,6 +63,7 @@ svg.wchart line.now { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-
 ul.segments { columns: 2; font-size: 0.9rem; color: var(--muted); }
 .panel.workout h2 { margin: 0; }
 .small { font-size: 0.85em; }
-.filters { flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filters { flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.filters + .filters { margin-bottom: 16px; }
 .filters button { padding: 6px 12px; }
 .dots { letter-spacing: 1px; }
