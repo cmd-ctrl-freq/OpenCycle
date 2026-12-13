@@ -31,6 +31,8 @@ Web Bluetooth needs Chrome or Edge (desktop or Android) and a secure origin: htt
 - [x] M2 result on the real H3: **ERG works** on FTMS and Wahoo, settling in ~3–4 s
 - [x] M3 workouts (.zwo/.erg/.mrc import, built-ins), ERG workout player, ride screen (`#/workouts`, `#/ride/…`)
 - [x] Ride history saved as you ride (IndexedDB, crash-safe), FIT export, heart rate straps, interval sounds
+- [x] 33 built-in workouts across recovery, endurance, tempo, sweet spot, threshold, VO2max and anaerobic, each
+      with its source (studies, Allen & Coggan, coaching convention); generic structures only, no branded workouts
 - [ ] M3 result: first real ride (`docs/testing/tier3.md`)
 
 See `docs/testing/` for the on-bike test protocols.

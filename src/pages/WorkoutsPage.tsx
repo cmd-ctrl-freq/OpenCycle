@@ -2,12 +2,29 @@ import { useState } from 'preact/hooks';
 import { allWorkouts, deleteWorkout, importWorkout, loadSettings, saveSettings } from '../workout/library';
 import { formatClock, totalDurationS } from '../workout/timeline';
 import { WorkoutChart } from '../ui/WorkoutChart';
+import { CATEGORY_LABEL } from '../workout/builtin';
+import type { Workout, WorkoutCategory } from '../workout/types';
 
 const SOURCE: Record<string, string> = { builtin: 'built-in', zwo: '.zwo', erg: '.erg', mrc: '.mrc' };
+
+type Filter = 'all' | 'yours' | WorkoutCategory;
+const FILTERS: [Filter, string][] = [
+  ['all', 'All'],
+  ...(Object.entries(CATEGORY_LABEL) as [WorkoutCategory, string][]),
+  ['yours', 'Your imports'],
+];
+const DIFFICULTY = ['', 'easy', 'moderate', 'hard', 'very hard', 'near-maximal'];
+
+function matches(w: Workout, f: Filter): boolean {
+  if (f === 'all') return true;
+  if (f === 'yours') return w.source !== 'builtin';
+  return w.info?.category === f;
+}
 
 export function WorkoutsPage() {
   const [ftp, setFtp] = useState<number | undefined>(loadSettings().ftpW);
   const [list, setList] = useState(allWorkouts());
+  const [filter, setFilter] = useState<Filter>('all');
   const [messages, setMessages] = useState<{ ok: boolean; text: string }[]>([]);
 
   function changeFtp(v: string) {
@@ -52,13 +69,26 @@ export function WorkoutsPage() {
         {messages.map((m, i) => <p key={i} class={m.ok ? 'good' : 'bad'}>{m.text}</p>)}
       </div>
 
-      {list.map((w) => (
+      <div class="row filters" role="group" aria-label="Filter workouts">
+        {FILTERS.map(([f, label]) => (
+          <button key={f} class={filter === f ? 'primary' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}</button>
+        ))}
+      </div>
+
+      {list.filter((w) => matches(w, filter)).map((w) => (
         <div class="panel workout" key={w.id} data-testid="workout-card">
           <div class="row spread">
             <h2>{w.name}</h2>
             <span class="muted">{formatClock(totalDurationS(w))} · {SOURCE[w.source]}</span>
           </div>
-          {w.description && <p class="muted">{w.description}</p>}
+          {w.info && (
+            <p class="muted" data-testid="workout-meta">
+              {CATEGORY_LABEL[w.info.category]} · <span class="dots" aria-label={`Difficulty ${w.info.difficulty} of 5`}>{'●'.repeat(w.info.difficulty)}{'○'.repeat(5 - w.info.difficulty)}</span> {DIFFICULTY[w.info.difficulty]}
+            </p>
+          )}
+          {w.description && <p>{w.description}</p>}
+          {w.info?.note && <p class="muted">{w.info.note}</p>}
+          {w.info && <p class="muted small">Based on: {w.info.basis}</p>}
           <WorkoutChart workout={w} ftpW={ftp ?? 200} height={70} />
           <div class="row">
             <a class="button primary" href={`#/ride/${encodeURIComponent(w.id)}`}>Ride</a>

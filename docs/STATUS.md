@@ -25,6 +25,7 @@ sandbox, workout editor, sim/slope mode, which is post-MVP).
 | M2 result on the real H3 | **ERG works on FTMS and Wahoo** | 2026-12-12, `captures/h3-bench-2026-12-12.json` |
 | M3 workouts, player, ride screen (`#/workouts`, `#/ride/<id>`) | done | |
 | Pre-ride extras: ride history (`#/rides`), FIT export, HR strap, interval sounds | done | pulled forward from post-MVP at the user's request |
+| Workout library: 33 built-ins with sources, category filter | done | structures only; no branded names or files |
 | M3 result: first real ride | **pending** | `docs/testing/tier3.md` |
 
 ## What we know about the rider's H3
@@ -109,5 +110,9 @@ docs/testing/   tier1 (probe), tier2 (bench), tier3 (first ride) instructions
 - Not yet ridden on the H3: workout ramps, pause/skip/intensity, heart rate, sounds, FIT upload.
 - `?sim=1` rides at high `rideScale` produce compressed FIT timestamps and small kJ numbers. That's expected.
 - The bench test's last "Brake released" step logs a release but doesn't check that power dropped.
+- Workouts left out because they need resistance mode, not ERG: Tabata, 30-s all-out sprints, 6-10 s sprints,
+  20-min and 8-min FTP tests. Also left out: 30/15 (15-s recoveries are too short for the H3's ~3.5 s settling) and
+  the ramp test (needs "until failure" and a result screen). The H3 has only been measured on small 35 W steps;
+  30/30 and 40/20 step by 100+ W, so check how they feel before trusting them.
 - Not built yet: remembering the trainer (`navigator.bluetooth.getDevices`), GitHub Pages hosting, workout editor,
   ride history export/import between browsers, sim/slope mode (post-MVP).

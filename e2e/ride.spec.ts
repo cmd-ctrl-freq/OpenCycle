@@ -69,3 +69,21 @@ test('ending a ride needs a second tap and releases the brake', async ({ page })
   await page.getByRole('button', { name: 'Tap again to end' }).click();
   await expect(page.getByTestId('ride-result')).toHaveText('Ride ended. Brake released.');
 });
+
+test('filter the workout library and ride a short-interval session on the simulator', async ({ page }) => {
+  await page.goto('/?sim=1&rideScale=20#/workouts');
+  await page.getByTestId('ftp').fill('250');
+  await page.getByTestId('ftp').blur();
+  const cards = page.getByTestId('workout-card');
+  expect(await cards.count()).toBeGreaterThanOrEqual(30);
+
+  await page.getByRole('button', { name: 'VO2max', exact: true }).click();
+  await expect(cards.filter({ hasText: 'VO2max 4×8' })).toBeVisible();
+  await expect(cards.filter({ hasText: 'Easy spin 20' })).toHaveCount(0);
+  const card = cards.filter({ hasText: '30/30 intervals' });
+  await expect(card.getByText(/Billat et al\. 2000/)).toBeVisible();
+  await expect(card.getByLabel('Difficulty 4 of 5')).toBeVisible();
+
+  await card.getByRole('link', { name: 'Ride' }).click();
+  await expect(page.getByText(/Warm-up: 10:00 113→175 W/)).toBeVisible();
+});
