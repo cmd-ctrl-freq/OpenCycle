@@ -13,9 +13,10 @@ interval changes, and the controls. It's all zone 1–2.
    - **Pause**: the brake lets go and the clock stops. Press **Resume**, then spin up again.
    - **Skip interval**: jumps to the cool-down.
    - **Sounds**: you should hear three beeps before each interval change and a chime at the end.
-5. At the end, press **Download trainer capture** and put the file in `captures/`. **Download FIT** gives you a file
+5. At the end, press **Download trainer log** and put the file in `captures/`. **Download FIT** gives you a file
    to upload to Strava, Garmin Connect or intervals.icu. The ride is also saved under **Rides**, even if the tab closes
-   mid-ride.
+   mid-ride. The trainer log of your most recent ride is kept there too (**Trainer log** button), saved every 30 s while
+   you ride; each new ride replaces it.
 
 ## What to look for
 - Does resistance follow the warm-up ramp smoothly, or does it step or lag?

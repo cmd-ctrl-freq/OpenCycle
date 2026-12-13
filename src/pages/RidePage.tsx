@@ -165,7 +165,7 @@ export function RidePage({ id }: { id: string }) {
     if (hr) player.setHeartRateSource(() => hr.current());
     const saver = new RideAutosaver(getRideStore(), {
       workout: workout!, ftpW, trainer: session.info.name, heartRateStrap: hr?.name,
-    });
+    }, rec);
     saverRef.current = saver;
     saver.attach(player);
     player.onUpdate((v) => setView({ ...v }));
@@ -281,7 +281,7 @@ export function RidePage({ id }: { id: string }) {
             <button class="primary" disabled={!summary.samples.length}
               onClick={() => downloadFile(rideFileName(summary.startedAt, summary.workoutName, 'fit'), encodeRideFit(summary.samples))}>Download FIT</button>
             <button onClick={() => downloadFile(rideFileName(summary.startedAt, summary.workoutName, 'json'), JSON.stringify(summary, null, 1), 'application/json')}>Download ride data</button>
-            <button onClick={() => recRef.current && downloadCapture(recRef.current, 'ride')}>Download trainer capture</button>
+            <button onClick={() => recRef.current && downloadCapture(recRef.current, 'ride')}>Download trainer log</button>
             <a class="button" href="#/rides">Ride history</a>
           </div>
         </div>

@@ -3,6 +3,7 @@
  * closed tab, a crash or a laptop that shuts down only loses the last few seconds.
  */
 import type { Workout } from '../workout/types';
+import type { Capture, CaptureRecorder } from '../ble/capture';
 import type { RideSample, RideStatus, RideSummary, RideView, WorkoutPlayer } from './player';
 
 export type RecordStatus = RideStatus | 'in-progress' | 'interrupted';
@@ -21,16 +22,31 @@ export interface RideRecord {
   samples: RideSample[];
 }
 
+/**
+ * The full trainer log (every Bluetooth message) of the most recent ride. Only one is kept:
+ * each new ride replaces it, so storage doesn't grow with the history.
+ */
+export interface SavedCapture {
+  rideId: string;
+  capture: Capture;
+}
+
 export interface RideStore {
   put(r: RideRecord): Promise<void>;
   get(id: string): Promise<RideRecord | undefined>;
   all(): Promise<RideRecord[]>;
+  /** Deletes the ride, and the saved capture too if it belongs to that ride. */
   delete(id: string): Promise<void>;
+  putLastCapture(c: SavedCapture): Promise<void>;
+  lastCapture(): Promise<SavedCapture | undefined>;
 }
 
 /** An in-progress ride not saved for this long was cut off (tab closed, crash, power loss). */
 export const INTERRUPTED_AFTER_MS = 60_000;
 export const AUTOSAVE_MS = 5000;
+/** The capture is much bigger than the samples, so it's saved less often. */
+export const CAPTURE_SAVE_MS = 30_000;
+const LAST_CAPTURE_KEY = 'last';
 
 export function effectiveStatus(r: RideRecord, now = Date.now()): RecordStatus {
   return r.status === 'in-progress' && now - r.updatedAt > INTERRUPTED_AFTER_MS ? 'interrupted' : r.status;
@@ -68,10 +84,16 @@ export function rideStats(samples: RideSample[]): RideStats {
 
 export class MemoryRideStore implements RideStore {
   private m = new Map<string, string>();
+  private cap?: string;
   async put(r: RideRecord) { this.m.set(r.id, JSON.stringify(r)); }
   async get(id: string) { const v = this.m.get(id); return v ? (JSON.parse(v) as RideRecord) : undefined; }
   async all() { return [...this.m.values()].map((v) => JSON.parse(v) as RideRecord); }
-  async delete(id: string) { this.m.delete(id); }
+  async delete(id: string) {
+    this.m.delete(id);
+    if (this.cap && (JSON.parse(this.cap) as SavedCapture).rideId === id) this.cap = undefined;
+  }
+  async putLastCapture(c: SavedCapture) { this.cap = JSON.stringify(c); }
+  async lastCapture() { return this.cap ? (JSON.parse(this.cap) as SavedCapture) : undefined; }
 }
 
 export class IdbRideStore implements RideStore {
@@ -79,19 +101,23 @@ export class IdbRideStore implements RideStore {
 
   private open(): Promise<IDBDatabase> {
     this.db ??= new Promise((resolve, reject) => {
-      const req = indexedDB.open('opencycle', 1);
-      req.onupgradeneeded = () => req.result.createObjectStore('rides', { keyPath: 'id' });
+      const req = indexedDB.open('opencycle', 2);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('rides')) db.createObjectStore('rides', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('captures')) db.createObjectStore('captures');
+      };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
     return this.db;
   }
 
-  private async run<T>(mode: IDBTransactionMode, op: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  private async run<T>(mode: IDBTransactionMode, op: (s: IDBObjectStore) => IDBRequest<T>, store = 'rides'): Promise<T> {
     const db = await this.open();
     return new Promise<T>((resolve, reject) => {
-      const tx = db.transaction('rides', mode);
-      const req = op(tx.objectStore('rides'));
+      const tx = db.transaction(store, mode);
+      const req = op(tx.objectStore(store));
       tx.oncomplete = () => resolve(req.result);
       tx.onerror = () => reject(tx.error ?? req.error);
       tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
@@ -101,7 +127,12 @@ export class IdbRideStore implements RideStore {
   async put(r: RideRecord) { await this.run('readwrite', (s) => s.put(r)); }
   get(id: string) { return this.run('readonly', (s) => s.get(id) as IDBRequest<RideRecord | undefined>); }
   all() { return this.run('readonly', (s) => s.getAll() as IDBRequest<RideRecord[]>); }
-  async delete(id: string) { await this.run('readwrite', (s) => s.delete(id)); }
+  async delete(id: string) {
+    await this.run('readwrite', (s) => s.delete(id));
+    if ((await this.lastCapture())?.rideId === id) await this.run('readwrite', (s) => s.delete(LAST_CAPTURE_KEY), 'captures');
+  }
+  async putLastCapture(c: SavedCapture) { await this.run('readwrite', (s) => s.put(c, LAST_CAPTURE_KEY), 'captures'); }
+  lastCapture() { return this.run('readonly', (s) => s.get(LAST_CAPTURE_KEY) as IDBRequest<SavedCapture | undefined>, 'captures'); }
 }
 
 let defaultStore: RideStore | undefined;
@@ -115,6 +146,7 @@ const TERMINAL: RecordStatus[] = ['finished', 'ended', 'failed'];
 /** Saves a ride as it happens: every AUTOSAVE_MS while riding, and at once when it ends. */
 export class RideAutosaver {
   private lastSave = 0;
+  private lastCaptureSave = 0;
   private lastStatus?: string;
   private saving: Promise<void> = Promise.resolve();
   readonly record: RideRecord;
@@ -124,6 +156,8 @@ export class RideAutosaver {
   constructor(
     private readonly store: RideStore,
     init: Omit<RideRecord, 'id' | 'startedAt' | 'updatedAt' | 'status' | 'samples'>,
+    /** The ride's trainer log; saved as the store's one "last capture", replacing the previous ride's. */
+    private readonly capture?: CaptureRecorder,
   ) {
     const startedAt = new Date().toISOString();
     this.record = { ...init, id: `ride:${startedAt}`, startedAt, updatedAt: Date.now(), status: 'in-progress', samples: [] };
@@ -149,7 +183,17 @@ export class RideAutosaver {
       rest = r;
     }
     const rec: RideRecord = { ...this.record, updatedAt: this.lastSave, status, samples: samples.slice(), summary: rest };
-    this.saving = this.saving.then(() => this.store.put(rec)).then(
+    const withCapture = this.capture && (status !== 'in-progress' || this.lastSave - this.lastCaptureSave >= CAPTURE_SAVE_MS);
+    let cap: SavedCapture | undefined;
+    if (withCapture) {
+      this.lastCaptureSave = this.lastSave;
+      const c = this.capture!.capture;
+      cap = { rideId: rec.id, capture: { ...c, events: c.events.slice() } };
+    }
+    this.saving = this.saving.then(async () => {
+      await this.store.put(rec);
+      if (cap) await this.store.putLastCapture(cap);
+    }).then(
       () => { this.error = undefined; },
       (e) => { this.error = `Could not save the ride: ${String(e)}`; },
     );

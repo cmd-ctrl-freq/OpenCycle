@@ -37,6 +37,9 @@ test('set FTP, import a .zwo, and ride a workout to the end on the simulator', a
   await expect(item).toContainText('Easy spin 20');
   await expect(item).toContainText('completed');
   await expect(item).toContainText('bpm avg');
+  const log = page.waitForEvent('download');
+  await item.getByTestId('ride-capture').click();
+  expect((await log).suggestedFilename()).toMatch(/^opencycle-ride-.+\.json$/);
   await item.getByRole('button', { name: 'Show chart' }).click();
   await expect(item.locator('svg.wchart')).toBeVisible();
 });
@@ -55,6 +58,7 @@ test('a ride survives a page reload: it is already in the history', async ({ pag
   await expect(item).toContainText('Endurance 45');
   await expect(item).toContainText('in progress');
   await expect(item.getByRole('button', { name: 'Download FIT' })).toBeEnabled();
+  await expect(item.getByTestId('ride-capture')).toBeVisible(); // the trainer log survived too
 });
 
 test('ending a ride needs a second tap and releases the brake', async ({ page }) => {

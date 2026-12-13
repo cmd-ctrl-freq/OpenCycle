@@ -83,7 +83,7 @@ src/trainer/    control drivers, command scheduler, telemetry merge, session wit
                 pedal gate (sustained cadence), heart rate monitor
 src/bench/      Tier 2 bench plan, runner (STOP / too hard / low-cadence release), transition analysis
 src/workout/    workout model, .zwo and .erg/.mrc parsers, timeline maths, built-ins, localStorage library (FTP)
-src/ride/       workout player, ride history (IndexedDB) + autosave, interval sounds
+src/ride/       workout player, ride history (IndexedDB) + autosave, last ride's trainer log (one kept), interval sounds
 src/export/     FIT activity export
 src/pages/      Probe, Bench, Workouts, Ride, Rides pages
 captures/       real H3 captures, replayed in tests

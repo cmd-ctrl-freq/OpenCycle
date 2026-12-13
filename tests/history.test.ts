@@ -6,7 +6,8 @@ import { SimTransport } from '../src/ble/sim';
 import { SVC } from '../src/protocols/uuids';
 import { TrainerSession } from '../src/trainer/session';
 import { WorkoutPlayer, type RideSample } from '../src/ride/player';
-import { AUTOSAVE_MS, INTERRUPTED_AFTER_MS, MemoryRideStore, RideAutosaver, effectiveStatus, rideStats } from '../src/ride/store';
+import { CaptureRecorder, recordDevice } from '../src/ble/capture';
+import { AUTOSAVE_MS, CAPTURE_SAVE_MS, INTERRUPTED_AFTER_MS, MemoryRideStore, RideAutosaver, effectiveStatus, rideStats } from '../src/ride/store';
 import { cueDue } from '../src/ride/sounds';
 import { encodeRideFit, fitCrc, FIT_EPOCH_OFFSET_S } from '../src/export/fit';
 import { BUILTIN_WORKOUTS } from '../src/workout/builtin';
@@ -108,6 +109,45 @@ describe('ride history', () => {
     expect(effectiveStatus(rec, now)).toBe('interrupted');
     expect(effectiveStatus({ ...rec, updatedAt: now }, now)).toBe('in-progress');
     expect(rideStats(samples)).toEqual({ durationS: 120, avgPowerW: 150, maxPowerW: 150, avgCadence: 90, avgHeartRate: 130, maxHeartRate: 130, workKj: 18 });
+  });
+
+  it('keeps the trainer log of the latest ride only, saved during the ride and in full at the end', async () => {
+    const store = new MemoryRideStore();
+    const ride = async (minutes: number) => {
+      const sim = runningSim();
+      const rec = new CaptureRecorder('ride', 'sim');
+      const session = new TrainerSession(recordDevice(sim, rec));
+      await session.open();
+      const w = BUILTIN_WORKOUTS[0];
+      const player = new WorkoutPlayer(session, w, { ftpW: 200 }, rec);
+      const saver = new RideAutosaver(store, { workout: w, ftpW: 200 }, rec);
+      saver.attach(player);
+      const done = player.run();
+      await advance(10_000);
+      const first = await store.lastCapture();
+      expect(first?.rideId).toBe(saver.record.id); // saved with the first autosave, so a crash keeps it
+      const n = first!.capture.events.length;
+      await advance(AUTOSAVE_MS + 500);
+      expect((await store.lastCapture())!.capture.events.length).toBe(n); // not rewritten every 5 s
+      await advance(minutes * 60_000);
+      expect((await store.lastCapture())!.capture.events.length).toBeGreaterThan(n);
+      player.end();
+      await advance(500);
+      await saver.finish(await done);
+      expect((await store.lastCapture())!.capture.events.length).toBe(rec.capture.events.length);
+      await session.close();
+      sim.stop();
+      return saver.record.id;
+    };
+    expect(CAPTURE_SAVE_MS).toBeGreaterThan(AUTOSAVE_MS);
+    const a = await ride(1);
+    const b = await ride(1);
+    expect((await store.lastCapture())!.rideId).toBe(b); // the new ride replaced the old log
+    await store.delete(a);
+    expect((await store.lastCapture())!.rideId).toBe(b);
+    await store.delete(b);
+    expect(await store.lastCapture()).toBeUndefined();
+    expect(a).not.toBe(b);
   });
 
   it('does not keep rides with no samples', async () => {

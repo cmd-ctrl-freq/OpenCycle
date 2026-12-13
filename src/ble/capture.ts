@@ -156,10 +156,11 @@ export function recordDevice(d: BleDevice, r: CaptureRecorder): BleDevice {
   };
 }
 
-export function downloadCapture(r: CaptureRecorder, filenameHint: string): void {
-  const blob = new Blob([r.toJSON()], { type: 'application/json' });
+export function downloadCapture(r: CaptureRecorder | Capture, filenameHint: string): void {
+  const c = r instanceof CaptureRecorder ? r.capture : r;
+  const blob = new Blob([JSON.stringify(c, null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
-  const stamp = r.capture.startedAt.replace(/[:.]/g, '-');
+  const stamp = c.startedAt.replace(/[:.]/g, '-');
   a.href = URL.createObjectURL(blob);
   a.download = `opencycle-${filenameHint}-${stamp}.json`;
   a.click();
