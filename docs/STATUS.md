@@ -105,6 +105,32 @@ docs/testing/   tier1 (probe), tier2 (bench), tier3 (first ride) instructions
 - Protocol code is written from specs and public notes (see `docs/references.md`). Nothing is copied from GPL/AGPL
   projects.
 
+## Backlog: workouts left out of the library (to build later)
+
+These are standard sessions from the workout research (the research report is untracked, in
+`reports/Community ERG workout library.md`). They were left out because the app can't run them well yet. Each needs
+the feature in brackets first.
+
+- [ ] **Resistance mode** (FTMS set resistance / Wahoo level / free segment where the rider sets the power). It
+      unlocks:
+  - [ ] Tabata 20/10: 8 × 20 s hard / 10 s rest (Tabata et al. 1996), near-maximal
+  - [ ] Sprint intervals 30 s: 4-6 × 30 s all-out, 4 min easy (Burgomaster 2005, Gibala 2006)
+  - [ ] Neuromuscular sprints: 8 × 6-10 s max, 4 min easy
+  - [ ] 20-minute FTP test (Allen & Coggan): full warm-up with a 5-min hard effort, then 20 min all-out,
+        FTP = 95% of the average [also needs a result screen and "save as my FTP"]
+  - [ ] 8-minute FTP test: 2 × 8 min all-out, 10 min easy between, FTP = 90% of the better one [result screen]
+  - [ ] Long threshold test (Kolie Moore baseline): 10 min at 93%, 15 min at 100%, then a free build to
+        exhaustion; FTP = average of the whole test [result screen]
+- [ ] **Ramp test** [needs an open-ended "until you stop" segment and a result screen]: +6% FTP (or +20 W) per
+      minute from ~50% FTP, FTP = 75% of best 1-minute power. Runs in ERG. Maximal; never part of on-bike testing.
+- [ ] **30/15 intervals** (Rønnestad 2015/2020: 3 sets of 13 × 30 s / 15 s, 3 min between) [needs either resistance
+      mode or proof the H3 settles fast enough: measure large steps such as 90↔180 W, briefly and easily]
+- [ ] **Short-interval lead-in** for 30/30, 40/20 and surges: send each new target a second or two early and show a
+      "spin up" cue. Untested practice; check with a capture.
+- [ ] Optional extras the research mentioned: sweet spot 4×10 / 3×12 / 2×30 / 1×60, tempo 3×20 / 2×30 / 1×60,
+      threshold 3×12 / 3×15, over-under variants (2/2, 45 s/15 s), 6×3 at 120%, 5×8 at 105%, anaerobic
+      3 × (6 × 1 min at 120%).
+
 ## Known gaps and ideas
 
 - Not yet ridden on the H3: workout ramps, pause/skip/intensity, heart rate, sounds, FIT upload.
