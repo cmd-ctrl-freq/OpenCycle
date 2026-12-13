@@ -56,6 +56,10 @@ sandbox, workout editor, sim/slope mode, which is post-MVP).
 
 ## Running it
 
+- **Live site: https://cmd-ctrl-freq.github.io/OpenCycle/** (published 2026-12-12). Every push to `main` runs the
+  unit tests and build in GitHub Actions (`.github/workflows/pages.yml`) and republishes; a failing test keeps the
+  last good version live. The sandbox token can't re-run workflows or change Pages settings: push a commit instead.
+
 ```bash
 npm run dev          # http://localhost:5173 (dev server; restart it after a reboot)
 npm test             # unit tests (84)
