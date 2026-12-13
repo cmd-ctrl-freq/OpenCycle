@@ -120,6 +120,11 @@ describe('.erg / .mrc parsing', () => {
     expect(targetAt(w, 0, 200)).toBeCloseTo(100);
   });
 
+  it('skips comment lines inside the course data', () => {
+    const w = parseWorkoutFile('c.erg', ERG.replace('0.00\t100', '; warmup\n0.00\t100\n# note\n// another'), 'c');
+    expect(w.segments).toHaveLength(3);
+  });
+
   it('rejects time going backwards', () => {
     expect(() => parseWorkoutFile('b.erg', ERG.replace('7.50\t120', '4.00\t120'), 'b')).toThrow(/backwards/);
   });
@@ -159,6 +164,19 @@ describe('local library', () => {
     expect(importedWorkouts(s)).toEqual([]);
     saveSettings({ ftpW: 210 }, s);
     expect(loadSettings(s)).toEqual({ ftpW: 210 });
+  });
+
+  it('skips malformed saved entries instead of failing the whole list', () => {
+    const s = mem();
+    const good = importWorkout('blocks.erg', ERG, s);
+    const noCues = { id: 'nc', name: 'No cues', source: 'custom', segments: [{ durationS: 60, kind: 'free', unit: 'ftp' }] };
+    s.setItem('opencycle.workouts.v1', JSON.stringify([
+      null, 3, 'x', {}, { id: 'a', name: 'No segments', segments: [] },
+      { id: 'b', name: 'Bad segment', segments: [{ durationS: 60, kind: 'steady', unit: 'ftp' }] },
+      good, noCues,
+    ]));
+    expect(importedWorkouts(s).map((w) => w.id)).toEqual([good.id, 'nc']);
+    expect(importedWorkouts(s)[1].cues).toEqual([]);
   });
 
   it('does not store files that fail to parse', () => {

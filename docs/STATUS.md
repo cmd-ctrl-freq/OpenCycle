@@ -1,6 +1,6 @@
 # OpenCycle: project status and handoff notes
 
-_Last updated 2026-12-12. Everything below is committed and pushed (`main` at `ece7a3a` when this was written)._
+_Last updated 2026-12-14. Everything below is committed and pushed to `main`._
 
 ## Where things stand
 
@@ -11,8 +11,26 @@ _Last updated 2026-12-12. Everything below is committed and pushed (`main` at `e
 - the trainer capture, put in `captures/`
 
 After that ride: tune anything the capture shows (ramp smoothness, target refresh), then decide what comes next
-(ideas: remembering the trainer between rides, hosting on GitHub Pages so a phone or tablet can be used without the
-sandbox, workout editor, sim/slope mode, which is post-MVP).
+(ideas: remembering the trainer between rides, sim/slope mode, which is post-MVP, and the backlogs below). GitHub
+Pages hosting and the workout builder are done.
+
+## Overnight work (2026-12-13/14, rider asleep)
+
+Rule for the night: only low-risk fixes, each with a test, nothing that changes how the trainer is driven during a
+ride (the first real ride comes next). Unit tests, build and all 12 Playwright tests run before each push.
+
+Batch 1:
+- Simulator rides (`?sim=1`) now use their own IndexedDB database (`opencycle-sim`), so they no longer show up in
+  the real ride history or replace the real last-ride trainer log. Older simulator rides already in the real history
+  stay there; delete them from the Rides page.
+- A broken link such as `#/ride/%` no longer blanks the app (`decodeId` in `src/ui/links.ts`).
+- A malformed saved workout is skipped instead of blanking the Workouts page (`importedWorkouts` validates entries).
+  The next save or delete rewrites the list without it.
+- `.erg`/`.mrc` files with comment lines (`;`, `#`, `//`) in `[COURSE DATA]` import.
+- Probe, Bench and Ride pages explain a missing Web Bluetooth (iPhone, iPad, Firefox) instead of a raw TypeError.
+- A failed ride delete shows an error on the Rides page.
+- Builder: Ctrl+Shift+Z no longer does an undo (there's no redo).
+- Pages workflow: `cancel-in-progress: false`, so a push can't cancel a deploy that's half done.
 
 ## Milestones
 
@@ -224,6 +242,7 @@ found these. Fixed the same day: leaving a ride or unsaved builder work through 
 didn't ask; resistance came back at 0 rpm after a reconnect; a failed brake release was never retried; an old tab
 could block the storage upgrade and hang saving (and the trainer was only released after the save); a failed
 trainer-log save was reported as a failed ride save; a value typed in the builder landed on the next block clicked.
+Fixed overnight 2026-12-13/14: see "Overnight work" above.
 
 Probe and bench test:
 - [ ] Bench: after a pause plus a dropped connection it goes back to "running" with no ERG target, without Resume
@@ -239,17 +258,13 @@ Probe and bench test:
       (`BenchPage.tsx` ~589).
 - [ ] Probe: can't be cancelled; leaving and starting a second probe lets the first one's `disconnect()` cut the
       second off, giving a false verdict (`ProbePage.tsx` ~54). FTMS reset and unsubscribes aren't in a `finally`.
-- [ ] Probe, Bench and Ride pages show a raw `TypeError … requestDevice` in browsers without Web Bluetooth (every
-      iPhone/iPad browser, Firefox) instead of the Home page's friendly message.
 
 Rides and storage:
-- [ ] Simulator rides (`?sim=1`) go into the real ride history and replace the real "last ride" trainer log.
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short
       intervals and leaving gaps the FIT encoder counts as pauses (speculative; depends on Chrome's rules for a
       page with an active Bluetooth connection).
 - [ ] "Now/Next" text shows unscaled watts for watt-based segments when intensity isn't 100%
       (`RidePage.tsx` ~242, `describeSegment` only scales `ftp` segments).
-- [ ] A failed ride delete is silent (unhandled rejection) on the Rides page.
 - [ ] Performance: each 30 s capture save copies the whole growing log; the Rides page and `delete()` load the whole
       multi-MB capture to read its `rideId` (store the id separately).
 - [ ] A CPS crank-cadence spike (~600 rpm) after a pause of 64 s or more, from the 16-bit event-time wrap
@@ -270,23 +285,17 @@ Trainer control (mostly other trainers than the H3):
 Workouts and builder:
 - [ ] "Copy & edit" forces segments to 10 s+ and power to 30-200% FTP, so .erg/.mrc copies with short steps or
       0 W change (and total time grows); watts convert with a 200 W FTP when none is set (`builder.ts` ~105).
-- [ ] One malformed saved workout (e.g. `[null]` in `opencycle.workouts.v1`) blanks the Workouts page
-      (`library.ts` ~36: entries aren't validated).
-- [ ] A malformed hash like `#/ride/%` throws URIError in `decodeURIComponent` and blanks the app (`App.tsx`).
-- [ ] A comment line (e.g. `; warmup`) inside .erg/.mrc `[COURSE DATA]` rejects the whole file (`ergMrc.ts` ~30).
 - [ ] Builder Length box can keep showing the typed text when the clamped value equals the old one (e.g. typing
       300 on a 4 h block); `parseDuration` accepts `1:75` and `0:00:99`.
 - [ ] Clearing a builder number box commits a value (power → 30%, repeats → 1) instead of being rejected.
-- [ ] Ctrl+Shift+Z (redo) does an undo; every drag start records an undo step even when nothing moves.
+- [ ] Every drag start records an undo step even when nothing moves. (Ctrl+Shift+Z no longer undoes; there is no
+      redo yet.)
 - [ ] Parser odds: decimal `.zwo` durations show as "1:30.5"; a trailing number in an .erg/.mrc cue
       ("Spin up to 95") is taken as a duration and stripped; unquoted `.zwo` attributes are dropped silently; an
       invalid character reference like `&#x110000;` fails the whole file; some exporters write `<Cooldown>`
       low-to-high meaning a descent (we follow the documented rule).
 - [ ] UX: deleting a workout has no confirmation; typing an FTP outside 50-600 erases the saved FTP.
 
-Build and deploy:
-- [ ] `.github/workflows/pages.yml` uses `cancel-in-progress: true`, so a push can cancel a deploy mid-way
-      (GitHub's starter uses `false`).
 
 ## Known gaps and ideas
 

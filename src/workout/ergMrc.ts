@@ -28,6 +28,7 @@ export function parseErgMrc(text: string, id: string, fileName = ''): Workout {
 
   const pts: { tS: number; v: number }[] = [];
   for (const line of data) {
+    if (/^(;|#|\/\/)/.test(line)) continue; // comment line, e.g. "; warmup"
     const [a, b] = line.split(/[\s,;]+/).map(Number);
     if (!Number.isFinite(a) || !Number.isFinite(b)) throw new WorkoutParseError(`Bad data line: "${line}"`);
     pts.push({ tS: Math.round(a * 60), v: units === 'ftp' ? b / 100 : b });

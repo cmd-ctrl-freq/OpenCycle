@@ -113,6 +113,10 @@ class WebDevice implements BleDevice {
   }
 }
 
+/** Shown instead of a raw `TypeError … requestDevice` in browsers without Web Bluetooth (iPhone, iPad, Firefox). */
+export const NO_WEB_BLUETOOTH =
+  'Web Bluetooth is not available in this browser. Use Chrome or Edge on a computer or an Android phone, over https or http://localhost.';
+
 export class WebBluetoothTransport implements Transport {
   readonly kind = 'web-bluetooth' as const;
   async isAvailable(): Promise<boolean> {
@@ -124,6 +128,7 @@ export class WebBluetoothTransport implements Transport {
     }
   }
   async requestDevice(opts: RequestOptions): Promise<BleDevice> {
+    if (typeof navigator === 'undefined' || !navigator.bluetooth) throw new Error(NO_WEB_BLUETOOTH);
     const acceptAll = opts.services?.length ? false : (opts.acceptAllDevices ?? true);
     const options: RequestDeviceOptions = opts.services?.length
       ? { filters: [{ services: opts.services }], optionalServices: opts.optionalServices }

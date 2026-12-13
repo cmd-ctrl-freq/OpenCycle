@@ -33,9 +33,25 @@ export function saveSettings(v: Settings, s = store()): void {
   s?.setItem(SETTINGS_KEY, JSON.stringify(v));
 }
 
+const isNum = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
+
+/** A saved entry is usable only if the pages can draw and ride it; anything else is skipped. */
+function isUsableWorkout(x: unknown): x is Workout {
+  if (!x || typeof x !== 'object') return false;
+  const w = x as Partial<Workout>;
+  if (typeof w.id !== 'string' || typeof w.name !== 'string' || !Array.isArray(w.segments) || !w.segments.length) return false;
+  if (w.cues !== undefined && !Array.isArray(w.cues)) return false;
+  return w.segments.every((seg) => {
+    if (!seg || typeof seg !== 'object' || !isNum(seg.durationS) || seg.durationS < 0) return false;
+    if (seg.kind === 'free') return true;
+    if (seg.unit !== 'ftp' && seg.unit !== 'watts') return false;
+    return (seg.kind === 'steady' || seg.kind === 'ramp') && isNum(seg.start) && isNum(seg.end);
+  });
+}
+
 export function importedWorkouts(s = store()): Workout[] {
   const list = readJson<unknown>(WORKOUTS_KEY, [], s);
-  return Array.isArray(list) ? (list as Workout[]) : [];
+  return Array.isArray(list) ? list.filter(isUsableWorkout).map((w) => ({ ...w, cues: w.cues ?? [] })) : [];
 }
 
 export function allWorkouts(s = store()): Workout[] {

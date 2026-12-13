@@ -2,6 +2,7 @@
  * Ride history, kept in this browser (IndexedDB). Rides are saved while they happen, so a
  * closed tab, a crash or a laptop that shuts down only loses the last few seconds.
  */
+import { isSimMode } from '../ble';
 import type { Workout } from '../workout/types';
 import type { Capture, CaptureRecorder } from '../ble/capture';
 import type { RideSample, RideStatus, RideSummary, RideView, WorkoutPlayer } from './player';
@@ -99,11 +100,13 @@ export class MemoryRideStore implements RideStore {
 
 export class IdbRideStore implements RideStore {
   private db?: Promise<IDBDatabase>;
+  /** Simulator rides use their own database so they never mix with real rides. */
+  constructor(private readonly dbName = 'opencycle') {}
 
   private open(): Promise<IDBDatabase> {
     this.db ??= new Promise<IDBDatabase>((resolve, reject) => {
       let settled = false;
-      const req = indexedDB.open('opencycle', 2);
+      const req = indexedDB.open(this.dbName, 2);
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains('rides')) db.createObjectStore('rides', { keyPath: 'id' });
@@ -154,7 +157,7 @@ export class IdbRideStore implements RideStore {
 
 let defaultStore: RideStore | undefined;
 export function getRideStore(): RideStore {
-  defaultStore ??= typeof indexedDB === 'undefined' ? new MemoryRideStore() : new IdbRideStore();
+  defaultStore ??= typeof indexedDB === 'undefined' ? new MemoryRideStore() : new IdbRideStore(isSimMode() ? 'opencycle-sim' : 'opencycle');
   return defaultStore;
 }
 

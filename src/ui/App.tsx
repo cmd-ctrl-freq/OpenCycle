@@ -8,6 +8,7 @@ import { RidePage } from '../pages/RidePage';
 import { RidesPage } from '../pages/RidesPage';
 import { BuilderPage } from '../pages/BuilderPage';
 import { installLeaveGuard } from './leaveWarning';
+import { decodeId } from './links';
 
 function useHashRoute(): string {
   const [route, setRoute] = useState(location.hash.replace(/^#/, '') || '/');
@@ -23,9 +24,9 @@ export function App() {
   let page;
   const ride = /^\/ride\/(.+)$/.exec(route);
   const build = /^\/build\/(new|edit|copy)(?:\/(.+))?$/.exec(route);
-  if (ride) page = <RidePage key={ride[1]} id={decodeURIComponent(ride[1])} />;
+  if (ride) page = <RidePage key={ride[1]} id={decodeId(ride[1])} />;
   else if (build) {
-    const id = build[2] ? decodeURIComponent(build[2]) : undefined;
+    const id = build[2] ? decodeId(build[2]) : undefined;
     const mode = build[1] === 'new' || !id ? { kind: 'new' as const } : { kind: build[1] as 'edit' | 'copy', id };
     page = <BuilderPage key={route} mode={mode} />;
   } else switch (route) {

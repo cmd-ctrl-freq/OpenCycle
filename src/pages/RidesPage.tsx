@@ -45,8 +45,13 @@ export function RidesPage() {
       setTimeout(() => setConfirmDelete((c) => (c === id ? undefined : c)), 3000);
       return;
     }
-    await getRideStore().delete(id);
     setConfirmDelete(undefined);
+    try {
+      await getRideStore().delete(id);
+      setError(undefined);
+    } catch (e) {
+      setError(`Could not delete the ride: ${e instanceof Error ? e.message : String(e)}`);
+    }
     await load();
   }
 
