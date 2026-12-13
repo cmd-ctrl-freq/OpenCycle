@@ -182,6 +182,21 @@ Requested 2026-12-12. Control the ride without reaching for the laptop: pause/re
       recognition sends audio to Google's servers, which clashes with local-first; prefer an on-device option, or
       make it clearly opt-in. Must not mishear "end" during a ride: confirm anything that stops the ride.
 
+## Backlog: visual workout builder
+
+Requested 2026-12-12. Build custom workouts by drawing them instead of writing files.
+
+- [ ] Add blocks from a palette (steady, ramp, free ride, an interval set of N × on/off) and see the workout chart
+      update as you go; drag a block's edges to change its length and power, drag blocks to reorder them.
+- [ ] Exact entry too: type duration and % FTP (or watts) for the selected block. Show total time and the time in
+      each zone.
+- [ ] Interval sets edit as one unit (change "5 × 3 min" in one place), and can be expanded.
+- [ ] Optional text cues at chosen times, and a description.
+- [ ] Start from a copy of any built-in or imported workout.
+- [ ] Saves to the same local workout library; export as .zwo (and maybe .mrc/.erg) so workouts can be shared or used
+      in other apps.
+- [ ] Works on a phone screen and with keyboard only.
+
 ## Backlog: Strava link and automatic sharing
 
 Requested 2026-12-12. Connect a Strava account once; finished rides upload automatically (with an on/off switch, and
@@ -209,5 +224,5 @@ a manual "Upload to Strava" button on the Rides page).
   20-min and 8-min FTP tests. Also left out: 30/15 (15-s recoveries are too short for the H3's ~3.5 s settling) and
   the ramp test (needs "until failure" and a result screen). The H3 has only been measured on small 35 W steps;
   30/30 and 40/20 step by 100+ W, so check how they feel before trusting them.
-- Not built yet: remembering the trainer (`navigator.bluetooth.getDevices`), workout editor,
+- Not built yet: remembering the trainer (`navigator.bluetooth.getDevices`),
   ride history export/import between browsers, sim/slope mode (post-MVP).
