@@ -239,8 +239,8 @@ Probe and bench test:
       (`BenchPage.tsx` ~589).
 - [ ] Probe: can't be cancelled; leaving and starting a second probe lets the first one's `disconnect()` cut the
       second off, giving a false verdict (`ProbePage.tsx` ~54). FTMS reset and unsubscribes aren't in a `finally`.
-- [ ] Probe and Bench pages show a raw `TypeError … requestDevice` in browsers without Web Bluetooth instead of the
-      Home page's friendly message.
+- [ ] Probe, Bench and Ride pages show a raw `TypeError … requestDevice` in browsers without Web Bluetooth (every
+      iPhone/iPad browser, Firefox) instead of the Home page's friendly message.
 
 Rides and storage:
 - [ ] Simulator rides (`?sim=1`) go into the real ride history and replace the real "last ride" trainer log.
