@@ -131,6 +131,23 @@ the feature in brackets first.
       threshold 3×12 / 3×15, over-under variants (2/2, 45 s/15 s), 6×3 at 120%, 5×8 at 105%, anaerobic
       3 × (6 × 1 min at 120%).
 
+## Backlog: pixel-art ride view and time trials on simulated courses
+
+Requested 2026-12-12. Post-MVP; it builds on sim (slope) mode.
+
+- [ ] **Sim / slope mode**: the H3 advertises FTMS indoor bike simulation (op `0x11`: wind speed, grade, rolling
+      resistance, wind drag). Speed comes from a physics model (rider + bike mass, CdA, Crr, grade) using measured
+      power. Check how the H3 responds to grade changes with an easy capture first.
+- [ ] **Courses**: a course is a distance/elevation profile. Import GPX (and maybe FIT/TCX courses); ship a few
+      original built-in courses (flat, rolling, one climb). No copies of other apps' routes or worlds.
+- [ ] **Pixel graphics while riding**: an original pixel-art rider and scenery that scroll with speed, terrain drawn
+      from the course profile, a mini elevation map with position, and the usual tiles (power, cadence, HR, speed,
+      distance, gradient). Canvas, crisp scaling (`image-rendering: pixelated`). Our own art only.
+- [ ] **Time trials against yourself**: record each attempt on a course; race a ghost of your best (or last) attempt
+      shown as a second rider, with the gap in seconds and metres; personal-best list per course; splits at
+      checkpoints. Attempts go in ride history and FIT export (with distance, speed and altitude).
+- [ ] Safety as in workouts: a cap on grade resistance, the low-cadence release, and STOP always available.
+
 ## Known gaps and ideas
 
 - Not yet ridden on the H3: workout ramps, pause/skip/intensity, heart rate, sounds, FIT upload.
