@@ -61,6 +61,7 @@ export function RidePage({ id }: { id: string }) {
   const [hrState, setHrState] = useState<HrState | undefined>();
   const [hrError, setHrError] = useState<string>();
   const [saveNote, setSaveNote] = useState<string>();
+  const [captureNote, setCaptureNote] = useState<string>();
   const playerRef = useRef<WorkoutPlayer | undefined>(undefined);
   const sessionRef = useRef<TrainerSession | undefined>(undefined);
   const recRef = useRef<CaptureRecorder | undefined>(undefined);
@@ -69,7 +70,9 @@ export function RidePage({ id }: { id: string }) {
   const beeper = useRef(new Beeper());
   const lastCue = useRef<{ seg?: number; remaining?: number; status?: string }>({});
   useWakeLock(phase === 'riding');
-  useLeaveWarning(phase === 'riding');
+  const [finishing, setFinishing] = useState(false);
+  useLeaveWarning(phase === 'riding' || finishing,
+    finishing ? 'Your ride is still being saved. Leave anyway?' : 'Leave this page? Your ride will end here (it is saved).');
 
   useEffect(() => () => {
     playerRef.current?.end();
@@ -174,9 +177,14 @@ export function RidePage({ id }: { id: string }) {
     const s = await player.run();
     setSummary(s);
     setPhase('done');
+    setFinishing(true);
+    // Let go of the trainer straight away; don't make it wait on the save.
+    const closed = session.close();
     await saver.finish(s);
+    setFinishing(false);
     setSaveNote(saver.error ?? (s.samples.length ? 'Saved to your ride history.' : undefined));
-    await session.close();
+    setCaptureNote(saver.captureError);
+    await closed;
   }
 
   const hrBadge = hrState && (
@@ -277,6 +285,7 @@ export function RidePage({ id }: { id: string }) {
             </tbody>
           </table>
           {saveNote && <p class={saverRef.current?.error ? 'bad' : 'good'} data-testid="ride-saved">{saveNote}</p>}
+          {captureNote && <p class="warn">{captureNote} Download it with the button below before leaving this page.</p>}
           <div class="row">
             <button class="primary" disabled={!summary.samples.length}
               onClick={() => downloadFile(rideFileName(summary.startedAt, summary.workoutName, 'fit'), encodeRideFit(summary.samples))}>Download FIT</button>

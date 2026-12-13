@@ -104,3 +104,23 @@ test('filter the workout library and ride a short-interval session on the simula
   await card.getByRole('link', { name: 'Ride' }).click();
   await expect(page.getByText(/Warm-up: 10:00 113→175 W/)).toBeVisible();
 });
+
+test('leaving the ride page through the app asks first; staying keeps the ride going', async ({ page }) => {
+  await page.goto('/?sim=1#/workouts');
+  await page.getByTestId('ftp').fill('180');
+  await page.getByTestId('ftp').blur();
+  await page.goto('/?sim=1#/ride/builtin%3Aendurance-45');
+  await page.getByRole('button', { name: 'Connect trainer & start' }).click();
+  await expect(page.getByTestId('ride-target')).toHaveText(/^\d+$/, { timeout: 15_000 });
+  let asked = '';
+  page.once('dialog', (d) => { asked = d.message(); void d.dismiss(); });
+  await page.getByRole('link', { name: 'Rides', exact: true }).click();
+  await expect.poll(() => asked).toMatch(/ride will end/);
+  await expect(page).toHaveURL(/#\/ride\/builtin%3Aendurance-45$/);
+  await expect(page.getByRole('button', { name: 'End ride' })).toBeVisible();
+  let accepted = false;
+  page.once('dialog', (d) => { accepted = true; void d.accept(); });
+  await page.evaluate(() => history.back()); // the Back button asks too
+  await expect.poll(() => accepted).toBe(true);
+  await expect(page.getByTestId('ftp')).toBeVisible(); // back on the workouts page
+});

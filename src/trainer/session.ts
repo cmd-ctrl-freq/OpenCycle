@@ -107,6 +107,8 @@ export class TrainerSession {
     if (d && this.state === 'ready') {
       const r = await d.release().catch((e) => ({ ok: false, detail: String(e) }));
       this.log(`${d.path} release (now): ${r.detail}`);
+      // Not released after all: let the scheduler keep retrying until the trainer takes it.
+      if (!r.ok && this.driver === d) this.scheduler?.invalidate();
     }
   }
 

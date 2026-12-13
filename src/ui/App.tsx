@@ -7,13 +7,13 @@ import { WorkoutsPage } from '../pages/WorkoutsPage';
 import { RidePage } from '../pages/RidePage';
 import { RidesPage } from '../pages/RidesPage';
 import { BuilderPage } from '../pages/BuilderPage';
+import { installLeaveGuard } from './leaveWarning';
 
 function useHashRoute(): string {
   const [route, setRoute] = useState(location.hash.replace(/^#/, '') || '/');
   useEffect(() => {
-    const on = () => setRoute(location.hash.replace(/^#/, '') || '/');
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    // A page with something to lose (a ride, unsaved builder work) can veto in-app navigation.
+    return installLeaveGuard(() => setRoute(location.hash.replace(/^#/, '') || '/'));
   }, []);
   return route;
 }

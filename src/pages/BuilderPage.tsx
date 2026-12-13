@@ -7,7 +7,7 @@ import { findWorkout, loadSettings, newWorkoutId, saveWorkout } from '../workout
 import { formatClock, zoneOf } from '../workout/timeline';
 import { ZONE_COLORS } from '../ui/WorkoutChart';
 import { downloadFile } from '../ui/download';
-import { useLeaveWarning } from '../ui/leaveWarning';
+import { navigateWithoutWarning, useLeaveWarning } from '../ui/leaveWarning';
 
 export type BuilderMode = { kind: 'new' } | { kind: 'edit'; id: string } | { kind: 'copy'; id: string };
 
@@ -137,7 +137,7 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
   const drag = useRef<Drag | undefined>(undefined);
   const strip = useRef<HTMLDivElement>(null);
   const ftpW = loadSettings().ftpW;
-  useLeaveWarning(dirty);
+  useLeaveWarning(dirty, 'Leave the builder? Your unsaved changes will be lost.');
 
   const total = docDurationS(doc);
   const segments = compile(doc.blocks);
@@ -195,8 +195,19 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
     setSelected(list[Math.min(selIndex, list.length - 1)]?.id);
   }
 
+  /**
+   * A value typed in the inspector is committed on blur. Selecting another block re-renders the
+   * inspector for that block before the blur would happen (and a drag's preventDefault stops the
+   * blur altogether), so commit it here first, while it still applies to the block it was typed for.
+   */
+  function commitPendingEdit() {
+    const a = document.activeElement;
+    if (a instanceof HTMLInputElement && a.closest('.inspector')) a.blur();
+  }
+
   // --- dragging handles ---
   function startDrag(e: PointerEvent, handle: Handle, b: Block) {
+    commitPendingEdit();
     e.preventDefault();
     e.stopPropagation();
     const el = (e.currentTarget as HTMLElement).closest('.bblock') as HTMLElement;
@@ -290,7 +301,7 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
   }
   function saveAndRide() {
     const id = save();
-    if (id) location.hash = `#/ride/${encodeURIComponent(id)}`;
+    if (id) navigateWithoutWarning(`#/ride/${encodeURIComponent(id)}`);
   }
   function exportZwo() {
     const slug = doc.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'workout';
@@ -340,7 +351,7 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
               <div key={b.id} class={`bblock${isSel ? ' sel' : ''}`} style={{ flexGrow: blockDurationS(b) }} data-block={b.id} data-testid="builder-block"
                 role="option" aria-selected={isSel} tabIndex={isSel || (!sel && i === 0) ? 0 : -1}
                 aria-label={`${KIND_LABEL[b.kind]}, ${describe(b)}`}
-                onPointerDown={() => setSelected(b.id)} onKeyDown={(e) => onKey(e, b, i)}>
+                onPointerDown={() => { commitPendingEdit(); setSelected(b.id); }} onKeyDown={(e) => onKey(e, b, i)}>
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><BlockShape b={b} yMax={yMax} /></svg>
                 {isSel && (b.kind === 'steady' || b.kind === 'intervals') && (
                   <div class="h h-power" style={{ bottom: level(b.kind === 'steady' ? b.power : b.onPower) }} data-testid="handle-power"
@@ -367,7 +378,7 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
         </p>
 
         {sel && (
-          <div class="inspector" data-testid="inspector">
+          <div class="inspector" data-testid="inspector" key={sel.id}>
             <h3>{KIND_LABEL[sel.kind]} <span class="muted">· {describe(sel)}</span></h3>
             <div class="form">
               {sel.kind !== 'intervals' && <DurationInput label="Length" valueS={sel.durationS} testId="in-duration" onCommit={(s) => updateBlock(sel.id, { durationS: s })} />}

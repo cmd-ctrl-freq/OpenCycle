@@ -134,3 +134,29 @@ test.describe('on a phone', () => {
     await expect(inspector).not.toContainText('10:00 at');
   });
 });
+
+test('a value typed but not committed stays with its block, and leaving with unsaved work asks first', async ({ page }) => {
+  await setFtp(page);
+  await page.getByTestId('create-workout').click();
+  const blocks = page.getByTestId('builder-block');
+  await blocks.nth(1).click();
+  await page.getByTestId('in-duration').fill('5'); // no Enter
+  await blocks.nth(0).click({ position: { x: 10, y: 60 } });
+  await expect(blocks.nth(1)).toHaveAttribute('aria-label', /^Steady, 5:00/);
+  await expect(blocks.nth(0)).toHaveAttribute('aria-label', /^Ramp, 10:00/);
+  await page.getByTestId('in-from').fill('50'); // typed, then select another block
+  await blocks.nth(2).click({ position: { x: 10, y: 60 } });
+  await expect(blocks.nth(0)).toHaveAttribute('aria-label', /^Ramp, 10:00 50% →/);
+
+  let asked = '';
+  page.once('dialog', (d) => { asked = d.message(); void d.dismiss(); });
+  await page.getByRole('link', { name: 'Back to workouts' }).click();
+  await expect.poll(() => asked).toMatch(/unsaved changes/);
+  await expect(page).toHaveURL(/#\/build\/new$/);
+  await expect(blocks).toHaveCount(3); // still here, work intact
+  let accepted = false;
+  page.once('dialog', (d) => { accepted = true; void d.accept(); });
+  await page.getByRole('link', { name: 'Workouts', exact: true }).click();
+  await expect.poll(() => accepted).toBe(true);
+  await expect(page.getByTestId('create-workout')).toBeVisible();
+});

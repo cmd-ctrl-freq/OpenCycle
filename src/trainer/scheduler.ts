@@ -30,6 +30,12 @@ export class CommandScheduler {
     this.lastAt = performance.now();
   }
 
+  /** A write made outside the scheduler failed: the trainer's state is unknown, so send `desired` again. */
+  invalidate(): void {
+    this.sent = Number.NaN; // equal to nothing, so the next pump sends
+    this.pump();
+  }
+
   stop(): void {
     this.stopped = true;
     clearTimeout(this.timer);

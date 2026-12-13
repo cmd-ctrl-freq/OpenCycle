@@ -197,7 +197,7 @@ Requested 2026-12-12. Build custom workouts by drawing them instead of writing f
 - [ ] Text cues at chosen times
 - [ ] Power in watts as well as % FTP; export .erg/.mrc
 - [ ] Ramp-shaped and uneven interval sets (e.g. over-unders as one block), and "expand" a set into single blocks
-- [ ] Warn before leaving the page from the app's own links with unsaved changes (closing the tab already warns)
+- [x] Warn before leaving the page from the app's own links with unsaved changes (done 2026-12-13)
 
 ## Backlog: Strava link and automatic sharing
 
@@ -216,6 +216,77 @@ a manual "Upload to Strava" button on the Rides page).
       reviews them, there are request rate limits, and the terms restrict how Strava data may be shown or used.
 - [ ] Rides done while offline or with an expired token wait in ride history and upload later, without duplicates.
 - [ ] Other services later, same pattern: intervals.icu (has a simple API key option), Garmin Connect, TrainingPeaks.
+
+## Known bugs (audit of 2026-12-13, not fixed yet)
+
+A four-part code audit (Bluetooth/trainer control, ride engine/storage, workouts/builder, probe/bench/app shell)
+found these. Fixed the same day: leaving a ride or unsaved builder work through the app's own links or Back
+didn't ask; resistance came back at 0 rpm after a reconnect; a failed brake release was never retried; an old tab
+could block the storage upgrade and hang saving (and the trainer was only released after the save); a failed
+trainer-log save was reported as a failed ride save; a value typed in the builder landed on the next block clicked.
+
+Probe and bench test:
+- [ ] Bench: after a pause plus a dropped connection it goes back to "running" with no ERG target, without Resume
+      or a spin-up check, and those samples feed the analysis (`src/bench/runBench.ts` ~437-447). `lowSince` isn't
+      cleared when pausing, so a stale reading can re-pause at once.
+- [ ] Bench: the pause message says to press "Too hard", but that button is hidden while paused; and resume puts
+      the old full target back, not the reduced one (`runBench.ts` ~283, 466, 479; `BenchPage.tsx` ~685).
+- [ ] Bench: no leave warning or release when the tab is closed or reloaded (the trainer keeps the last target, up
+      to 200 W), no wake lock, and no release when cadence readings stop arriving (`runBench.ts` ~475).
+- [ ] Bench: "ERG works" passes with 1 of 2 target changes followed (`src/bench/analyze.ts` ~100,
+      `follows >= valid.length - 1`).
+- [ ] Bench: an exception from `runner.run()` leaves the page stuck on "running" without releasing
+      (`BenchPage.tsx` ~589).
+- [ ] Probe: can't be cancelled; leaving and starting a second probe lets the first one's `disconnect()` cut the
+      second off, giving a false verdict (`ProbePage.tsx` ~54). FTMS reset and unsubscribes aren't in a `finally`.
+- [ ] Probe and Bench pages show a raw `TypeError … requestDevice` in browsers without Web Bluetooth instead of the
+      Home page's friendly message.
+
+Rides and storage:
+- [ ] Simulator rides (`?sim=1`) go into the real ride history and replace the real "last ride" trainer log.
+- [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short
+      intervals and leaving gaps the FIT encoder counts as pauses (speculative; depends on Chrome's rules for a
+      page with an active Bluetooth connection).
+- [ ] "Now/Next" text shows unscaled watts for watt-based segments when intensity isn't 100%
+      (`RidePage.tsx` ~242, `describeSegment` only scales `ftp` segments).
+- [ ] A failed ride delete is silent (unhandled rejection) on the Rides page.
+- [ ] Performance: each 30 s capture save copies the whole growing log; the Rides page and `delete()` load the whole
+      multi-MB capture to read its `rideId` (store the id separately).
+- [ ] A CPS crank-cadence spike (~600 rpm) after a pause of 64 s or more, from the 16-bit event-time wrap
+      (`src/protocols/cps.ts` ~231). One reading; the H3 takes cadence from FTMS, not CPS.
+
+Trainer control (mostly other trainers than the H3):
+- [ ] A target the trainer refuses (FTMS 0x03/0x04) is retried every 500 ms forever, the old target stays on, and
+      nothing reaches the UI (`drivers.ts` ~382, `scheduler.ts`). Bites trainers with a minimum power above a
+      requested low target.
+- [ ] A driver whose `init()` throws is never closed, leaking its control-point subscription (`session.ts` ~84).
+      Also, when `usePath` throws from the bench, the session stays "ready" with no driver.
+- [ ] FTMS replies are matched by opcode only; a reply arriving after its 3 s timeout can answer the next command.
+- [ ] `GattQueue` (`webBluetooth.ts`) has no timeout: a GATT operation Chrome never settles would block all later
+      writes while the screen looks normal.
+- [ ] A narrow window where `close()` during the reconnect loop can be followed by `usePath`/`ready` after
+      `closed`.
+
+Workouts and builder:
+- [ ] "Copy & edit" forces segments to 10 s+ and power to 30-200% FTP, so .erg/.mrc copies with short steps or
+      0 W change (and total time grows); watts convert with a 200 W FTP when none is set (`builder.ts` ~105).
+- [ ] One malformed saved workout (e.g. `[null]` in `opencycle.workouts.v1`) blanks the Workouts page
+      (`library.ts` ~36: entries aren't validated).
+- [ ] A malformed hash like `#/ride/%` throws URIError in `decodeURIComponent` and blanks the app (`App.tsx`).
+- [ ] A comment line (e.g. `; warmup`) inside .erg/.mrc `[COURSE DATA]` rejects the whole file (`ergMrc.ts` ~30).
+- [ ] Builder Length box can keep showing the typed text when the clamped value equals the old one (e.g. typing
+      300 on a 4 h block); `parseDuration` accepts `1:75` and `0:00:99`.
+- [ ] Clearing a builder number box commits a value (power → 30%, repeats → 1) instead of being rejected.
+- [ ] Ctrl+Shift+Z (redo) does an undo; every drag start records an undo step even when nothing moves.
+- [ ] Parser odds: decimal `.zwo` durations show as "1:30.5"; a trailing number in an .erg/.mrc cue
+      ("Spin up to 95") is taken as a duration and stripped; unquoted `.zwo` attributes are dropped silently; an
+      invalid character reference like `&#x110000;` fails the whole file; some exporters write `<Cooldown>`
+      low-to-high meaning a descent (we follow the documented rule).
+- [ ] UX: deleting a workout has no confirmation; typing an FTP outside 50-600 erases the saved FTP.
+
+Build and deploy:
+- [ ] `.github/workflows/pages.yml` uses `cancel-in-progress: true`, so a push can cancel a deploy mid-way
+      (GitHub's starter uses `false`).
 
 ## Known gaps and ideas
 

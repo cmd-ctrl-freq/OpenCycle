@@ -47,6 +47,7 @@ export const AUTOSAVE_MS = 5000;
 /** The capture is much bigger than the samples, so it's saved less often. */
 export const CAPTURE_SAVE_MS = 30_000;
 const LAST_CAPTURE_KEY = 'last';
+export const BLOCKED_MESSAGE = 'Another OpenCycle tab is open with an older version. Close it, then reload this page.';
 
 export function effectiveStatus(r: RideRecord, now = Date.now()): RecordStatus {
   return r.status === 'in-progress' && now - r.updatedAt > INTERRUPTED_AFTER_MS ? 'interrupted' : r.status;
@@ -100,16 +101,32 @@ export class IdbRideStore implements RideStore {
   private db?: Promise<IDBDatabase>;
 
   private open(): Promise<IDBDatabase> {
-    this.db ??= new Promise((resolve, reject) => {
+    this.db ??= new Promise<IDBDatabase>((resolve, reject) => {
+      let settled = false;
       const req = indexedDB.open('opencycle', 2);
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains('rides')) db.createObjectStore('rides', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('captures')) db.createObjectStore('captures');
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
+      // Another tab running an older OpenCycle holds the database open, so the upgrade waits for
+      // it. Fail now with a clear message instead of hanging every save.
+      req.onblocked = () => {
+        settled = true;
+        reject(new Error(BLOCKED_MESSAGE));
+      };
+      req.onsuccess = () => {
+        const db = req.result;
+        if (settled) { db.close(); return; } // the other tab closed after we gave up; open again next time
+        settled = true;
+        // A newer version in another tab wants to upgrade: step aside instead of blocking it.
+        db.onversionchange = () => { db.close(); this.db = undefined; };
+        resolve(db);
+      };
+      req.onerror = () => { settled = true; reject(req.error); };
     });
+    // Don't cache a failure: the next call tries again (e.g. once the other tab is closed).
+    this.db.catch(() => { this.db = undefined; });
     return this.db;
   }
 
@@ -152,6 +169,8 @@ export class RideAutosaver {
   readonly record: RideRecord;
   /** Set when a save fails (e.g. storage full); the UI shows it. */
   error?: string;
+  /** Set when the ride saved but its trainer log didn't (it's much bigger). */
+  captureError?: string;
 
   constructor(
     private readonly store: RideStore,
@@ -190,13 +209,19 @@ export class RideAutosaver {
       const c = this.capture!.capture;
       cap = { rideId: rec.id, capture: { ...c, events: c.events.slice() } };
     }
-    this.saving = this.saving.then(async () => {
-      await this.store.put(rec);
-      if (cap) await this.store.putLastCapture(cap);
-    }).then(
-      () => { this.error = undefined; },
-      (e) => { this.error = `Could not save the ride: ${String(e)}`; },
-    );
+    this.saving = this.saving
+      .then(() => this.store.put(rec))
+      .then(
+        async () => {
+          this.error = undefined;
+          if (!cap) return;
+          await this.store.putLastCapture(cap).then(
+            () => { this.captureError = undefined; },
+            (e) => { this.captureError = `The ride is saved, but its trainer log could not be: ${String(e)}`; },
+          );
+        },
+        (e) => { this.error = `Could not save the ride: ${String(e)}`; },
+      );
     return this.saving;
   }
 

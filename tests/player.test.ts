@@ -159,6 +159,48 @@ describe('WorkoutPlayer on the simulated H3', () => {
     await t.close();
   });
 
+  it('after a reconnect, waits for the rider to spin before the load comes back', async () => {
+    const t = await setup();
+    await advance(10_000);
+    expect(t.sim.targetW).toBe(100);
+    t.sim.drop();
+    t.sim.cadenceRpm = 0; // the rider stopped during the outage
+    await advance(8000);
+    expect(t.player.view.status).toBe('waiting-spin');
+    expect(t.player.view.message).toMatch(/Reconnected/);
+    expect(t.sim.targetW).toBeUndefined(); // released, not 100 W at 0 rpm
+    const at = t.player.view.elapsedS;
+    await advance(5000);
+    expect(t.player.view.elapsedS).toBe(at);
+    t.sim.cadenceRpm = 85;
+    await advance(4000);
+    expect(t.player.view.status).toBe('riding');
+    expect(t.sim.targetW).toBe(100);
+    t.player.end();
+    await advance(500);
+    await t.done;
+    await t.close();
+  });
+
+  it('a release that fails is retried until the trainer takes it', async () => {
+    const t = await setup();
+    await advance(10_000);
+    expect(t.sim.targetW).toBe(100);
+    const d = (t.session as unknown as { driver: { release: () => Promise<unknown> } }).driver;
+    const real = d.release.bind(d);
+    let fails = 1;
+    d.release = () => (fails-- > 0 ? Promise.reject(new Error('NetworkError: GATT operation failed')) : real());
+    t.player.pause();
+    await advance(500);
+    expect(fails).toBe(0); // the first release failed
+    await advance(3000);
+    expect(t.sim.targetW).toBeUndefined();
+    t.player.end();
+    await advance(500);
+    await t.done;
+    await t.close();
+  });
+
   it('shows cues near their time', async () => {
     const t = await setup();
     await advance(3500 + 66_000);

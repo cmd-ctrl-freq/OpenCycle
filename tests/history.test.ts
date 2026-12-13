@@ -150,6 +150,19 @@ describe('ride history', () => {
     expect(a).not.toBe(b);
   });
 
+  it('a trainer log that fails to save does not count as a failed ride save', async () => {
+    const store = new MemoryRideStore();
+    store.putLastCapture = () => Promise.reject(new Error('QuotaExceededError'));
+    const rec = new CaptureRecorder('ride', 'sim');
+    rec.log('hello');
+    const saver = new RideAutosaver(store, { workout: BUILTIN_WORKOUTS[0], ftpW: 200 }, rec);
+    const samples: RideSample[] = [{ tS: 0, at: Date.now(), seg: 0, powerW: 100 }];
+    await saver.save(samples);
+    expect(saver.error).toBeUndefined();
+    expect(saver.captureError).toMatch(/ride is saved.*QuotaExceededError/);
+    expect((await store.all()).length).toBe(1);
+  });
+
   it('does not keep rides with no samples', async () => {
     const store = new MemoryRideStore();
     const saver = new RideAutosaver(store, { workout: BUILTIN_WORKOUTS[0], ftpW: 200 });

@@ -223,14 +223,24 @@ export class WorkoutPlayer {
       if (this.session.state === 'lost') return this.finish('failed', 'Lost the trainer connection and could not reconnect.');
       if (this.session.state !== 'ready') {
         if (this.view.status !== 'reconnecting') {
-          this.resumeStatus = this.view.status === 'riding' ? 'riding' : this.view.status;
+          // The rider may stop pedalling during the outage, so don't bring the load back on its own:
+          // the trainer is released on reconnect and the workout waits for a spin-up again.
+          this.resumeStatus = this.view.status === 'paused' ? 'paused' : 'waiting-spin';
+          this.view.target = undefined;
+          this.session.setTarget(undefined);
           this.setStatus('reconnecting', 'Connection dropped. Reconnecting… the clock is paused.');
         }
         this.emit();
         continue;
       }
       if (this.view.status === 'reconnecting') {
-        this.setStatus(this.resumeStatus);
+        if (this.resumeStatus === 'waiting-spin') {
+          this.gate = new PedalGate(this.o.spinRpm, this.o.resumeHoldMs);
+          this.setStatus('waiting-spin', `Reconnected. Spin up to ${this.o.spinRpm}+ rpm: the workout continues once you're spinning.`);
+        } else {
+          this.setStatus(this.resumeStatus);
+        }
+        lowSince = undefined;
         this.applyTarget();
       }
 
