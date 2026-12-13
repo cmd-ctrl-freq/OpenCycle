@@ -43,6 +43,22 @@ Batch 2:
   block) shows the real length; clearing a power or repeats box puts the old value back instead of 30% or 1;
   pressing a handle without moving it adds no undo step (one drag is still one step).
 
+Batch 3:
+- Workout files: an .erg/.mrc cue like `30 Spin up to 95` keeps its number (the third field is only taken as a
+  display time when tabs separate the fields); `.zwo` attributes without quotes (`Power=0.6`) are read instead
+  of the element being dropped; a character reference out of range (`&#x110000;`) stays as text instead of
+  failing the file.
+- Cycling Power cadence: the first crank event after a stop of 60 s or more, and any reading above 250 rpm, now
+  reads 0 instead of a spike (the event clock wraps every 64 s). The H3 takes cadence from FTMS, so rides on it
+  were never affected.
+- Bench test: a dropped connection while paused comes back paused (Resume and a spin-up still needed, no samples
+  in the analysis); the stale low-cadence timer is cleared on pause; "Too hard" shows while paused, as the
+  message says, and Resume uses the lowered target; an error inside the run releases the brake, closes the
+  connection and shows the error with a Download capture button instead of hanging on "running".
+- Seen once: `e2e/builder.spec.ts` "build a workout with blocks…" failed in one full `npm run e2e` run and passed
+  in the rerun, 6 repeats and the next full run. Probably timing under load (the 2-minute bench test runs
+  alongside). Worth watching; I didn't change anything for it.
+
 ## Milestones
 
 | Milestone | State | Notes |
@@ -256,15 +272,8 @@ trainer-log save was reported as a failed ride save; a value typed in the builde
 Fixed overnight 2026-12-13/14: see "Overnight work" above.
 
 Probe and bench test:
-- [ ] Bench: after a pause plus a dropped connection it goes back to "running" with no ERG target, without Resume
-      or a spin-up check, and those samples feed the analysis (`src/bench/runBench.ts` ~437-447). `lowSince` isn't
-      cleared when pausing, so a stale reading can re-pause at once.
-- [ ] Bench: the pause message says to press "Too hard", but that button is hidden while paused; and resume puts
-      the old full target back, not the reduced one (`runBench.ts` ~283, 466, 479; `BenchPage.tsx` ~685).
 - [ ] Bench: no leave warning or release when the tab is closed or reloaded (the trainer keeps the last target, up
       to 200 W), no wake lock, and no release when cadence readings stop arriving (`runBench.ts` ~475).
-- [ ] Bench: an exception from `runner.run()` leaves the page stuck on "running" without releasing
-      (`BenchPage.tsx` ~589).
 - [ ] Probe: can't be cancelled; leaving and starting a second probe lets the first one's `disconnect()` cut the
       second off, giving a false verdict (`ProbePage.tsx` ~54). FTMS reset and unsubscribes aren't in a `finally`.
 
@@ -274,8 +283,6 @@ Rides and storage:
       page with an active Bluetooth connection).
 - [ ] Performance: each 30 s capture save copies the whole growing log; the Rides page and `delete()` load the whole
       multi-MB capture to read its `rideId` (store the id separately).
-- [ ] A CPS crank-cadence spike (~600 rpm) after a pause of 64 s or more, from the 16-bit event-time wrap
-      (`src/protocols/cps.ts` ~231). One reading; the H3 takes cadence from FTMS, not CPS.
 
 Trainer control (mostly other trainers than the H3):
 - [ ] A target the trainer refuses (FTMS 0x03/0x04) is retried every 500 ms forever, the old target stays on, and
@@ -292,10 +299,8 @@ Trainer control (mostly other trainers than the H3):
 Workouts and builder:
 - [ ] "Copy & edit" forces segments to 10 s+ and power to 30-200% FTP, so .erg/.mrc copies with short steps or
       0 W change (and total time grows); watts convert with a 200 W FTP when none is set (`builder.ts` ~105).
-- [ ] Parser odds: a trailing number in an .erg/.mrc cue
-      ("Spin up to 95") is taken as a duration and stripped; unquoted `.zwo` attributes are dropped silently; an
-      invalid character reference like `&#x110000;` fails the whole file; some exporters write `<Cooldown>`
-      low-to-high meaning a descent (we follow the documented rule).
+- [ ] Parser odds: some exporters write `<Cooldown>` low-to-high meaning a descent (we follow the documented
+      rule; not a bug as such).
 
 
 ## Known gaps and ideas

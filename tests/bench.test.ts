@@ -174,6 +174,38 @@ describe('BenchRunner on the simulated H3', () => {
     sim.stop();
   });
 
+  it('stays paused through a link drop, and a Too hard pressed while paused lowers the resumed target', async () => {
+    const { sim, session, runner } = await setup();
+    const done = runner.run();
+    await advance(45_000);
+    sim.cadenceRpm = 25;
+    await advance(8000);
+    expect(runner.view.status).toBe('paused');
+    sim.drop();
+    const seen = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      await advance(250);
+      seen.add(runner.view.status);
+    }
+    expect(seen.has('reconnecting')).toBe(true);
+    expect(seen.has('running')).toBe(false); // never "running" with no target and no Resume
+    expect(session.drops).toBe(1);
+    expect(session.state).toBe('ready');
+    expect(runner.view.status).toBe('paused'); // not "running" with no target
+    expect(sim.targetW).toBeUndefined();
+    runner.tooHard();
+    runner.resume();
+    sim.cadenceRpm = 85;
+    await advance(4000);
+    expect(runner.view.status).toBe('running');
+    expect(sim.targetW).toBe(68); // 85 W × 0.8, not the old full target
+    runner.stop();
+    await advance(500);
+    await done;
+    await session.close();
+    sim.stop();
+  });
+
   it('does not start ERG until the rider has held 50+ rpm for 5 s', async () => {
     const { sim, session, runner } = await setup();
     sim.cadenceRpm = 0;

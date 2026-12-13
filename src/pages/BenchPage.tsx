@@ -71,7 +71,18 @@ export function BenchPage() {
     runnerRef.current = runner;
     runner.onUpdate((v) => setView({ ...v }));
     setPhase('running');
-    const s = await runner.run();
+    let s: BenchSummary;
+    try {
+      s = await runner.run();
+    } catch (e) {
+      // Never leave the page on "running" with the brake on: release, close and say what happened.
+      rec.error(`bench run failed: ${String(e)}`);
+      await session.close();
+      setError(`The bench test stopped because of an error, and the brake was released: ${e instanceof Error ? e.message : String(e)}. Download the capture and send it in.`);
+      setView({ ...runner.view });
+      setPhase('setup');
+      return;
+    }
     setSummary(s);
     setView({ ...runner.view });
     setPhase('finished');
@@ -113,6 +124,7 @@ export function BenchPage() {
           </p>
           <button class="primary" onClick={start}>Connect &amp; start</button>
           {error && <p class="bad">{error}</p>}
+          {error && recRef.current && <button onClick={() => recRef.current && downloadCapture(recRef.current, 'bench')}>Download capture</button>}
         </div>
       )}
 
@@ -167,7 +179,7 @@ function LivePanel({ view, steps, runner, finished }: { view: BenchView; steps: 
       {!finished && (
         <div class="row">
           <button class="stop" onClick={() => runner.stop()}>STOP</button>
-          {view.status === 'running' && <button onClick={() => runner.tooHard()}>Too hard (−20%)</button>}
+          {(view.status === 'running' || view.status === 'paused') && <button onClick={() => runner.tooHard()}>Too hard (−20%)</button>}
           {view.status === 'paused' && <button class="primary" onClick={() => runner.resume()}>Resume</button>}
           {view.status === 'waiting' && (
             <>

@@ -48,8 +48,11 @@ export function parseErgMrc(text: string, id: string, fileName = ''): Workout {
 
   const cues: Cue[] = [];
   for (const line of section(text, 'COURSE TEXT') ?? []) {
-    const m = /^(\d+(?:\.\d+)?)\s+(.+?)(?:\s+\d+)?$/.exec(line);
-    if (m) cues.push({ atS: Math.round(Number(m[1])), text: m[2] });
+    // "seconds<TAB>text<TAB>display seconds": the third field is only there when tabs separate them,
+    // so a cue like "30 Spin up to 95" keeps its number.
+    const tabs = line.split('\t').map((x) => x.trim());
+    const m = tabs.length >= 2 ? (/^\d+(?:\.\d+)?$/.test(tabs[0]) ? [line, tabs[0], tabs[1]] : null) : /^(\d+(?:\.\d+)?)\s+(.+)$/.exec(line);
+    if (m && m[2]) cues.push({ atS: Math.round(Number(m[1])), text: m[2] });
   }
 
   const base = fileName.replace(/\.[^.]+$/, '');

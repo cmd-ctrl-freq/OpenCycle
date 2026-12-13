@@ -47,6 +47,10 @@ export function encodeCyclingPowerMeasurement(m: { powerW: number; crankRevs: nu
  * Returns undefined until two distinct events have been seen; reports 0 after the
  * crank has been idle for `idleMs`.
  */
+/** A little under the 64 s wrap of the 1/1024 s event clock. */
+const MAX_CRANK_GAP_MS = 60_000;
+const MAX_PLAUSIBLE_RPM = 250;
+
 export class CrankCadence {
   private lastRevs?: number;
   private lastTime?: number;
@@ -65,7 +69,12 @@ export class CrankCadence {
     const dRevs = (revs - this.lastRevs + 0x10000) & 0xffff;
     const dTime = (eventTime - this.lastTime + 0x10000) & 0xffff;
     if (dRevs > 0 && dTime > 0) {
-      this.cadence = (dRevs / (dTime / 1024)) * 60;
+      // The event clock wraps every 64 s. After a longer stop the wrapped difference is meaningless
+      // (it gave one ~600 rpm reading), so start again from this event; likewise for any reading no
+      // rider can turn.
+      const rpm = (dRevs / (dTime / 1024)) * 60;
+      const stale = nowMs - this.lastChangeAt >= MAX_CRANK_GAP_MS || rpm > MAX_PLAUSIBLE_RPM;
+      this.cadence = stale ? 0 : rpm;
       this.lastRevs = revs;
       this.lastTime = eventTime;
       this.lastChangeAt = nowMs;

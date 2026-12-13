@@ -41,4 +41,22 @@ describe('CrankCadence', () => {
     expect(c.update(11, 683, 2000)).toBeGreaterThan(80);
     expect(c.update(11, 683, 5000)).toBe(0);
   });
+
+  it('ignores the wrapped event time after a stop of 64 s or more', () => {
+    const c = new CrankCadence(3000);
+    c.update(10, 0, 0);
+    c.update(11, 683, 1000); // ~90 rpm
+    // 70 s later: true gap 70 s = 71680 ticks, which wraps to 6144 → would read as ~10 rpm per rev,
+    // and a short wrapped gap gives a spike. Either way the first event after the stop is not a reading.
+    const t = (683 + 70 * 1024 + 100) & 0xffff;
+    expect(c.update(12, t, 71_000)).toBe(0);
+    expect(c.update(13, (t + 683) & 0xffff, 72_000)).toBeCloseTo(90, 0);
+  });
+
+  it('drops impossible readings', () => {
+    const c = new CrankCadence(3000);
+    c.update(10, 0, 0);
+    expect(c.update(20, 1024, 1000)).toBe(0); // 10 revs in 1 s = 600 rpm
+    expect(c.update(21, 1024 + 683, 2000)).toBeCloseTo(90, 0);
+  });
 });

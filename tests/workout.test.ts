@@ -99,6 +99,20 @@ describe('.zwo parsing', () => {
   });
 });
 
+describe('.zwo odd files', () => {
+  const wrap = (body: string, name = 'Odd') => `<workout_file><name>${name}</name><workout>${body}</workout></workout_file>`;
+
+  it('reads unquoted attribute values instead of dropping the element', () => {
+    const w = parseWorkoutFile('u.zwo', wrap('<SteadyState Duration=120 Power=0.6/><SteadyState Duration="60" Power=0.7 />'), 'u');
+    expect(w.segments.map((x) => [x.durationS, x.start])).toEqual([[120, 0.6], [60, 0.7]]);
+  });
+
+  it('keeps an out-of-range character reference as text instead of failing the file', () => {
+    const w = parseWorkoutFile('c.zwo', wrap('<SteadyState Duration="60" Power="0.6"/>', 'Bad &#x110000; ref &#65;'), 'c');
+    expect(w.name).toBe('Bad &#x110000; ref A');
+  });
+});
+
 describe('.erg / .mrc parsing', () => {
   it('reads .erg as absolute watts with steps and ramps', () => {
     const w = parseWorkoutFile('blocks.erg', ERG, 'e');
@@ -123,6 +137,11 @@ describe('.erg / .mrc parsing', () => {
   it('skips comment lines inside the course data', () => {
     const w = parseWorkoutFile('c.erg', ERG.replace('0.00\t100', '; warmup\n0.00\t100\n# note\n// another'), 'c');
     expect(w.segments).toHaveLength(3);
+  });
+
+  it('keeps numbers inside space-separated cue text', () => {
+    const w = parseWorkoutFile('n.erg', ERG.replace('30\tSpin up\t5', '30 Spin up to 95\n60\tHold 90 rpm\t10'), 'n');
+    expect(w.cues).toEqual([{ atS: 30, text: 'Spin up to 95' }, { atS: 60, text: 'Hold 90 rpm' }]);
   });
 
   it('rejects time going backwards', () => {

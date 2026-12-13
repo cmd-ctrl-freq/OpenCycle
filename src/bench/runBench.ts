@@ -112,6 +112,10 @@ export class BenchRunner {
   /** At a break: skip the remaining mini-sessions and finish normally. */
   finish(): void { this.finishRequested = true; this.continueRequested = true; }
 
+  private pauseMessage(): string {
+    return `Cadence fell below ${this.o.lowCadenceRpm} rpm, so the brake was released. Press Resume, then spin up: resistance comes back once you're spinning (or press Too hard first).`;
+  }
+
   private scaled(s: BenchStep): number {
     return Math.max(MIN_TARGET_W, Math.round((s.targetW ?? 0) * this.view.intensity));
   }
@@ -233,6 +237,8 @@ export class BenchRunner {
     let elapsed = 0;
     let last = performance.now();
     let lowSince: number | undefined;
+    // A drop while paused must come back paused: the brake is off and the rider may have stopped.
+    let pausedBeforeDrop = false;
     const firstFree = step.kind === 'free' && !this.liveSeen;
     const spinGate = new PedalGate(this.o.spinRpm, this.o.spinHoldMs);
     const resumeGate = new PedalGate(this.o.spinRpm, this.o.resumeHoldMs);
@@ -255,15 +261,23 @@ export class BenchRunner {
 
         if (this.session.state === 'lost') return this.end('failed', 'Lost the trainer connection and could not reconnect.');
         if (this.session.state !== 'ready') {
+          if (this.view.status !== 'reconnecting') pausedBeforeDrop = this.view.status === 'paused';
           this.view.status = 'reconnecting';
           this.view.message = 'Connection dropped. Reconnecting…';
           this.emit();
           continue;
         }
         if (this.view.status === 'reconnecting') {
-          this.view.status = 'running';
-          this.view.message = undefined;
-          this.rec?.mark(`step ${index}: resumed after reconnect`);
+          if (pausedBeforeDrop) {
+            // Still paused: Resume and a spin-up are needed, and these samples stay out of the analysis.
+            this.view.status = 'paused';
+            this.view.message = this.pauseMessage();
+            this.rec?.mark(`step ${index}: reconnected, still paused`);
+          } else {
+            this.view.status = 'running';
+            this.view.message = undefined;
+            this.rec?.mark(`step ${index}: resumed after reconnect`);
+          }
         }
 
         const spinning = spinGate.update(reading.cadenceRpm, now);
@@ -283,6 +297,8 @@ export class BenchRunner {
           elapsed = 0;
           this.samples = [];
           lowSince = undefined;
+          // "Too hard" may have been pressed while paused: use the current intensity.
+          if (step.kind === 'erg') this.view.target = this.scaled(step);
           this.session.setTarget(this.view.target);
           this.rec?.mark(`step ${index}: restarted after pause`);
         }
@@ -296,7 +312,8 @@ export class BenchRunner {
           lowSince ??= now;
           if (now - lowSince >= this.o.lowCadenceMs) {
             this.view.status = 'paused';
-            this.view.message = `Cadence fell below ${this.o.lowCadenceRpm} rpm, so the brake was released. Press Resume, then spin up: resistance comes back once you're spinning (or press Too hard first).`;
+            this.view.message = this.pauseMessage();
+            lowSince = undefined; // a stale reading must not re-pause the moment the rider resumes
             this.rec?.mark(`step ${index}: paused, low cadence ${reading.cadenceRpm} rpm`);
             void this.session.releaseNow();
             this.emit();
