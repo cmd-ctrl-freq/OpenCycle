@@ -146,6 +146,8 @@ Requested 2026-12-12. Post-MVP; it builds on sim (slope) mode.
 - [ ] **Time trials against yourself**: record each attempt on a course; race a ghost of your best (or last) attempt
       shown as a second rider, with the gap in seconds and metres; personal-best list per course; splits at
       checkpoints. Attempts go in ride history and FIT export (with distance, speed and altitude).
+- [ ] **Simulated co-riders** (requested 2026-12-12): computer-controlled riders on the course alongside you, drawn
+      in the same pixel style. Their behaviour (pace, drafting, attacks, groups, difficulty) is still to be decided.
 - [ ] Safety as in workouts: a cap on grade resistance, the low-cadence release, and STOP always available.
 
 ## Known gaps and ideas
