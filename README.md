@@ -1,6 +1,9 @@
 # OpenCycle
 
 Open-source, local-first smart-trainer control: ERG structured workouts with no cloud account.
+**Try it: https://cmd-ctrl-freq.github.io/OpenCycle/** — needs Chrome or Edge (desktop or Android) to connect a
+trainer; add `?sim=1` to the address to try it with a simulated trainer in any browser.
+
 It was built because the Saris H3 (discontinued, no more firmware) doesn't work with existing
 open-source apps. OpenCycle supports three control paths and uses whichever one your trainer
 actually obeys:
