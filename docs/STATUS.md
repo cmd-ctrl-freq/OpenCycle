@@ -93,13 +93,14 @@ docs/testing/   tier1 (probe), tier2 (bench), tier3 (first ride) instructions
 ## Design decisions worth keeping
 
 - **Web app, local-first.** No accounts or servers. Workouts and FTP live in localStorage, rides in IndexedDB.
-- **Safety rules on every brake path:**
-  - The brake only comes on once the rider is spinning.
-  - A cadence below 35 rpm for 4 s releases the brake. The ride then resumes by itself once the rider spins again;
-    the bench test waits for Resume.
-  - STOP or End releases the brake at once.
+- **Brake handling** (about comfort and getting going again, not safety: an indoor trainer is safe to stop pedalling
+  on at any time, unlike a treadmill):
+  - The brake only comes on once the rider is spinning, because ERG at a few rpm makes the pedals very hard to turn.
+  - A cadence below 35 rpm for 4 s releases the brake, so restarting is easy. The ride then resumes by itself once
+    the rider spins again; the bench test waits for Resume.
+  - End releases the brake at once.
   - After a reconnect with no target wanted, an explicit release is sent, because trainers keep their last target
-    across a link drop.
+    across a link drop and the next pedal stroke would start against it.
 - **Scheduler:** the latest target wins, with a minimum gap per path (FTMS 500 ms, Wahoo 1 s, CycleOps 3 s).
   Failed sends are retried, and the current target is re-sent every 10 s.
 - **Bench analysis** measures each change from the power actually reached, not the previous target. A trainer that
@@ -162,7 +163,8 @@ Requested 2026-12-12. Post-MVP; it builds on sim (slope) mode.
     and for larger groups.
   - No accounts: join by room code or link, with a display name.
   - Open question: cheating (each device reports its own power). Fine for friendly rides; races would need more.
-- [ ] Safety as in workouts: a cap on grade resistance, the low-cadence release, and STOP always available.
+- [ ] A sensible cap on grade resistance, and the same low-cadence release as workouts so a stalled climb is easy to
+      restart.
 
 ## Backlog: remote controls (phone, Pebble watch, voice)
 
@@ -179,7 +181,6 @@ Requested 2026-12-12. Control the ride without reaching for the laptop: pause/re
 - [ ] **Voice control (maybe)**: short commands ("pause", "resume", "skip", "harder", "easier"). Chrome's speech
       recognition sends audio to Google's servers, which clashes with local-first; prefer an on-device option, or
       make it clearly opt-in. Must not mishear "end" during a ride: confirm anything that stops the ride.
-- [ ] Same safety rules as on the laptop: a remote can always pause or release, and stopping never depends on it.
 
 ## Known gaps and ideas
 
