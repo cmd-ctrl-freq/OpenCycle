@@ -148,6 +148,16 @@ Requested 2026-12-12. Post-MVP; it builds on sim (slope) mode.
       checkpoints. Attempts go in ride history and FIT export (with distance, speed and altitude).
 - [ ] **Simulated co-riders** (requested 2026-12-12): computer-controlled riders on the course alongside you, drawn
       in the same pixel style. Their behaviour (pace, drafting, attacks, groups, difficulty) is still to be decided.
+- [ ] **Multiplayer, very light on the network** (requested 2026-12-12): ride a course with other people, built
+      so almost anyone's connection copes and server load and cost stay tiny. Starting ideas, to design later:
+  - Send only what others need to draw you: course position, speed and power, about once a second, in a compact
+    binary packet (roughly 10-20 bytes). Other riders' movement is smoothed and predicted between updates on
+    each device.
+  - Physics runs on each rider's own device; the server only relays packets inside a room and does no simulation.
+  - Peer-to-peer (WebRTC data channels) for small groups, with a tiny signalling service; a small relay as a fallback
+    and for larger groups.
+  - No accounts: join by room code or link, with a display name.
+  - Open question: cheating (each device reports its own power). Fine for friendly rides; races would need more.
 - [ ] Safety as in workouts: a cap on grade resistance, the low-cadence release, and STOP always available.
 
 ## Known gaps and ideas
