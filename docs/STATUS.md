@@ -190,5 +190,5 @@ Requested 2026-12-12. Control the ride without reaching for the laptop: pause/re
   20-min and 8-min FTP tests. Also left out: 30/15 (15-s recoveries are too short for the H3's ~3.5 s settling) and
   the ramp test (needs "until failure" and a result screen). The H3 has only been measured on small 35 W steps;
   30/30 and 40/20 step by 100+ W, so check how they feel before trusting them.
-- Not built yet: remembering the trainer (`navigator.bluetooth.getDevices`), GitHub Pages hosting, workout editor,
+- Not built yet: remembering the trainer (`navigator.bluetooth.getDevices`), workout editor,
   ride history export/import between browsers, sim/slope mode (post-MVP).
