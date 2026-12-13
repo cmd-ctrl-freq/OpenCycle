@@ -48,6 +48,26 @@ describe('runProbe against the simulator', () => {
     expect(sim.writes.some((w) => w.chr === CHR.ftmsControlPoint && w.data[0] === 0x01)).toBe(true);
   });
 
+  it('a probe cancelled after taking FTMS control still hands it back and unsubscribes', async () => {
+    const sim = new SimTrainer();
+    sim.cadenceRpm = 0;
+    const { rec, wait } = harness(sim);
+    const abort = new AbortController();
+    // Cancel right after the FTMS control request is written.
+    let aborted = false;
+    const tick = async (ms: number) => {
+      if (!aborted && sim.writes.some((w) => w.chr === CHR.ftmsControlPoint && w.data[0] === 0x00)) {
+        aborted = true;
+        abort.abort();
+      }
+      await wait(ms);
+    };
+    await expect(runProbe(sim, rec, { wait: tick, listenMs: 1000, signal: abort.signal })).rejects.toThrow(/aborted/);
+    expect(aborted).toBe(true);
+    expect(sim.writes.some((w) => w.chr === CHR.ftmsControlPoint && w.data[0] === 0x01)).toBe(true); // Reset
+    expect(sim.writes.some((w) => w.chr === CHR.cycleOpsControl)).toBe(false); // stopped before the last path
+  });
+
   it('records a capture with GATT inventory and events', async () => {
     const sim = new SimTrainer();
     const { rec, wait } = harness(sim);

@@ -59,6 +59,26 @@ Batch 3:
   in the rerun, 6 repeats and the next full run. Probably timing under load (the 2-minute bench test runs
   alongside). Worth watching; I didn't change anything for it.
 
+Batch 4:
+- Probe: a Cancel button; leaving the page cancels a probe in progress; a new probe waits for an old one to wind
+  down so its disconnect can't cut the new connection; FTMS Reset and unsubscribing now run in a `finally`, so a
+  cancelled or failed probe still hands control back.
+
+### For you to decide (left alone on purpose)
+
+- **"Copy & edit" limits.** The builder only allows blocks of 10 s or more and 30-200% FTP, so copying an
+  .erg/.mrc with short steps or 0 W changes it (and the total time grows). Options: (a) allow shorter blocks
+  (e.g. 1 s) and 0% in the builder, (b) merge steps under 10 s into their neighbours when copying, (c) keep the
+  limits and show a note on the copy saying what changed. I'd pick (c) now and (a) later. Also: with no FTP
+  set, watts are converted with 200 W; I'd ask for the FTP first.
+- **Trainer-control bugs** (the "Trainer control" list below). They mostly affect trainers other than the H3, but
+  the code is the same code that drives your ride, so I didn't touch it before your first real ride. The
+  `GattQueue` timeout is the one I'd do first after the ride.
+- **Bench: closing the tab mid-test** (no leave warning, release, wake lock or cadence-timeout release).
+  Doable like the ride page; left for a later batch.
+- **Storing the capture's `rideId` separately** (performance). It changes how rides are saved, so it waits
+  until after the first ride.
+
 ## Milestones
 
 | Milestone | State | Notes |
@@ -274,8 +294,6 @@ Fixed overnight 2026-12-13/14: see "Overnight work" above.
 Probe and bench test:
 - [ ] Bench: no leave warning or release when the tab is closed or reloaded (the trainer keeps the last target, up
       to 200 W), no wake lock, and no release when cadence readings stop arriving (`runBench.ts` ~475).
-- [ ] Probe: can't be cancelled; leaving and starting a second probe lets the first one's `disconnect()` cut the
-      second off, giving a false verdict (`ProbePage.tsx` ~54). FTMS reset and unsubscribes aren't in a `finally`.
 
 Rides and storage:
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short

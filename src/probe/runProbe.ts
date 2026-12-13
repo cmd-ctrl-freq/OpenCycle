@@ -142,69 +142,77 @@ export async function runProbe(rawDevice: BleDevice, rec: CaptureRecorder, opts:
     });
 
   const byUuid = (u: string) => chars.find((c) => c.uuid === u);
+  let tookFtmsControl = false;
 
-  // 4. Passive listen to measure notification rates (nobody needs to pedal; zeros are fine).
-  rec.mark(`listen ${listenMs}ms`);
-  counts.clear();
-  await wait(listenMs);
-  for (const [u, n] of counts) summary.notifyRates[uuidName(u) ?? u] = Math.round((n / (listenMs / 1000)) * 100) / 100;
-  checkAbort();
+  // Steps 4-5 can be cut short (cancel, leaving the page, a dropped link): always hand FTMS control back
+  // and unsubscribe, whatever happened.
+  try {
+    // 4. Passive listen to measure notification rates (nobody needs to pedal; zeros are fine).
+    rec.mark(`listen ${listenMs}ms`);
+    counts.clear();
+    await wait(listenMs);
+    for (const [u, n] of counts) summary.notifyRates[uuidName(u) ?? u] = Math.round((n / (listenMs / 1000)) * 100) / 100;
+    checkAbort();
 
-  // 5. Control handshakes. None of these commands applies resistance.
-  const tryPath = async (
-    key: 'ftms' | 'wahoo' | 'cycleOps',
-    chrUuid: string,
-    cmd: Uint8Array,
-    interpret: (v: DataView) => { ok: boolean; detail: string },
-  ) => {
-    const c = byUuid(chrUuid);
-    if (!c) return;
-    rec.mark(`control:${key}`);
-    try {
-      const pending = awaitIndication(chrUuid, responseTimeoutMs);
-      await c.write(cmd);
-      const v = await pending;
-      if (!v) {
-        summary.control[key] = 'no-response';
-        summary.controlDetail[key] = `no indication within ${responseTimeoutMs} ms`;
-        return;
+    // 5. Control handshakes. None of these commands applies resistance.
+    const tryPath = async (
+      key: 'ftms' | 'wahoo' | 'cycleOps',
+      chrUuid: string,
+      cmd: Uint8Array,
+      interpret: (v: DataView) => { ok: boolean; detail: string },
+    ) => {
+      checkAbort();
+      const c = byUuid(chrUuid);
+      if (!c) return;
+      rec.mark(`control:${key}`);
+      try {
+        const pending = awaitIndication(chrUuid, responseTimeoutMs);
+        await c.write(cmd);
+        const v = await pending;
+        if (!v) {
+          summary.control[key] = 'no-response';
+          summary.controlDetail[key] = `no indication within ${responseTimeoutMs} ms`;
+          return;
+        }
+        const r = interpret(v);
+        summary.control[key] = r.ok ? 'answered' : 'rejected';
+        summary.controlDetail[key] = `${r.detail} [${toHex(v)}]`;
+      } catch (e) {
+        summary.control[key] = 'error';
+        summary.controlDetail[key] = String(e);
       }
-      const r = interpret(v);
-      summary.control[key] = r.ok ? 'answered' : 'rejected';
-      summary.controlDetail[key] = `${r.detail} [${toHex(v)}]`;
-    } catch (e) {
-      summary.control[key] = 'error';
-      summary.controlDetail[key] = String(e);
-    }
-  };
+    };
 
-  await tryPath('ftms', CHR.ftmsControlPoint, ftmsCommand.requestControl(), (v) => {
-    const r = parseFtmsResponse(v);
-    return r ? { ok: r.result === 0x01, detail: `requestControl -> ${r.resultName}` } : { ok: false, detail: 'unexpected payload' };
-  });
-  await tryPath('wahoo', CHR.wahooTrainer, wahooCommand.unlock(), (v) => {
-    const r = parseWahooResponse(v);
-    return { ok: r.ok, detail: `unlock -> ${r.ok ? 'ack' : 'non-success byte'} (op 0x${r.opcode.toString(16)})` };
-  });
-  await tryPath('cycleOps', CHR.cycleOpsControl, cycleOps.headless(), (v) => {
-    const r = parseCycleOpsResponse(v);
-    return r ? { ok: true, detail: `headless -> mode ${r.mode}, status ${r.statusName}` } : { ok: false, detail: 'unparsed response' };
-  });
+    await tryPath('ftms', CHR.ftmsControlPoint, ftmsCommand.requestControl(), (v) => {
+      const r = parseFtmsResponse(v);
+      return r ? { ok: r.result === 0x01, detail: `requestControl -> ${r.resultName}` } : { ok: false, detail: 'unexpected payload' };
+    });
+    tookFtmsControl = summary.control.ftms === 'answered';
+    await tryPath('wahoo', CHR.wahooTrainer, wahooCommand.unlock(), (v) => {
+      const r = parseWahooResponse(v);
+      return { ok: r.ok, detail: `unlock -> ${r.ok ? 'ack' : 'non-success byte'} (op 0x${r.opcode.toString(16)})` };
+    });
+    await tryPath('cycleOps', CHR.cycleOpsControl, cycleOps.headless(), (v) => {
+      const r = parseCycleOpsResponse(v);
+      return r ? { ok: true, detail: `headless -> mode ${r.mode}, status ${r.statusName}` } : { ok: false, detail: 'unparsed response' };
+    });
 
-  // Give control back if we took it via FTMS.
-  if (summary.control.ftms === 'answered') {
-    const cp = byUuid(CHR.ftmsControlPoint)!;
-    try {
-      const pending = awaitIndication(CHR.ftmsControlPoint, responseTimeoutMs);
-      await cp.write(ftmsCommand.reset());
-      await pending;
-    } catch {
-      /* logged */
+    checkAbort();
+  } finally {
+    // Give control back if we took it via FTMS (skipped if the link is already gone).
+    if (tookFtmsControl && device.isConnected()) {
+      const cp = byUuid(CHR.ftmsControlPoint)!;
+      try {
+        const pending = awaitIndication(CHR.ftmsControlPoint, responseTimeoutMs);
+        await cp.write(ftmsCommand.reset());
+        await pending;
+      } catch {
+        /* logged */
+      }
     }
+    if (!opts.signal?.aborted) await wait(500);
+    for (const u of unsubs) await u().catch(() => undefined);
   }
-
-  await wait(500);
-  for (const u of unsubs) await u();
   rec.mark('done');
 
   summary.verdict = verdict(summary, services.map((s) => s.uuid));

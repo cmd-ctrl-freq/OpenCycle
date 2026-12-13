@@ -1,4 +1,4 @@
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { GUIDE } from '../ui/links';
 import { getTransport } from '../ble';
 import { CaptureRecorder, describeEvent, downloadCapture } from '../ble/capture';
@@ -16,6 +16,13 @@ const PATH_LABEL: Record<string, string> = {
   error: 'error',
 };
 
+/**
+ * The probe still running, if any. Leaving the page aborts it, but it takes a moment to wind down; a new
+ * probe waits for it so the old one's disconnect can't cut the new connection (Chrome hands both the same
+ * device object).
+ */
+let running: Promise<unknown> | undefined;
+
 export function ProbePage() {
   const [state, setState] = useState<State>('idle');
   const [lines, setLines] = useState<string[]>([]);
@@ -23,6 +30,13 @@ export function ProbePage() {
   const [error, setError] = useState<string>();
   const recRef = useRef<CaptureRecorder | undefined>(undefined);
   const devRef = useRef<BleDevice | undefined>(undefined);
+  const abortRef = useRef<AbortController | undefined>(undefined);
+
+  function cancel() {
+    abortRef.current?.abort();
+    devRef.current?.disconnect();
+  }
+  useEffect(() => cancel, []); // leaving the page cancels a probe in progress
 
   async function start() {
     const transport = getTransport();
@@ -49,16 +63,22 @@ export function ProbePage() {
       return;
     }
     devRef.current = device;
+    const abort = new AbortController();
+    abortRef.current = abort;
     setState('running');
+    await running?.catch(() => undefined);
+    const probe = runProbe(device, rec, { signal: abort.signal });
+    running = probe;
     try {
-      const s = await runProbe(device, rec);
+      const s = await probe;
       setSummary(s);
       setState('done');
     } catch (e) {
       rec.error(String(e));
-      setError(String(e));
+      setError(abort.signal.aborted ? 'Probe cancelled. The capture so far can still be downloaded.' : String(e));
       setState('failed');
     } finally {
+      if (running === probe) running = undefined;
       device.disconnect();
     }
   }
@@ -86,6 +106,7 @@ export function ProbePage() {
           <button class="primary" onClick={start} disabled={busy}>
             {state === 'choosing' ? 'Choose the trainer…' : state === 'running' ? 'Probing…' : 'Start probe'}
           </button>
+          {state === 'running' && <button onClick={cancel}>Cancel</button>}
           <button onClick={() => recRef.current && downloadCapture(recRef.current, 'probe')} disabled={!recRef.current || busy}>
             Download capture
           </button>
