@@ -217,5 +217,5 @@ export function verdict(s: ProbeSummary, serviceUuids: string[]): string {
   const hasPower = serviceUuids.includes(SVC.cyclingPower) || serviceUuids.includes(SVC.fitnessMachine);
   if (!hasPower) return 'NO-GO: no power/fitness-machine service visible to this browser. Check that no other app is connected, then compare with nRF Connect.';
   if (answered.length === 0) return 'PARTIAL: power data visible, but no control path answered. Send the capture; we may need the Android path.';
-  return `GO: trainer visible and ${answered.join(', ')} control answered. Ready for the Tier 2 bench test.`;
+  return `GO: trainer visible and ${answered.join(', ')} control answered. Ready for the bench test.`;
 }

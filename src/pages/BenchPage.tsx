@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { GUIDE } from '../ui/links';
 import { getTransport, isSimMode } from '../ble';
 import { CaptureRecorder, downloadCapture, recordDevice } from '../ble/capture';
 import { ALL_OPTIONAL_SERVICES } from '../protocols/uuids';
@@ -84,12 +85,12 @@ export function BenchPage() {
     <>
       {phase === 'setup' && (
         <div class="panel">
-          <h2>Tier 2: Easy-spin bench test</h2>
+          <h2>Easy-spin bench test</h2>
           <ol class="checklist">
             <li>Run the <a href="#/probe">probe</a> first if you haven't. Close every other app that might connect to the trainer.</li>
             <li>This is <b>not a fitness test</b>. Targets switch between two easy levels with no ramp. Keep a normal cadence and let the trainer do the work.</li>
             <li>You can press <b>STOP</b> at any time (it releases the brake), or <b>Too hard</b> to lower every target by 20%.</li>
-            <li>When it ends, press <b>Download capture</b> and send me the file.</li>
+            <li>When it ends, press <b>Download capture</b>. To help others with the same trainer, <a href={GUIDE} target="_blank" rel="noopener">send in a trainer report</a> with the file.</li>
           </ol>
           <div class="form">
             <label>

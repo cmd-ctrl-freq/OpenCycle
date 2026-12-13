@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { GUIDE, TESTED } from './links';
 import { getTransport, isSimMode } from '../ble';
 
 export function Home() {
@@ -26,12 +27,19 @@ export function Home() {
         <a class="button primary" href="#/workouts">Choose a workout</a>
       </div>
       <div class="panel">
-        <h2>Trainer checks</h2>
+        <h2>Check your trainer</h2>
+        <p>
+          OpenCycle should work with most Bluetooth smart trainers, but it has only been confirmed on a few
+          (see <a href={TESTED} target="_blank" rel="noopener">tested trainers</a>).
+        </p>
         <ol>
-          <li><a href="#/probe">Trainer probe</a>: done for the H3 (fw 31.059): <span class="good">GO</span>.</li>
-          <li><a href="#/bench">Bench test</a>: done: <span class="good">ERG works on FTMS and Wahoo</span>, settling in ~3–4 s.</li>
+          <li><a href="#/probe">Trainer probe</a>: 2 minutes, no riding. Shows whether your trainer can be controlled.</li>
+          <li><a href="#/bench">Bench test</a>: about 7 minutes of easy riding. Shows whether it holds a target power.</li>
         </ol>
-        {!isSimMode() && <p class="muted">Developer tip: add <code>?sim=1</code> to the URL to try everything against a simulated H3.</p>}
+        <p class="muted">
+          Then <a href={GUIDE} target="_blank" rel="noopener">send in a trainer report</a> so your trainer can join the list.
+          No trainer? Add <code>?sim=1</code> to the address to try everything with a simulated one.
+        </p>
       </div>
     </>
   );

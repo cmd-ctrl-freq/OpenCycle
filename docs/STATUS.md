@@ -182,6 +182,24 @@ Requested 2026-12-12. Control the ride without reaching for the laptop: pause/re
       recognition sends audio to Google's servers, which clashes with local-first; prefer an on-device option, or
       make it clearly opt-in. Must not mishear "end" during a ride: confirm anything that stops the ride.
 
+## Backlog: Strava link and automatic sharing
+
+Requested 2026-12-12. Connect a Strava account once; finished rides upload automatically (with an on/off switch, and
+a manual "Upload to Strava" button on the Rides page).
+
+- [ ] Upload the FIT file the app already makes (Strava's upload API accepts FIT), with the workout name as the
+      title and a short description. Mark it as a virtual/indoor ride, and skip rides that are too short or ended in
+      the first minutes.
+- [ ] **Needs a small server, which the app doesn't have today.** Strava's sign-in (OAuth) needs a client secret that
+      can't live in a public static site. Smallest fix: one tiny serverless function (e.g. Cloudflare Workers'
+      free tier) that only swaps codes for tokens and refreshes them; tokens stay in the rider's browser and uploads
+      go straight from the browser to Strava (check that Strava's upload endpoint allows browser requests; if not,
+      the function relays the file too).
+- [ ] Check Strava's current API terms first: new apps start limited to a few connected athletes until Strava
+      reviews them, there are request rate limits, and the terms restrict how Strava data may be shown or used.
+- [ ] Rides done while offline or with an expired token wait in ride history and upload later, without duplicates.
+- [ ] Other services later, same pattern: intervals.icu (has a simple API key option), Garmin Connect, TrainingPeaks.
+
 ## Known gaps and ideas
 
 - Not yet ridden on the H3: workout ramps, pause/skip/intensity, heart rate, sounds, FIT upload.

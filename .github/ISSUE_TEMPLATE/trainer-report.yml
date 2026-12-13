@@ -1,0 +1,51 @@
+name: Trainer report
+description: Share a probe or bench capture so your trainer can be added to the tested list.
+title: "Trainer report: <brand and model>"
+labels: ["trainer report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! The steps are in [Help test your trainer](https://github.com/cmd-ctrl-freq/OpenCycle/blob/main/docs/test-your-trainer.md).
+        Reports are public. The capture file holds no personal information: see "What the file contains" in that guide.
+  - type: input
+    id: trainer
+    attributes:
+      label: Trainer brand and model
+      placeholder: e.g. Saris H3
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version, if you know it
+      description: The probe shows it in the results.
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Probe verdict
+      options: [GO, PARTIAL, NO-GO, "Trainer didn't show up in the list", "Didn't run the probe"]
+    validations:
+      required: true
+  - type: dropdown
+    id: bench
+    attributes:
+      label: Bench test (optional)
+      options: ["Didn't run it", "Held the targets", "Didn't hold the targets", "Stopped partway"]
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome on Windows 11, Edge on macOS, Chrome on a Pixel 8
+  - type: textarea
+    id: files
+    attributes:
+      label: Capture files
+      description: Drag the downloaded .json files here (zip them if GitHub refuses them).
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Did a ride work? Anything odd?

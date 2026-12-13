@@ -12,7 +12,16 @@ actually obeys:
 |---|---|---|
 | FTMS | service `0x1826`, control point `0x2AD9` | Bluetooth SIG standard |
 | Wahoo legacy | `a026e005-…` inside Cycling Power `0x1818` | verified to control the brake on a Hammer H1 (unlock `20 EE FC`, then `42 <W LE16>`) |
-| CycleOps | service `c0f4013a-…`, char `ca31a533-…` | Saris proprietary; unverified on the H3 |
+| CycleOps | service `c0f4013a-…`, char `ca31a533-…` | Saris proprietary; answers on the H3, brake control unverified |
+
+## Tested trainers
+
+Any Bluetooth smart trainer that speaks one of the paths above should work, but only these have been confirmed.
+**[Help test your trainer](docs/test-your-trainer.md)**: it takes 2 minutes and needs no riding.
+
+| Trainer | Firmware | Probe | ERG (bench test) | Control path used | Notes |
+|---|---|---|---|---|---|
+| Saris H3 | 31.059 | GO: FTMS, Wahoo and CycleOps all answer | Works on FTMS and Wahoo, settles in ~3–4 s | FTMS | One Bluetooth connection at a time; power and cadence at ~1 Hz |
 
 ## Run it
 

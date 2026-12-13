@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { GUIDE } from '../ui/links';
 import { getTransport } from '../ble';
 import { CaptureRecorder, describeEvent, downloadCapture } from '../ble/capture';
 import type { BleDevice } from '../ble/transport';
@@ -67,16 +68,19 @@ export function ProbePage() {
   return (
     <>
       <div class="panel">
-        <h2>Tier 1: Trainer probe (no riding, no resistance applied)</h2>
+        <h2>Trainer probe (no riding, no resistance applied)</h2>
         <ol class="checklist">
           <li>Plug in the trainer and wait for its light. Nobody needs to be on the bike.</li>
           <li>
-            <b>Close every other app that might be connected</b>: the Saris app, Zwift, Zwift Companion, Garmin/Wahoo head units.
-            The H3 accepts <b>only one Bluetooth connection</b>, and a hidden connection makes it vanish from scans. Turning off
+            <b>Close every other app that might be connected</b>: the manufacturer's app, Zwift, head units.
+            Many trainers accept <b>only one Bluetooth connection</b>, and a hidden connection makes them vanish from scans. Turning off
             Bluetooth on your phone is the quickest way to be sure.
           </li>
-          <li>Press <b>Start probe</b>, then pick the trainer in the browser's list (its name may start with "SARIS", "H3" or a serial number).</li>
-          <li>Wait about 20 seconds, then press <b>Download capture</b> and send me the file (drop it into <code>captures/</code>).</li>
+          <li>Press <b>Start probe</b>, then pick the trainer in the browser's list (it may be listed by brand, model or a serial number).</li>
+          <li>
+            Wait about 20 seconds, then press <b>Download capture</b>. To add your trainer to the tested list,
+            {' '}<a href={GUIDE} target="_blank" rel="noopener">send in a trainer report</a> with the file.
+          </li>
         </ol>
         <div class="row">
           <button class="primary" onClick={start} disabled={busy}>
