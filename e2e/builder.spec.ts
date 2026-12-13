@@ -100,3 +100,37 @@ test('copy a built-in, export it as .zwo and import the file back', async ({ pag
   const imported = await cards.filter({ hasText: 'VO2max 5×5 (copy)' }).locator('.muted').first().textContent();
   expect(imported!.split(' · ')[0]).toBe(original!.split(' · ')[0]);
 });
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 412, height: 915 }, hasTouch: true, isMobile: true });
+
+  test('a block added to a long workout can still have its power dragged', async ({ page }) => {
+    await setFtp(page);
+    await page.goto('/?sim=1#/build/copy/builtin%3Aendurance-120');
+    await page.getByTestId('builder-block').nth(1).click();
+    await page.getByRole('button', { name: '+ Steady' }).click();
+    const inspector = page.getByTestId('inspector').locator('h3');
+    await expect(inspector).toContainText('10:00 at 65%');
+
+    // grab the middle of the block's top edge, where a finger would go
+    const block = (await page.locator('.bblock.sel').boundingBox())!;
+    const bar = (await page.getByTestId('handle-power').boundingBox())!;
+    expect(block.width).toBeGreaterThanOrEqual(44);
+    const x = block.x + block.width / 2;
+    const y = bar.y + bar.height / 2;
+    expect(await page.evaluate(([px, py]) => document.elementFromPoint(px, py)?.getAttribute('data-testid'), [x, y])).toBe('handle-power');
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 30, { steps: 4 });
+    await page.mouse.up();
+    await expect(inspector).not.toContainText('at 65%');
+
+    // and its length handle still works
+    const dur = (await page.getByTestId('handle-duration').boundingBox())!;
+    await page.mouse.move(dur.x + dur.width / 2, dur.y + dur.height * 0.6);
+    await page.mouse.down();
+    await page.mouse.move(dur.x + dur.width / 2 + 40, dur.y + dur.height * 0.6, { steps: 4 });
+    await page.mouse.up();
+    await expect(inspector).not.toContainText('10:00 at');
+  });
+});

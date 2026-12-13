@@ -171,6 +171,7 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
     const at = selIndex >= 0 ? selIndex + 1 : doc.blocks.length;
     setBlocks([...doc.blocks.slice(0, at), b, ...doc.blocks.slice(at)]);
     setSelected(b.id);
+    requestAnimationFrame(() => strip.current?.querySelector(`[data-block="${b.id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
   }
   function move(delta: number) {
     if (!sel) return;

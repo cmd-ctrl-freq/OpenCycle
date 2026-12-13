@@ -75,20 +75,22 @@ ul.segments { columns: 2; font-size: 0.9rem; color: var(--muted); }
 .form input.invalid { border-color: var(--bad); }
 .unit-input { display: inline-flex; gap: 0.4rem; align-items: center; }
 .palette .spacer { flex: 1; }
-.bstrip { display: flex; align-items: stretch; gap: 2px; height: 220px; margin: 0.75rem 0 0.5rem; padding: 4px; background: #0b0d10; border: 1px solid var(--line); border-radius: 8px; touch-action: none; user-select: none; }
+.bstrip { display: flex; align-items: stretch; gap: 2px; height: 220px; margin: 0.75rem 0 0.5rem; padding: 4px; background: #0b0d10; border: 1px solid var(--line); border-radius: 8px; touch-action: pan-x; user-select: none; overflow-x: auto; overflow-y: hidden; padding-top: 14px; }
 .bstrip .empty { margin: auto; }
 .bblock { position: relative; flex-basis: 0; min-width: 10px; cursor: pointer; border-radius: 4px; outline: none; }
 .bblock svg { width: 100%; height: 100%; display: block; }
 .bblock svg .free { fill: #3a4350; }
 .bblock:hover { background: #ffffff08; }
-.bblock.sel { background: #4fb3ff14; box-shadow: inset 0 0 0 2px var(--accent); }
+/* The selected block is always wide enough to grab both handles, even in a long workout or on a phone. */
+.bblock.sel { background: #4fb3ff14; box-shadow: inset 0 0 0 2px var(--accent); min-width: 48px; }
 .bblock:focus-visible { box-shadow: inset 0 0 0 3px var(--warn); }
 .bblock .h { position: absolute; z-index: 1; touch-action: none; }
-.bblock .h-power { left: 0; right: 14px; height: 18px; margin-bottom: -9px; cursor: ns-resize; }
-.bblock .h-power::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--accent); }
-.bblock .h-knob { width: 22px; height: 22px; margin-bottom: -11px; border-radius: 50%; background: var(--accent); border: 2px solid #0b0d10; cursor: ns-resize; }
+/* Power handles sit above the length handle, so the top edge always changes power. */
+.bblock .h-power { left: 0; right: 0; height: 22px; margin-bottom: -11px; cursor: ns-resize; z-index: 2; }
+.bblock .h-power::after { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: var(--accent); }
+.bblock .h-knob { width: 22px; height: 22px; margin-bottom: -11px; border-radius: 50%; background: var(--accent); border: 2px solid #0b0d10; cursor: ns-resize; z-index: 2; }
 .bblock .h-knob.left { left: -4px; }
-.bblock .h-knob.right { right: 10px; }
+.bblock .h-knob.right { right: -4px; }
 .bblock .h-dur { top: 0; bottom: 0; right: -6px; width: 18px; cursor: ew-resize; }
 .bblock .h-dur::after { content: ''; position: absolute; top: 35%; bottom: 35%; left: 7px; width: 4px; border-radius: 2px; background: var(--accent); }
 .inspector { border-top: 1px solid var(--line); margin-top: 0.75rem; padding-top: 0.5rem; }
