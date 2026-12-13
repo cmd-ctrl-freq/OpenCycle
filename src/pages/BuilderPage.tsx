@@ -41,6 +41,7 @@ export function parseDuration(text: string): number | undefined {
   if (sec) return Math.round(Number(sec[1]));
   if (!/^\d+(?:\.\d+)?(?::\d{1,2}){0,2}$/.test(t)) return undefined;
   const parts = t.split(':').map(Number);
+  if (parts.slice(1).some((p) => p >= 60)) return undefined; // "1:75" or "0:00:99" is a typo, not 2:15
   if (parts.length === 1) return Math.round(parts[0] * 60);
   if (parts.length === 2) return parts[0] * 60 + parts[1];
   return parts[0] * 3600 + parts[1] * 60 + parts[2];
@@ -55,6 +56,9 @@ function DurationInput({ label, valueS, onCommit, testId }: { label: string; val
     if (s === undefined) { setBad(true); return; }
     setBad(false);
     onCommit(s);
+    // If the block clamps the value back to what it was, valueS doesn't change and the effect above
+    // doesn't run: show the real length rather than the typed text. A changed value re-renders anyway.
+    setText(formatClock(valueS));
   };
   return (
     <label>
@@ -66,13 +70,25 @@ function DurationInput({ label, valueS, onCommit, testId }: { label: string; val
   );
 }
 
+/** The number in a number box, or undefined when it's empty or unreadable. */
+function numberIn(text: string): number | undefined {
+  if (text.trim() === '') return undefined;
+  const n = Number(text);
+  return Number.isFinite(n) ? n : undefined;
+}
+
 function PowerInput({ label, value, ftpW, onCommit, testId }: { label: string; value: number; ftpW?: number; onCommit: (p: number) => void; testId?: string }) {
   return (
     <label>
       <span>{label}{ftpW ? <span class="muted"> · {Math.round(value * ftpW)} W</span> : null}</span>
       <span class="unit-input">
         <input type="number" min={30} max={200} step={1} value={Math.round(value * 100)} data-testid={testId}
-          onChange={(e) => onCommit(Number((e.target as HTMLInputElement).value) / 100)} />
+          onChange={(e) => {
+            const box = e.target as HTMLInputElement;
+            const n = numberIn(box.value);
+            if (n === undefined) box.value = String(Math.round(value * 100)); // a cleared box is not 0%
+            else onCommit(n / 100);
+          }} />
         <span class="muted">% FTP</span>
       </span>
     </label>
@@ -118,6 +134,8 @@ interface Drag {
   handle: Handle;
   x: number;
   y: number;
+  /** The document before the drag, for its single undo step. */
+  before: BuilderDoc;
   start: Block;
   pxPerS: number;
   pxPerPower: number;
@@ -214,9 +232,8 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
     const box = strip.current!.getBoundingClientRect();
     const dur = b.kind === 'intervals' ? b.onS + b.offS : blockDurationS(b);
     const width = b.kind === 'intervals' ? el.getBoundingClientRect().width / b.repeat : el.getBoundingClientRect().width;
-    drag.current = { handle, x: e.clientX, y: e.clientY, start: b, pxPerS: width / dur, pxPerPower: box.height / yMax };
+    drag.current = { handle, x: e.clientX, y: e.clientY, start: b, pxPerS: width / dur, pxPerPower: box.height / yMax, before: doc };
     setYFrozen(yMax);
-    setPast((p) => [...p.slice(-99), doc]);
     setSelected(b.id);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
@@ -237,6 +254,9 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
     updateBlock(b.id, patch, false);
   }
   function endDrag() {
+    // One drag is one undo step, and a click on a handle that moves nothing is none.
+    const before = drag.current?.before;
+    if (before && JSON.stringify(before.blocks) !== JSON.stringify(doc.blocks)) setPast((p) => [...p.slice(-99), before]);
     drag.current = undefined;
     setYFrozen(undefined);
   }
@@ -394,7 +414,12 @@ export function BuilderPage({ mode }: { mode: BuilderMode }) {
                   <label>
                     Repeats
                     <input type="number" min={1} max={50} step={1} value={sel.repeat} data-testid="in-repeat"
-                      onChange={(e) => updateBlock(sel.id, { repeat: Number((e.target as HTMLInputElement).value) })} />
+                      onChange={(e) => {
+                        const box = e.target as HTMLInputElement;
+                        const n = numberIn(box.value);
+                        if (n === undefined) box.value = String(sel.repeat); // a cleared box is not 1 repeat
+                        else updateBlock(sel.id, { repeat: n });
+                      }} />
                   </label>
                   <DurationInput label="On length" valueS={sel.onS} testId="in-on" onCommit={(s) => updateBlock(sel.id, { onS: s })} />
                   <PowerInput label="On power" value={sel.onPower} ftpW={ftpW} testId="in-on-power" onCommit={(p) => updateBlock(sel.id, { onPower: p })} />

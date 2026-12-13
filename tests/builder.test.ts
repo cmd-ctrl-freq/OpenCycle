@@ -90,3 +90,17 @@ describe('workout builder model', () => {
     expect(z.reduce((a, b) => a + b, 0)).toBe(190);
   });
 });
+
+describe('builder length box', () => {
+  it('reads minutes, m:ss, h:mm:ss and seconds, and rejects overflowing fields', async () => {
+    const { parseDuration } = await import('../src/pages/BuilderPage');
+    expect(parseDuration('10')).toBe(600);
+    expect(parseDuration('1:30')).toBe(90);
+    expect(parseDuration('1:00:00')).toBe(3600);
+    expect(parseDuration('45s')).toBe(45);
+    expect(parseDuration('1:75')).toBeUndefined();
+    expect(parseDuration('0:00:99')).toBeUndefined();
+    expect(parseDuration('0:60')).toBeUndefined();
+    expect(parseDuration('')).toBeUndefined();
+  });
+});

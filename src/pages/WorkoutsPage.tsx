@@ -30,11 +30,39 @@ export function WorkoutsPage() {
   const shown = list.filter((w) => matches(w, filter) && matchesLength(w, length));
   const [messages, setMessages] = useState<{ ok: boolean; text: string }[]>([]);
 
+  const [ftpError, setFtpError] = useState<string>();
+  const [ftpBoxKey, setFtpBoxKey] = useState(0);
+  const [confirmDelete, setConfirmDelete] = useState<string>();
+
   function changeFtp(v: string) {
+    if (v.trim() === '') {
+      // Clearing the box on purpose clears the FTP.
+      setFtpError(undefined);
+      setFtp(undefined);
+      saveSettings({ ...loadSettings(), ftpW: undefined });
+      return;
+    }
     const n = Math.round(Number(v));
-    const next = n >= 50 && n <= 600 ? n : undefined;
-    setFtp(next);
-    saveSettings({ ...loadSettings(), ftpW: next });
+    if (!(n >= 50 && n <= 600)) {
+      // A typo must not erase the saved FTP: keep it and put it back in the box.
+      setFtpError(`FTP must be between 50 and 600 W.${ftp ? ` Kept ${ftp} W.` : ''}`);
+      setFtpBoxKey((k) => k + 1);
+      return;
+    }
+    setFtpError(undefined);
+    setFtp(n);
+    saveSettings({ ...loadSettings(), ftpW: n });
+  }
+
+  function remove(id: string) {
+    if (confirmDelete !== id) {
+      setConfirmDelete(id);
+      setTimeout(() => setConfirmDelete((c) => (c === id ? undefined : c)), 3000);
+      return;
+    }
+    setConfirmDelete(undefined);
+    deleteWorkout(id);
+    setList(allWorkouts());
   }
 
   async function onFiles(files: FileList | null) {
@@ -58,10 +86,11 @@ export function WorkoutsPage() {
         <div class="form">
           <label>
             FTP in watts (used to turn % targets into watts)
-            <input type="number" min={50} max={600} step={1} value={ftp ?? ''} placeholder="e.g. 200" data-testid="ftp"
+            <input key={ftpBoxKey} type="number" min={50} max={600} step={1} value={ftp ?? ''} placeholder="e.g. 200" data-testid="ftp"
               onChange={(e) => changeFtp((e.target as HTMLInputElement).value)} />
           </label>
         </div>
+        {ftpError && <p class="bad" data-testid="ftp-error">{ftpError}</p>}
         {!ftp && <p class="warn">Set your FTP to ride workouts written in % of FTP (.zwo, .mrc and the built-ins). If you don't know it, a cautious guess is fine: you can adjust intensity during the ride.</p>}
       </div>
 
@@ -112,7 +141,7 @@ export function WorkoutsPage() {
               ? <a class="button" href={`#/build/edit/${encodeURIComponent(w.id)}`}>Edit</a>
               : <a class="button" href={`#/build/copy/${encodeURIComponent(w.id)}`}>Copy &amp; edit</a>}
             {w.source !== 'builtin' && (
-              <button onClick={() => { deleteWorkout(w.id); setList(allWorkouts()); }}>Delete</button>
+              <button onClick={() => remove(w.id)}>{confirmDelete === w.id ? 'Tap again to delete' : 'Delete'}</button>
             )}
           </div>
         </div>

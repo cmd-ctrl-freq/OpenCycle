@@ -160,3 +160,50 @@ test('a value typed but not committed stays with its block, and leaving with uns
   await expect.poll(() => accepted).toBe(true);
   await expect(page.getByTestId('create-workout')).toBeVisible();
 });
+
+test('clearing a number box or typing a clamped length keeps the real value', async ({ page }) => {
+  await setFtp(page);
+  await page.getByTestId('create-workout').click();
+  await page.getByTestId('builder-block').nth(1).click();
+  await page.getByTestId('in-power').fill('80');
+  await page.getByTestId('in-power').blur();
+  await page.getByTestId('in-power').fill('');
+  await page.getByTestId('in-power').blur();
+  await expect(page.getByTestId('in-power')).toHaveValue('80');
+  await expect(page.getByTestId('inspector')).toContainText('160 W');
+
+  await page.getByTestId('in-duration').fill('1:75');
+  await page.getByTestId('in-duration').press('Enter');
+  await expect(page.getByTestId('in-duration')).toHaveAttribute('aria-invalid', 'true');
+
+  await page.getByTestId('in-duration').fill('240:00');
+  await page.getByTestId('in-duration').press('Enter');
+  await expect(page.getByTestId('in-duration')).toHaveValue('4:00:00'); // the longest block
+  await page.getByTestId('in-duration').fill('300');
+  await page.getByTestId('in-duration').press('Enter');
+  await expect(page.getByTestId('in-duration')).toHaveValue('4:00:00');
+
+  await page.getByRole('button', { name: '+ Intervals' }).click();
+  await page.getByTestId('in-repeat').fill('4');
+  await page.getByTestId('in-repeat').blur();
+  await page.getByTestId('in-repeat').fill('');
+  await page.getByTestId('in-repeat').blur();
+  await expect(page.getByTestId('in-repeat')).toHaveValue('4');
+});
+
+test('pressing a handle without moving it adds no undo step', async ({ page }) => {
+  await setFtp(page);
+  await page.getByTestId('create-workout').click();
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
+  await page.getByTestId('builder-block').nth(1).click(); // handles show on the selected block
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
+  const box = (await page.getByTestId('handle-power').boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2, box.y - 30, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled();
+});

@@ -52,11 +52,13 @@ export function zoneOf(fracFtp: number): number {
   return 6;
 }
 
-export function describeSegment(s: Segment, ftpW: number): string {
+/** One-line description; `intensity` scales watts the way the player does (both % FTP and absolute watts). */
+export function describeSegment(s: Segment, ftpW: number, intensity = 1): string {
   const name = s.label ? `${s.label}: ` : '';
   if (s.kind === 'free') return `${name}free ride`;
-  const w = (v: number) => Math.round(s.unit === 'ftp' ? v * ftpW : v);
-  const len = s.durationS >= 60 ? `${Math.floor(s.durationS / 60)}:${String(s.durationS % 60).padStart(2, '0')}` : `${s.durationS}s`;
+  const w = (v: number) => Math.round((s.unit === 'ftp' ? v * ftpW : v) * intensity);
+  const d = Math.round(s.durationS); // .zwo durations can be decimal
+  const len = d >= 60 ? `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` : `${d}s`;
   return s.kind === 'ramp' ? `${name}${len} ${w(s.start!)}→${w(s.end!)} W` : `${name}${len} @ ${w(s.start!)} W`;
 }
 

@@ -140,6 +140,9 @@ describe('timeline helpers', () => {
     expect(zoneOf(1.0)).toBe(4);
     expect(describeSegment(w.segments[0], 200)).toBe('Warm-up: 5:00 80→120 W');
     expect(formatClock(3725)).toBe('1:02:05');
+    // intensity scales % FTP and absolute watts alike, as the player does
+    expect(describeSegment(w.segments[0], 200, 0.9)).toBe('Warm-up: 5:00 72→108 W');
+    expect(describeSegment({ durationS: 90.5, kind: 'steady', unit: 'watts', start: 200, end: 200 }, 250, 0.9)).toBe('1:31 @ 180 W');
     expect(formatClock(65)).toBe('1:05');
   });
 

@@ -54,6 +54,14 @@ describe('transition analysis', () => {
     expect(judgePath('ftms', [ok, ok, bad]).verdict).toBe('works');
     expect(judgePath('ftms', [ok]).verdict).toBe('inconclusive');
   });
+
+  it('needs both of two target changes followed to call ERG working', () => {
+    const ok = analyzeTransition('ftms', 85, 120, response(85, 120, 2000), 40_000);
+    const miss = analyzeTransition('ftms', 120, 85, response(120, 121, 1000), 40_000);
+    expect(judgePath('ftms', [ok, ok]).verdict).toBe('works');
+    expect(judgePath('ftms', [ok, miss]).verdict).not.toBe('works');
+    expect(judgePath('ftms', [ok, ok, miss]).verdict).toBe('works');
+  });
 });
 
 describe('BenchRunner on the simulated H3', () => {

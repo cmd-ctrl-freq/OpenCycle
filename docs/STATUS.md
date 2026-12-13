@@ -32,6 +32,17 @@ Batch 1:
 - Builder: Ctrl+Shift+Z no longer does an undo (there's no redo).
 - Pages workflow: `cancel-in-progress: false`, so a push can't cancel a deploy that's half done.
 
+Batch 2:
+- Ride screen "Now / Next" text now scales watt-based (.erg) segments by the intensity too, as the player does.
+  Decimal `.zwo` durations show as whole seconds ("1:31", not "1:30.5").
+- Workouts page: an FTP outside 50-600 W keeps the saved FTP and says so (clearing the box still clears it);
+  deleting a workout needs a second tap, as on the Rides page.
+- Bench: "ERG works" now needs both of two clean target changes followed (one miss is still forgiven from three
+  up). Your H3 results (4 of 4, 3 of 3) are unaffected.
+- Builder: `1:75` and `0:00:99` are rejected as typos; a length clamped back to the old value (300 min on a 4 h
+  block) shows the real length; clearing a power or repeats box puts the old value back instead of 30% or 1;
+  pressing a handle without moving it adds no undo step (one drag is still one step).
+
 ## Milestones
 
 | Milestone | State | Notes |
@@ -252,8 +263,6 @@ Probe and bench test:
       the old full target back, not the reduced one (`runBench.ts` ~283, 466, 479; `BenchPage.tsx` ~685).
 - [ ] Bench: no leave warning or release when the tab is closed or reloaded (the trainer keeps the last target, up
       to 200 W), no wake lock, and no release when cadence readings stop arriving (`runBench.ts` ~475).
-- [ ] Bench: "ERG works" passes with 1 of 2 target changes followed (`src/bench/analyze.ts` ~100,
-      `follows >= valid.length - 1`).
 - [ ] Bench: an exception from `runner.run()` leaves the page stuck on "running" without releasing
       (`BenchPage.tsx` ~589).
 - [ ] Probe: can't be cancelled; leaving and starting a second probe lets the first one's `disconnect()` cut the
@@ -263,8 +272,6 @@ Rides and storage:
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short
       intervals and leaving gaps the FIT encoder counts as pauses (speculative; depends on Chrome's rules for a
       page with an active Bluetooth connection).
-- [ ] "Now/Next" text shows unscaled watts for watt-based segments when intensity isn't 100%
-      (`RidePage.tsx` ~242, `describeSegment` only scales `ftp` segments).
 - [ ] Performance: each 30 s capture save copies the whole growing log; the Rides page and `delete()` load the whole
       multi-MB capture to read its `rideId` (store the id separately).
 - [ ] A CPS crank-cadence spike (~600 rpm) after a pause of 64 s or more, from the 16-bit event-time wrap
@@ -285,16 +292,10 @@ Trainer control (mostly other trainers than the H3):
 Workouts and builder:
 - [ ] "Copy & edit" forces segments to 10 s+ and power to 30-200% FTP, so .erg/.mrc copies with short steps or
       0 W change (and total time grows); watts convert with a 200 W FTP when none is set (`builder.ts` ~105).
-- [ ] Builder Length box can keep showing the typed text when the clamped value equals the old one (e.g. typing
-      300 on a 4 h block); `parseDuration` accepts `1:75` and `0:00:99`.
-- [ ] Clearing a builder number box commits a value (power → 30%, repeats → 1) instead of being rejected.
-- [ ] Every drag start records an undo step even when nothing moves. (Ctrl+Shift+Z no longer undoes; there is no
-      redo yet.)
-- [ ] Parser odds: decimal `.zwo` durations show as "1:30.5"; a trailing number in an .erg/.mrc cue
+- [ ] Parser odds: a trailing number in an .erg/.mrc cue
       ("Spin up to 95") is taken as a duration and stripped; unquoted `.zwo` attributes are dropped silently; an
       invalid character reference like `&#x110000;` fails the whole file; some exporters write `<Cooldown>`
       low-to-high meaning a descent (we follow the documented rule).
-- [ ] UX: deleting a workout has no confirmation; typing an FTP outside 50-600 erases the saved FTP.
 
 
 ## Known gaps and ideas

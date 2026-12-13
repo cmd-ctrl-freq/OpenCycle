@@ -97,7 +97,8 @@ export function judgePath(path: ControlPath, ts: Transition[]): PathResult {
   const settles = valid.map((t) => t.settleMs).filter((x): x is number => x !== undefined).sort((a, b) => a - b);
   const medianSettleMs = settles.length ? settles[Math.floor(settles.length / 2)] : undefined;
   const of = `${follows} of ${valid.length} target changes`;
-  if (follows >= valid.length - 1)
+  // One miss is forgiven, but never on a run of two: 1 of 2 is a coin toss, not proof.
+  if (follows >= Math.max(2, valid.length - 1))
     return { path, verdict: 'works', medianSettleMs, text: `ERG works: power followed ${of}${medianSettleMs !== undefined ? `, settling in about ${Math.round(medianSettleMs / 1000)} s` : ''}.` };
   if (follows + slow >= Math.ceil(valid.length / 2))
     return { path, verdict: 'slow', medianSettleMs, text: `ERG responds but slowly or inaccurately (followed ${of}).` };

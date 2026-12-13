@@ -247,8 +247,8 @@ export function RidePage({ id }: { id: string }) {
         {v.message && <p class={v.status === 'riding' ? 'muted' : 'warn'} data-testid="ride-message">{v.message}</p>}
         <WorkoutChart workout={workout} ftpW={ftpW} elapsedS={v.elapsedS} samples={v.samples} intensity={v.intensity} />
         <p class="muted">
-          {seg && <>Now: {describeSegment(seg.segment, ftpW * v.intensity)}</>}
-          {next && <> · Next: {describeSegment(next, ftpW * v.intensity)}</>}
+          {seg && <>Now: {describeSegment(seg.segment, ftpW, v.intensity)}</>}
+          {next && <> · Next: {describeSegment(next, ftpW, v.intensity)}</>}
         </p>
         {live && (
           <div class="row">
