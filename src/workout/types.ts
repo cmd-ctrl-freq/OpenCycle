@@ -2,6 +2,8 @@
  * Workout model. Every format is converted to a flat list of segments; repeats are expanded.
  * Power is either a fraction of FTP (.zwo, .mrc) or absolute watts (.erg).
  */
+import type { BuilderDoc } from './builder';
+
 export type PowerUnit = 'ftp' | 'watts';
 
 export interface Segment {
@@ -40,10 +42,12 @@ export interface Workout {
   name: string;
   description?: string;
   author?: string;
-  source: 'zwo' | 'erg' | 'mrc' | 'builtin';
+  source: 'zwo' | 'erg' | 'mrc' | 'builtin' | 'custom';
   segments: Segment[];
   cues: Cue[];
   info?: WorkoutInfo;
+  /** Workouts made in the builder keep their blocks so they can be edited again. */
+  builder?: BuilderDoc;
 }
 
 export class WorkoutParseError extends Error {}

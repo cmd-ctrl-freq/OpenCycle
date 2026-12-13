@@ -184,18 +184,20 @@ Requested 2026-12-12. Control the ride without reaching for the laptop: pause/re
 
 ## Backlog: visual workout builder
 
-Requested 2026-12-12. Build custom workouts by drawing them instead of writing files.
+Requested 2026-12-12. Build custom workouts by drawing them instead of writing files. **First version done**
+(`#/build/new`, `src/pages/BuilderPage.tsx`, model in `src/workout/builder.ts`):
 
-- [ ] Add blocks from a palette (steady, ramp, free ride, an interval set of N × on/off) and see the workout chart
-      update as you go; drag a block's edges to change its length and power, drag blocks to reorder them.
-- [ ] Exact entry too: type duration and % FTP (or watts) for the selected block. Show total time and the time in
-      each zone.
-- [ ] Interval sets edit as one unit (change "5 × 3 min" in one place), and can be expanded.
-- [ ] Optional text cues at chosen times, and a description.
-- [ ] Start from a copy of any built-in or imported workout.
-- [ ] Saves to the same local workout library; export as .zwo (and maybe .mrc/.erg) so workouts can be shared or used
-      in other apps.
-- [ ] Works on a phone screen and with keyboard only.
+- [x] Palette of blocks (steady, ramp, free ride, interval set of N × on/off); drag a block's top to change power
+      (ramp: a handle at each end) and its right edge to change length (interval set: number of repeats)
+- [x] Exact entry for the selected block (length as minutes, m:ss or h:mm:ss; power in % FTP with watts shown);
+      move earlier/later, duplicate, delete, undo (Ctrl+Z); total time and time in each zone
+- [x] Interval sets edit as one unit; "Copy & edit" on any workout, with repeated on/off pairs folded into sets
+- [x] Saves to the local library ("Yours" filter, Edit button); export .zwo; works on a phone and by keyboard
+- [ ] Drag blocks to reorder them (today: buttons or Alt+←/→)
+- [ ] Text cues at chosen times
+- [ ] Power in watts as well as % FTP; export .erg/.mrc
+- [ ] Ramp-shaped and uneven interval sets (e.g. over-unders as one block), and "expand" a set into single blocks
+- [ ] Warn before leaving the page from the app's own links with unsaved changes (closing the tab already warns)
 
 ## Backlog: Strava link and automatic sharing
 

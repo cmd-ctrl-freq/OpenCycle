@@ -45,6 +45,8 @@ Web Bluetooth needs Chrome or Edge (desktop or Android) and a secure origin: htt
 - [x] Ride history saved as you ride (IndexedDB, crash-safe), FIT export, heart rate straps, interval sounds
 - [x] 33 built-in workouts across recovery, endurance, tempo, sweet spot, threshold, VO2max and anaerobic, each
       with its source (studies, Allen & Coggan, coaching convention); generic structures only, no branded workouts
+- [x] Visual workout builder (`#/build/new`): drag blocks and interval sets, exact values, copy any workout,
+      export .zwo
 - [ ] M3 result: first real ride (`docs/testing/tier3.md`)
 
 See `docs/testing/` for the on-bike test protocols.

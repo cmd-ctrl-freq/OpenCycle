@@ -6,13 +6,13 @@ import { CATEGORY_LABEL } from '../workout/builtin';
 import type { Workout, WorkoutCategory } from '../workout/types';
 import { LENGTH_FILTERS, matchesLength, type LengthFilter } from '../workout/lengthFilter';
 
-const SOURCE: Record<string, string> = { builtin: 'built-in', zwo: '.zwo', erg: '.erg', mrc: '.mrc' };
+const SOURCE: Record<string, string> = { builtin: 'built-in', zwo: '.zwo', erg: '.erg', mrc: '.mrc', custom: 'yours' };
 
 type Filter = 'all' | 'yours' | WorkoutCategory;
 const FILTERS: [Filter, string][] = [
   ['all', 'All'],
   ...(Object.entries(CATEGORY_LABEL) as [WorkoutCategory, string][]),
-  ['yours', 'Your imports'],
+  ['yours', 'Yours'],
 ];
 const DIFFICULTY = ['', 'easy', 'moderate', 'hard', 'very hard', 'near-maximal'];
 
@@ -66,6 +66,12 @@ export function WorkoutsPage() {
       </div>
 
       <div class="panel">
+        <h2>Make your own</h2>
+        <p class="muted">Draw a workout block by block, or copy any workout below and change it.</p>
+        <a class="button primary" href="#/build/new" data-testid="create-workout">Create a workout</a>
+      </div>
+
+      <div class="panel">
         <h2>Import workouts</h2>
         <p class="muted">.zwo (Zwift), .erg (watts) and .mrc (% of FTP). Files stay in this browser.</p>
         <input type="file" accept=".zwo,.erg,.mrc" multiple data-testid="import" onChange={(e) => onFiles((e.target as HTMLInputElement).files)} />
@@ -102,6 +108,9 @@ export function WorkoutsPage() {
           <WorkoutChart workout={w} ftpW={ftp ?? 200} height={70} />
           <div class="row">
             <a class="button primary" href={`#/ride/${encodeURIComponent(w.id)}`}>Ride</a>
+            {w.source === 'custom'
+              ? <a class="button" href={`#/build/edit/${encodeURIComponent(w.id)}`}>Edit</a>
+              : <a class="button" href={`#/build/copy/${encodeURIComponent(w.id)}`}>Copy &amp; edit</a>}
             {w.source !== 'builtin' && (
               <button onClick={() => { deleteWorkout(w.id); setList(allWorkouts()); }}>Delete</button>
             )}

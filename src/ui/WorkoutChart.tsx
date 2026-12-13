@@ -2,7 +2,7 @@ import type { Workout } from '../workout/types';
 import { totalDurationS, zoneOf } from '../workout/timeline';
 import type { RideSample } from '../ride/player';
 
-const ZONE_COLORS = ['', '#7d8b99', '#3f8fd8', '#3ecf8e', '#f5b942', '#ff8a3d', '#ff5d5d'];
+export const ZONE_COLORS = ['', '#7d8b99', '#3f8fd8', '#3ecf8e', '#f5b942', '#ff8a3d', '#ff5d5d'];
 
 /** Workout profile coloured by zone, with an optional position marker and actual power trace. */
 export function WorkoutChart({ workout, ftpW, elapsedS, samples, height = 140, intensity = 1 }: {

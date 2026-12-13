@@ -6,6 +6,7 @@ import { BenchPage } from '../pages/BenchPage';
 import { WorkoutsPage } from '../pages/WorkoutsPage';
 import { RidePage } from '../pages/RidePage';
 import { RidesPage } from '../pages/RidesPage';
+import { BuilderPage } from '../pages/BuilderPage';
 
 function useHashRoute(): string {
   const [route, setRoute] = useState(location.hash.replace(/^#/, '') || '/');
@@ -21,8 +22,13 @@ export function App() {
   const route = useHashRoute();
   let page;
   const ride = /^\/ride\/(.+)$/.exec(route);
+  const build = /^\/build\/(new|edit|copy)(?:\/(.+))?$/.exec(route);
   if (ride) page = <RidePage key={ride[1]} id={decodeURIComponent(ride[1])} />;
-  else switch (route) {
+  else if (build) {
+    const id = build[2] ? decodeURIComponent(build[2]) : undefined;
+    const mode = build[1] === 'new' || !id ? { kind: 'new' as const } : { kind: build[1] as 'edit' | 'copy', id };
+    page = <BuilderPage key={route} mode={mode} />;
+  } else switch (route) {
     case '/probe': page = <ProbePage />; break;
     case '/bench': page = <BenchPage />; break;
     case '/workouts': page = <WorkoutsPage />; break;

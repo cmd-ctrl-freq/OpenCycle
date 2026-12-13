@@ -46,9 +46,20 @@ export function findWorkout(id: string, s = store()): Workout | undefined {
   return allWorkouts(s).find((w) => w.id === id);
 }
 
+export const newWorkoutId = () => `user:${Date.now().toString(36)}:${Math.random().toString(36).slice(2, 7)}`;
+
+/** Adds a workout to this browser's library, or replaces the one with the same id. */
+export function saveWorkout(w: Workout, s = store()): void {
+  const list = importedWorkouts(s);
+  const i = list.findIndex((x) => x.id === w.id);
+  if (i >= 0) list[i] = w;
+  else list.push(w);
+  s?.setItem(WORKOUTS_KEY, JSON.stringify(list));
+}
+
 /** Parses and stores a workout file. Throws WorkoutParseError with a readable message. */
 export function importWorkout(fileName: string, text: string, s = store()): Workout {
-  const id = `user:${Date.now().toString(36)}:${Math.random().toString(36).slice(2, 7)}`;
+  const id = newWorkoutId();
   const w = parseWorkoutFile(fileName, text, id);
   s?.setItem(WORKOUTS_KEY, JSON.stringify([...importedWorkouts(s), w]));
   return w;

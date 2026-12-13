@@ -11,6 +11,7 @@ import { Beeper, cueDue } from '../ride/sounds';
 import { encodeRideFit } from '../export/fit';
 import { findWorkout, loadSettings, saveSettings } from '../workout/library';
 import { describeSegment, formatClock, totalDurationS } from '../workout/timeline';
+import { useLeaveWarning } from '../ui/leaveWarning';
 import { WorkoutChart } from '../ui/WorkoutChart';
 import { downloadFile, rideFileName } from '../ui/download';
 
@@ -47,15 +48,6 @@ function useWakeLock(active: boolean) {
 }
 
 /** Asks before closing the tab mid-ride. The ride is autosaved either way. */
-function useLeaveWarning(active: boolean) {
-  useEffect(() => {
-    if (!active) return;
-    const h = (e: BeforeUnloadEvent) => { e.preventDefault(); };
-    window.addEventListener('beforeunload', h);
-    return () => window.removeEventListener('beforeunload', h);
-  }, [active]);
-}
-
 export function RidePage({ id }: { id: string }) {
   const workout = findWorkout(id);
   const settings = loadSettings();
