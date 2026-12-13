@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { GUIDE } from '../ui/links';
+import { useLeaveWarning } from '../ui/leaveWarning';
+import { useWakeLock } from '../ui/wakeLock';
 import { getTransport, isSimMode } from '../ble';
 import { CaptureRecorder, downloadCapture, recordDevice } from '../ble/capture';
 import { ALL_OPTIONAL_SERVICES } from '../protocols/uuids';
@@ -39,6 +41,20 @@ export function BenchPage() {
     runnerRef.current?.stop();
     void sessionRef.current?.close();
   }, []);
+
+  useWakeLock(phase === 'running');
+  useLeaveWarning(phase === 'running', 'Leave the bench test? It stops here and the brake is released.');
+  // Closing or reloading the tab doesn't unmount the page: release the brake on the way out, or the
+  // trainer keeps the last target (best effort; the browser may not finish the write).
+  useEffect(() => {
+    if (phase !== 'running') return;
+    const h = () => {
+      runnerRef.current?.stop();
+      void sessionRef.current?.close();
+    };
+    window.addEventListener('pagehide', h);
+    return () => window.removeEventListener('pagehide', h);
+  }, [phase]);
 
   const ftp = ftpW === '' ? undefined : ftpW;
   const paths: ControlPath[] = ['ftms', ...(withWahoo ? (['wahoo'] as const) : []), ...(withCycleOps ? (['cycleOps'] as const) : [])];

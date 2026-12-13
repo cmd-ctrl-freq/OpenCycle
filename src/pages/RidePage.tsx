@@ -12,6 +12,7 @@ import { encodeRideFit } from '../export/fit';
 import { findWorkout, loadSettings, saveSettings } from '../workout/library';
 import { describeSegment, formatClock, totalDurationS } from '../workout/timeline';
 import { useLeaveWarning } from '../ui/leaveWarning';
+import { useWakeLock } from '../ui/wakeLock';
 import { WorkoutChart } from '../ui/WorkoutChart';
 import { downloadFile, rideFileName } from '../ui/download';
 
@@ -27,25 +28,6 @@ function rideScale(): number {
 const fmt = (x: number | undefined) => (x === undefined ? '–' : `${Math.round(x)}`);
 const HR_STATE: Record<HrState, string> = { connecting: 'connecting…', ready: '', reconnecting: 'reconnecting…', lost: 'lost', closed: '' };
 
-/** Keeps the screen awake during a ride, where the browser supports it. */
-function useWakeLock(active: boolean) {
-  useEffect(() => {
-    if (!active || !('wakeLock' in navigator)) return;
-    let lock: WakeLockSentinel | undefined;
-    let cancelled = false;
-    const acquire = () => {
-      navigator.wakeLock.request('screen').then((l) => { if (cancelled) void l.release(); else lock = l; }).catch(() => undefined);
-    };
-    acquire();
-    const onVis = () => { if (document.visibilityState === 'visible') acquire(); };
-    document.addEventListener('visibilitychange', onVis);
-    return () => {
-      cancelled = true;
-      document.removeEventListener('visibilitychange', onVis);
-      void lock?.release();
-    };
-  }, [active]);
-}
 
 /** Asks before closing the tab mid-ride. The ride is autosaved either way. */
 export function RidePage({ id }: { id: string }) {

@@ -206,6 +206,21 @@ describe('BenchRunner on the simulated H3', () => {
     sim.stop();
   });
 
+  it('releases the brake when cadence readings stop arriving', async () => {
+    const { sim, session, runner } = await setup();
+    const done = runner.run();
+    await advance(45_000);
+    expect(sim.targetW).toBe(85);
+    sim.stop(); // still connected, but no more notifications
+    await advance(10_000);
+    expect(runner.view.status).toBe('paused');
+    expect(sim.targetW).toBeUndefined();
+    runner.stop();
+    await advance(500);
+    await done;
+    await session.close();
+  });
+
   it('does not start ERG until the rider has held 50+ rpm for 5 s', async () => {
     const { sim, session, runner } = await setup();
     sim.cadenceRpm = 0;

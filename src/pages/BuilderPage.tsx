@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import {
   blockDurationS, blocksFromWorkout, compile, docDurationS, newBlock, newId, normalize, toWorkout, toZwo, zoneSeconds,
   type Block, type BlockKind, type BuilderDoc,
@@ -50,9 +50,12 @@ export function parseDuration(text: string): number | undefined {
 function DurationInput({ label, valueS, onCommit, testId }: { label: string; valueS: number; onCommit: (s: number) => void; testId?: string }) {
   const [text, setText] = useState(formatClock(valueS));
   const [bad, setBad] = useState(false);
-  useEffect(() => { setText(formatClock(valueS)); setBad(false); }, [valueS]);
-  const commit = () => {
-    const s = parseDuration(text);
+  // Layout effect, not a plain one: a plain effect runs later, and under load it could land after the
+  // rider (or a test) had already typed into the box for a newly selected block, overwriting the typing.
+  useLayoutEffect(() => { setText(formatClock(valueS)); setBad(false); }, [valueS]);
+  // Read the box itself, not `text`, so what is committed is always what the box shows.
+  const commit = (box: HTMLInputElement) => {
+    const s = parseDuration(box.value);
     if (s === undefined) { setBad(true); return; }
     setBad(false);
     onCommit(s);
@@ -64,8 +67,8 @@ function DurationInput({ label, valueS, onCommit, testId }: { label: string; val
     <label>
       {label}
       <input type="text" inputMode="numeric" value={text} data-testid={testId} aria-invalid={bad} class={bad ? 'invalid' : ''}
-        onInput={(e) => setText((e.target as HTMLInputElement).value)} onBlur={commit}
-        onKeyDown={(e) => { if (e.key === 'Enter') commit(); }} title="Minutes (10), m:ss (1:30), h:mm:ss or seconds (45s)" />
+        onInput={(e) => setText((e.target as HTMLInputElement).value)} onBlur={(e) => commit(e.currentTarget as HTMLInputElement)}
+        onKeyDown={(e) => { if (e.key === 'Enter') commit(e.currentTarget as HTMLInputElement); }} title="Minutes (10), m:ss (1:30), h:mm:ss or seconds (45s)" />
     </label>
   );
 }

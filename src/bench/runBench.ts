@@ -308,7 +308,8 @@ export class BenchRunner {
 
         if ((reading.cadenceRpm ?? 0) > 0 && (reading.powerW ?? 0) > 0) this.liveSeen = true;
 
-        if (step.kind === 'erg' && reading.cadenceRpm !== undefined && reading.cadenceRpm < this.o.lowCadenceRpm) {
+        // No cadence at all (readings stopped arriving) counts as low: don't leave the brake on blind.
+        if (step.kind === 'erg' && (reading.cadenceRpm ?? 0) < this.o.lowCadenceRpm) {
           lowSince ??= now;
           if (now - lowSince >= this.o.lowCadenceMs) {
             this.view.status = 'paused';

@@ -55,14 +55,26 @@ Batch 3:
   in the analysis); the stale low-cadence timer is cleared on pause; "Too hard" shows while paused, as the
   message says, and Resume uses the lowered target; an error inside the run releases the brake, closes the
   connection and shows the error with a Download capture button instead of hanging on "running".
-- Seen once: `e2e/builder.spec.ts` "build a workout with blocks…" failed in one full `npm run e2e` run and passed
-  in the rerun, 6 repeats and the next full run. Probably timing under load (the 2-minute bench test runs
-  alongside). Worth watching; I didn't change anything for it.
+
 
 Batch 4:
 - Probe: a Cancel button; leaving the page cancels a probe in progress; a new probe waits for an old one to wind
   down so its disconnect can't cut the new connection; FTMS Reset and unsubscribing now run in a `finally`, so a
   cancelled or failed probe still hands control back.
+
+Batch 5 (last of the night):
+- Bench page: keeps the screen awake, asks before leaving mid-test, releases the brake when the tab is closed or
+  reloaded (`pagehide`, best effort), and treats "no cadence readings at all" as low cadence, so the brake comes
+  off if readings stop. The wake-lock hook moved to `src/ui/wakeLock.ts`, shared with the ride page (no change
+  in behaviour there).
+- Flaky builder e2e tests (failed in about half of the full runs, two different tests): the Length box took its
+  new value in a deferred effect after selecting a block, and under load that effect could land after the typing
+  and overwrite it (seen as "15" typed + Enter saving the old 20:00). Now a layout effect, and commits read the
+  box itself. A real but rare bug for people too (typing straight after clicking a block).
+
+**Not done, same gap on the ride page (ride code, so left for you):** the ride page doesn't release the brake when
+the tab is closed (only when leaving through the app), and the player ignores a missing cadence
+(`player.ts` ~315 only pauses on a *low* reading). The bench fixes above show the pattern.
 
 ### For you to decide (left alone on purpose)
 
@@ -74,8 +86,6 @@ Batch 4:
 - **Trainer-control bugs** (the "Trainer control" list below). They mostly affect trainers other than the H3, but
   the code is the same code that drives your ride, so I didn't touch it before your first real ride. The
   `GattQueue` timeout is the one I'd do first after the ride.
-- **Bench: closing the tab mid-test** (no leave warning, release, wake lock or cadence-timeout release).
-  Doable like the ride page; left for a later batch.
 - **Storing the capture's `rideId` separately** (performance). It changes how rides are saved, so it waits
   until after the first ride.
 
@@ -292,8 +302,6 @@ trainer-log save was reported as a failed ride save; a value typed in the builde
 Fixed overnight 2026-12-13/14: see "Overnight work" above.
 
 Probe and bench test:
-- [ ] Bench: no leave warning or release when the tab is closed or reloaded (the trainer keeps the last target, up
-      to 200 W), no wake lock, and no release when cadence readings stop arriving (`runBench.ts` ~475).
 
 Rides and storage:
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short

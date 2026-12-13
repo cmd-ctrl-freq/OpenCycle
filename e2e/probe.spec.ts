@@ -20,8 +20,8 @@ test('a probe can be cancelled, and leaving mid-probe does not spoil the next on
 
   await page.getByRole('button', { name: 'Start probe' }).click();
   await expect(page.getByRole('button', { name: 'Probing…' })).toBeVisible();
-  await page.getByRole('link', { name: 'Home' }).click();
-  await page.getByRole('link', { name: 'Probe' }).click();
+  await page.locator('header').getByRole('link', { name: 'Home' }).click();
+  await page.locator('header').getByRole('link', { name: 'Probe' }).click();
   await page.getByRole('button', { name: 'Start probe' }).click();
   await expect(page.locator('.verdict')).toContainText('GO', { timeout: 30_000 });
 });
