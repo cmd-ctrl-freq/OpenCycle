@@ -373,4 +373,7 @@ Workouts and builder:
   remembered trainer with a Forget button, and the two Chrome flags with copy buttons (Chrome blocks links to
   chrome://), what each does and its risk. Advice: try only the permissions-backend flag; the experimental-features
   flag affects all browsing and isn't worth it to skip the device list.
-- Not built yet: ride history export/import between browsers, sim/slope mode (post-MVP).
+- Not built yet: sim/slope mode (post-MVP).
+- Cross-device (decided 2026-12-13): no manual export/import between browsers; the rider thinks users won't want a
+  file-shuffling workflow. Real cross-device sync would need user accounts and cloud infrastructure, which is
+  deliberately out of scope for now. Each browser keeps its own rides, FTP and workouts.
