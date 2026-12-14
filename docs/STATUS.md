@@ -102,7 +102,7 @@ the tab is closed (only when leaving through the app), and the player ignores a 
 | Pre-ride extras: ride history (`#/rides`), FIT export, HR strap, interval sounds | done | pulled forward from post-MVP at the user's request |
 | Workout library: 33 built-ins with sources, category filter | done | structures only; no branded names or files |
 | M3 result: first real ride | **pending** | `docs/testing/tier3.md` |
-| Controls test on Android (Chrome 159, Android 10) | **works** | 2026-12-13, Endurance 45, 3.5 min with skips; `captures/2026-12-13-android-controls-test/`. All controls, pause and end worked; ramp felt smooth; beeps audible; screen stayed awake (but was touched often). FIT reads correctly, not uploaded yet. Fixed after it: skipping no longer adds the skipped time to the ride clock |
+| Controls test on Android (Chrome 159, Android 10) | **works** | 2026-12-13, Endurance 45, 3.5 min with skips; `captures/2026-12-13-android-controls-test/`. All controls, pause and end worked; ramp felt smooth; beeps audible; screen stayed awake (but was touched often). FIT uploaded to Strava cleanly (3:28, 105 W avg, 139 W max, 66 rpm, 22 kJ; distance 0 as expected). Fixed after it: skipping no longer adds the skipped time to the ride clock |
 
 ## What we know about the rider's H3
 
@@ -332,7 +332,7 @@ Workouts and builder:
 
 ## Known gaps and ideas
 
-- Not yet tried on the H3: heart rate, FIT upload, a full-length ride, screen staying awake untouched.
+- Not yet tried on the H3: heart rate, a full-length ride, screen staying awake untouched, Garmin/intervals.icu upload.
 - `?sim=1` rides at high `rideScale` produce compressed FIT timestamps and small kJ numbers. That's expected.
 - The bench test's last "Brake released" step logs a release but doesn't check that power dropped.
 - Workouts left out because they need resistance mode, not ERG: Tabata, 30-s all-out sprints, 6-10 s sprints,
