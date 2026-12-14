@@ -102,7 +102,7 @@ the tab is closed (only when leaving through the app), and the player ignores a 
 | Pre-ride extras: ride history (`#/rides`), FIT export, HR strap, interval sounds | done | pulled forward from post-MVP at the user's request |
 | Workout library: 33 built-ins with sources, category filter | done | structures only; no branded names or files |
 | M3 result: first real ride | **pending** | `docs/testing/tier3.md` |
-| Controls test on Android (Chrome 159, Android 10) | **works** | 2026-12-13, Endurance 45, 3.5 min with skips; `captures/2026-12-13-android-controls-test/` |
+| Controls test on Android (Chrome 159, Android 10) | **works** | 2026-12-13, Endurance 45, 3.5 min with skips; `captures/2026-12-13-android-controls-test/`. All controls, pause and end worked; ramp felt smooth; beeps audible; screen stayed awake (but was touched often). FIT reads correctly, not uploaded yet. Fixed after it: skipping no longer adds the skipped time to the ride clock |
 
 ## What we know about the rider's H3
 
@@ -305,8 +305,6 @@ Fixed overnight 2026-12-13/14: see "Overnight work" above.
 Probe and bench test:
 
 Rides and storage:
-- [ ] The end screen and Rides page show the workout position as "Time", so skipping inflates it: the 3.5-min
-      controls test showed 35:06. The FIT file is right (real wall-clock time). Store and show the ridden time.
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short
       intervals and leaving gaps the FIT encoder counts as pauses (speculative; depends on Chrome's rules for a
       page with an active Bluetooth connection).
@@ -334,7 +332,7 @@ Workouts and builder:
 
 ## Known gaps and ideas
 
-- Not yet ridden on the H3: workout ramps, pause/skip/intensity, heart rate, sounds, FIT upload.
+- Not yet tried on the H3: heart rate, FIT upload, a full-length ride, screen staying awake untouched.
 - `?sim=1` rides at high `rideScale` produce compressed FIT timestamps and small kJ numbers. That's expected.
 - The bench test's last "Brake released" step logs a release but doesn't check that power dropped.
 - Workouts left out because they need resistance mode, not ERG: Tabata, 30-s all-out sprints, 6-10 s sprints,

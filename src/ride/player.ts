@@ -28,7 +28,10 @@ export interface RideSample {
 
 export interface RideView {
   status: RideStatus;
+  /** position in the workout (jumps forward on a skip) */
   elapsedS: number;
+  /** time actually spent riding: excludes pauses and waits, and skips don't add to it */
+  riddenS: number;
   totalS: number;
   position?: Position;
   target?: number;
@@ -49,8 +52,10 @@ export interface RideSummary {
   reason?: string;
   ftpW: number;
   intensity: number;
-  /** workout seconds completed */
+  /** position reached in the workout (skips jump it forward) */
   elapsedS: number;
+  /** time actually spent riding; missing on rides saved before 2026-12-13 */
+  riddenS?: number;
   avgPowerW?: number;
   maxPowerW?: number;
   avgCadence?: number;
@@ -113,6 +118,7 @@ export class WorkoutPlayer {
     this.view = {
       status: 'waiting-spin',
       elapsedS: 0,
+      riddenS: 0,
       totalS: totalDurationS(workout),
       reading: { t: 0 },
       intensity: 1,
@@ -192,6 +198,7 @@ export class WorkoutPlayer {
       ftpW: this.o.ftpW,
       intensity: this.view.intensity,
       elapsedS: Math.round(this.view.elapsedS),
+      riddenS: Math.round(this.view.riddenS),
       avgPowerW: avg(this.powerSum, this.powerN),
       maxPowerW: pw.length ? Math.max(...pw) : undefined,
       avgCadence: avg(this.cadSum, this.cadN),
@@ -274,6 +281,7 @@ export class WorkoutPlayer {
       }
 
       // riding
+      this.view.riddenS += (dt / 1000) * this.o.timeScale;
       if (this.skipRequested) {
         this.skipRequested = false;
         const p = this.view.position;

@@ -72,7 +72,8 @@ export function rideStats(samples: RideSample[]): RideStats {
   const p = vals((s) => s.powerW);
   const c = vals((s) => (s.cadenceRpm ? s.cadenceRpm : undefined));
   const h = vals((s) => s.heartRateBpm);
-  const durationS = samples.length ? samples[samples.length - 1].tS - samples[0].tS + 1 : 0;
+  // One sample per second ridden. (Not last tS - first tS: tS is the workout position, which skips jump forward.)
+  const durationS = samples.length;
   return {
     durationS,
     avgPowerW: avg(p),

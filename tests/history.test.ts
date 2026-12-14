@@ -109,6 +109,9 @@ describe('ride history', () => {
     expect(effectiveStatus(rec, now)).toBe('interrupted');
     expect(effectiveStatus({ ...rec, updatedAt: now }, now)).toBe('in-progress');
     expect(rideStats(samples)).toEqual({ durationS: 120, avgPowerW: 150, maxPowerW: 150, avgCadence: 90, avgHeartRate: 130, maxHeartRate: 130, workKj: 18 });
+    // A skip jumps the workout position (tS) forward; the duration is the time ridden, not the span of tS.
+    const skipped = samples.map((s, i) => (i < 60 ? s : { ...s, tS: s.tS + 540 }));
+    expect(rideStats(skipped).durationS).toBe(120);
   });
 
   it('keeps the trainer log of the latest ride only, saved during the ride and in full at the end', async () => {

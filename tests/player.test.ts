@@ -134,9 +134,13 @@ describe('WorkoutPlayer on the simulated H3', () => {
     await advance(500);
     expect(t.player.view.position?.index).toBe(1);
     expect(Math.round(t.player.view.elapsedS)).toBe(60);
+    // ridden time keeps counting real time: the skip doesn't add the skipped minute
+    expect(t.player.view.riddenS).toBeLessThan(10);
     t.player.end();
     await advance(500);
-    await t.done;
+    const s = await t.done;
+    expect(s.riddenS).toBeLessThan(10);
+    expect(s.elapsedS).toBe(60);
     await t.close();
   });
 

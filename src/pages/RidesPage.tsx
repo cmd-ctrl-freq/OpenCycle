@@ -74,7 +74,8 @@ export function RidesPage() {
       </div>
       {rides.map((r) => {
         const st = STATUS[effectiveStatus(r)];
-        const s = r.summary ?? { ...rideStats(r.samples), elapsedS: rideStats(r.samples).durationS };
+        const s = r.summary ?? { ...rideStats(r.samples), elapsedS: undefined, riddenS: undefined };
+        const timeS = s.riddenS ?? rideStats(r.samples).durationS;
         const when = new Date(r.startedAt);
         return (
           <div class="panel ride-item" key={r.id} data-testid="ride-item">
@@ -84,10 +85,10 @@ export function RidesPage() {
             </div>
             <p>
               <span class={st.cls}>{st.text}</span>
-              <span class="muted"> · {formatClock(s.elapsedS)} · {fmt(s.avgPowerW, 'W')} avg · {s.workKj} kJ
+              <span class="muted"> · {formatClock(timeS)} · {fmt(s.avgPowerW, 'W')} avg · {s.workKj} kJ
                 {s.avgHeartRate !== undefined && ` · ${s.avgHeartRate} bpm avg`}</span>
             </p>
-            {open === r.id && <WorkoutChart workout={r.workout} ftpW={r.ftpW} samples={r.samples} elapsedS={s.elapsedS} />}
+            {open === r.id && <WorkoutChart workout={r.workout} ftpW={r.ftpW} samples={r.samples} elapsedS={s.elapsedS ?? r.samples.at(-1)?.tS} />}
             <div class="row">
               <button class="primary" disabled={!r.samples.length}
                 onClick={() => downloadFile(rideFileName(r.startedAt, r.workout.name, 'fit'), encodeRideFit(r.samples))}>Download FIT</button>

@@ -212,7 +212,7 @@ export function RidePage({ id }: { id: string }) {
         <div class="row spread">
           <h2>{workout.name}</h2>
           <span class="muted" data-testid="ride-clock">
-            {formatClock(v.elapsedS)} / {formatClock(v.totalS)}
+            {formatClock(v.riddenS)} · workout {formatClock(v.elapsedS)} / {formatClock(v.totalS)}
             {v.intensity !== 1 && ` · ${Math.round(v.intensity * 100)}%`}
             {sessionRef.current?.activePath && ` · ${PATH_NAME[sessionRef.current.activePath]}`}
             {hrBadge}
@@ -258,7 +258,7 @@ export function RidePage({ id }: { id: string }) {
           {summary.reason && <p class={summary.status === 'failed' ? 'bad' : 'muted'} data-testid="ride-result">{summary.reason}</p>}
           <table class="kv">
             <tbody>
-              <tr><td>Time</td><td>{formatClock(summary.elapsedS)}</td></tr>
+              <tr><td>Time</td><td>{formatClock(summary.riddenS ?? summary.elapsedS)}</td></tr>
               <tr><td>Average / max power</td><td>{fmt(summary.avgPowerW)} / {fmt(summary.maxPowerW)} W</td></tr>
               <tr><td>Average cadence</td><td>{fmt(summary.avgCadence)} rpm</td></tr>
               {summary.avgHeartRate !== undefined && <tr><td>Average / max heart rate</td><td>{summary.avgHeartRate} / {summary.maxHeartRate} bpm</td></tr>}
