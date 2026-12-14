@@ -96,7 +96,8 @@ the 17 Playwright tests pass on it.
   later write.
 - A target the trainer refuses (FTMS 0x02/0x03/0x04) is not resent every 500 ms; the 10 s refresh still retries,
   and the ride screen says so until a target is accepted.
-- A driver whose `init()` throws is closed; `close()` racing a reconnect attempt stays closed.
+- A driver whose `init()` throws is closed, and the session no longer claims the old path while it has none
+  (the bench could skip re-taking control); `close()` racing a reconnect attempt stays closed.
 - The saved trainer log's ride id has its own key; the Rides page loads the log only when you download it.
 
 ## Milestones
@@ -322,8 +323,6 @@ Rides and storage:
       so far). The `rideId` part is fixed: it has its own key and the log loads only when downloaded.
 
 Trainer control (mostly other trainers than the H3):
-- [ ] When `usePath` throws from the bench, the session stays "ready" with no driver. (The driver that threw is
-      now closed.)
 - [ ] FTMS replies are matched by opcode only; a reply arriving after its 3 s timeout can answer the next command.
 
 Workouts and builder:

@@ -176,6 +176,12 @@ describe('TrainerSession on the simulated H3', () => {
     wahoo.write = async () => { throw new Error('NetworkError: write failed'); };
     await expect(session.usePath('wahoo')).rejects.toThrow('write failed');
     expect(wahoo.subscribers.size).toBe(0);
+    // No path is in control now; switching back to FTMS works and drives the brake again.
+    expect(session.activePath).toBeUndefined();
+    await session.usePath('ftms');
+    session.setTarget(120);
+    await advance(1000);
+    expect(sim.targetW).toBe(120);
     await session.close();
     sim.stop();
   });

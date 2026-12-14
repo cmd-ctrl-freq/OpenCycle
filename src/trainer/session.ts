@@ -77,6 +77,9 @@ export class TrainerSession {
     const old = this.driver;
     this.scheduler?.stop();
     this.driver = undefined;
+    // Until the new path is in control there is none: activePath must not claim the old one, or a caller
+    // that wants the old path back would skip usePath() and send to a driver that no longer exists.
+    this.path = undefined;
     if (old) {
       if (releaseOld) await old.release().catch(() => undefined);
       await old.close().catch(() => undefined);
