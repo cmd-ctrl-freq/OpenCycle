@@ -4,10 +4,28 @@ import type { BleDevice, CharProps, GattCharacteristic, GattService, RequestOpti
  * Serializes GATT operations: Chrome rejects overlapping operations with
  * "GATT operation already in progress", which is easy to hit on slow trainers.
  */
-class GattQueue {
+/** Chrome normally settles a GATT operation within a second or two; past this one is treated as stuck. */
+export const GATT_TIMEOUT_MS = 10_000;
+/** Service discovery can be slow on a first connection (Chrome walks the whole GATT table). */
+export const DISCOVERY_TIMEOUT_MS = 30_000;
+
+/**
+ * ...with a timeout: an operation Chrome never settles fails after GATT_TIMEOUT_MS instead of blocking every
+ * later write (target changes, the brake release) while the screen looks normal. The caller's retry logic
+ * then takes over.
+ */
+export class GattQueue {
   private tail: Promise<unknown> = Promise.resolve();
-  run<T>(op: () => Promise<T>): Promise<T> {
-    const next = this.tail.then(op, op);
+  constructor(private readonly timeoutMs = GATT_TIMEOUT_MS) {}
+  run<T>(op: () => Promise<T>, timeoutMs = this.timeoutMs): Promise<T> {
+    const timed = () => new Promise<T>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`GATT operation timed out after ${timeoutMs / 1000} s`)), timeoutMs);
+      op().then(
+        (v) => { clearTimeout(timer); resolve(v); },
+        (e) => { clearTimeout(timer); reject(e); },
+      );
+    });
+    const next = this.tail.then(timed, timed);
     this.tail = next.catch(() => undefined);
     return next;
   }
@@ -72,7 +90,7 @@ class WebService implements GattService {
   }
   async characteristics(): Promise<GattCharacteristic[]> {
     if (!this.cache) {
-      const chars = await this.q.run(() => this.s.getCharacteristics());
+      const chars = await this.q.run(() => this.s.getCharacteristics(), DISCOVERY_TIMEOUT_MS);
       this.cache = chars.map((c) => new WebChar(c, this.q));
     }
     return this.cache;
@@ -106,7 +124,7 @@ class WebDevice implements BleDevice {
       const gatt = this.d.gatt;
       if (!gatt?.connected) throw new Error('Not connected');
       // Only services listed in optionalServices are visible to Web Bluetooth.
-      const svcs = await this.q.run(() => gatt.getPrimaryServices());
+      const svcs = await this.q.run(() => gatt.getPrimaryServices(), DISCOVERY_TIMEOUT_MS);
       this.serviceCache = svcs.map((s) => new WebService(s, this.q));
     }
     return this.serviceCache;
