@@ -56,6 +56,18 @@ export function RidePage({ id }: { id: string }) {
   useLeaveWarning(phase === 'riding' || finishing,
     finishing ? 'Your ride is still being saved. Leave anyway?' : 'Leave this page? Your ride will end here (it is saved).');
 
+  // Closing or reloading the tab doesn't unmount the page: release the brake on the way out, or the
+  // trainer keeps the last target (best effort; the browser may not finish the write). The ride is autosaved.
+  useEffect(() => {
+    if (phase !== 'riding') return;
+    const h = () => {
+      playerRef.current?.end();
+      void sessionRef.current?.close();
+    };
+    window.addEventListener('pagehide', h);
+    return () => window.removeEventListener('pagehide', h);
+  }, [phase]);
+
   useEffect(() => () => {
     playerRef.current?.end();
     void sessionRef.current?.close();

@@ -127,6 +127,20 @@ describe('WorkoutPlayer on the simulated H3', () => {
     await t.close();
   });
 
+  it('releases the brake when cadence readings stop arriving', async () => {
+    const t = await setup();
+    await advance(10_000);
+    expect(t.sim.targetW).toBe(100);
+    t.sim.stop(); // still connected, but no more notifications
+    await advance(10_000);
+    expect(t.player.view.status).toBe('waiting-spin');
+    expect(t.sim.targetW).toBeUndefined();
+    t.player.end();
+    await advance(500);
+    await t.done;
+    await t.session.close();
+  });
+
   it('skip jumps to the next segment', async () => {
     const t = await setup();
     await advance(5000);

@@ -319,8 +319,9 @@ export class WorkoutPlayer {
       const cue = [...this.workout.cues].reverse().find((c) => c.atS <= this.view.elapsedS);
       this.view.cue = cue && this.view.elapsedS - cue.atS < CUE_SHOW_S ? cue.text : undefined;
 
-      // Free segments have no brake, so low cadence there is fine (e.g. a coast).
-      if (this.view.target !== undefined && r.cadenceRpm !== undefined && r.cadenceRpm < this.o.lowCadenceRpm) {
+      // Free segments have no brake, so low cadence there is fine (e.g. a coast). No cadence at all (readings
+      // stopped arriving while still connected) counts as low: don't leave the brake on blind.
+      if (this.view.target !== undefined && (r.cadenceRpm ?? 0) < this.o.lowCadenceRpm) {
         lowSince ??= now;
         if (now - lowSince >= this.o.lowCadenceMs) {
           void this.session.releaseNow();
