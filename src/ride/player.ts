@@ -176,7 +176,21 @@ export class WorkoutPlayer {
     this.session.setTarget(t);
   }
 
+  private refusalMessage?: string;
+  /** Tells the rider when the trainer refuses the current target (e.g. below its minimum power). */
+  private showRefusal() {
+    const ref = this.session.refused;
+    const msg = ref && ref.watts === this.view.target
+      ? `The trainer refused ${ref.watts} W (${ref.detail}), so it may still be holding the previous target. Try +5% / −5%, or Pause.`
+      : undefined;
+    if (msg === this.refusalMessage) return;
+    if (msg) this.rec?.mark(`target refused: ${ref!.watts} W`);
+    if (msg || this.view.message === this.refusalMessage) this.view.message = msg;
+    this.refusalMessage = msg;
+  }
+
   private setStatus(s: RideStatus, message?: string) {
+    this.refusalMessage = undefined; // the new status's message replaces it; showRefusal() re-shows it if still true
     if (this.view.status !== s) this.rec?.mark(`ride: ${s}${message ? ` (${message})` : ''}`);
     this.view.status = s;
     this.view.message = message;
@@ -298,6 +312,7 @@ export class WorkoutPlayer {
         return this.finish('finished', 'Workout complete.');
       }
       this.applyTarget();
+      this.showRefusal();
 
       if (r.powerW !== undefined) {
         this.workJ += r.powerW * (dt / 1000);

@@ -48,6 +48,8 @@ export class TrainerSession {
 
   get activePath(): ControlPath | undefined { return this.path; }
   get target(): number | undefined { return this.desired; }
+  /** The last target the trainer refused (cleared once a target is accepted). Shown to the rider. */
+  refused?: { watts: number; detail: string };
 
   onState(cb: (s: SessionState) => void): () => void {
     this.stateListeners.add(cb);
@@ -81,7 +83,13 @@ export class TrainerSession {
     }
     const d = createDriver(path, this.chars);
     if (!d) throw new Error(`${path} control is not available on this trainer`);
-    const r = await d.init();
+    let r;
+    try {
+      r = await d.init();
+    } catch (e) {
+      await d.close().catch(() => undefined); // don't leak its control-point subscription
+      throw e;
+    }
     this.log(`${path} init: ${r.detail}`);
     if (!r.ok) {
       await d.close();
@@ -128,7 +136,7 @@ export class TrainerSession {
   private log(msg: string) { this.opts.log?.(msg); }
 
   private setState(s: SessionState) {
-    if (this.state === s) return;
+    if (this.state === s || this.state === 'closed') return; // closed is final
     this.state = s;
     for (const l of this.stateListeners) l(s);
   }
@@ -152,6 +160,15 @@ export class TrainerSession {
     if (!d || this.state === 'reconnecting' || this.state === 'lost' || this.state === 'closed') return false;
     const r = watts === undefined ? await d.release() : await d.setTargetPower(watts);
     this.log(`${d.path} ${watts === undefined ? 'release' : `target ${watts} W`}: ${r.detail}`);
+    if (watts !== undefined) {
+      if (r.ok) this.refused = undefined;
+      else if (r.refused) {
+        // Retrying every 500 ms won't change the answer: count it as sent (the 10 s refresh still tries
+        // again) and let the UI say so. A refused *release* keeps being retried.
+        this.refused = { watts, detail: r.detail };
+        return true;
+      }
+    }
     return r.ok;
   }
 
@@ -170,6 +187,13 @@ export class TrainerSession {
         await this.connectAndDiscover();
         // The old driver's subscriptions died with the link; don't try to release through it.
         if (path) await this.usePath(path, false);
+        if (this.closing) {
+          // close() ran while this attempt was connecting: undo it instead of coming back "ready".
+          this.scheduler?.stop();
+          await this.driver?.close().catch(() => undefined);
+          this.device.disconnect();
+          return;
+        }
         this.setState('ready');
         // Trainers keep their last target across a link drop. With no target wanted (e.g. STOP was
         // pressed while disconnected), release explicitly: the scheduler would see nothing to send.

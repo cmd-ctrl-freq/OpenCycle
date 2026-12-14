@@ -141,6 +141,27 @@ describe('WorkoutPlayer on the simulated H3', () => {
     await t.session.close();
   });
 
+  it('tells the rider when the trainer refuses the target, and clears it once one is accepted', async () => {
+    const sim = runningSim({ minPowerW: 105 }); // the first segment asks for 100 W
+    sim.cadenceRpm = 85;
+    const session = new TrainerSession(sim);
+    await session.open();
+    const player = new WorkoutPlayer(session, W, { ftpW: 200 });
+    const done = player.run();
+    await advance(6000);
+    expect(player.view.status).toBe('riding');
+    expect(player.view.message).toMatch(/refused 100 W/);
+    player.adjust(+0.05); // 105 W: accepted
+    await advance(2000);
+    expect(sim.targetW).toBe(105);
+    expect(player.view.message).toBeUndefined();
+    player.end();
+    await advance(500);
+    await done;
+    await session.close();
+    sim.stop();
+  });
+
   it('skip jumps to the next segment', async () => {
     const t = await setup();
     await advance(5000);

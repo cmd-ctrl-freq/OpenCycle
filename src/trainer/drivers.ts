@@ -58,7 +58,9 @@ export class FtmsDriver implements ControlDriver {
     const v = await this.ch.request(bytes, (x) => parseFtmsResponse(x)?.requestOp === op, RESPONSE_TIMEOUT_MS);
     if (!v) return { ok: false, detail: `no response to ${hex(op)}` };
     const r = parseFtmsResponse(v)!;
-    return { ok: r.result === 0x01, result: r.result, detail: `${hex(op)} -> ${r.resultName}` };
+    // 0x05 (control not permitted) is not a refusal: control can be taken back (see setTargetPower).
+    const refused = r.result === 0x02 || r.result === 0x03 || r.result === 0x04;
+    return { ok: r.result === 0x01, refused, result: r.result, detail: `${hex(op)} -> ${r.resultName}` };
   }
 
   async init(): Promise<CommandResult> {

@@ -17,4 +17,6 @@ export interface Reading {
 export interface CommandResult {
   ok: boolean;
   detail: string;
+  /** The trainer answered and said no (e.g. FTMS invalid parameter): retrying the same command won't help. */
+  refused?: boolean;
 }

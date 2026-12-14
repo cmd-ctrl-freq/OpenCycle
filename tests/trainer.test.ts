@@ -148,6 +148,52 @@ describe('TrainerSession on the simulated H3', () => {
     sim.stop();
   });
 
+  it('a refused target is not hammered every 500 ms, and is reported until a target is accepted', async () => {
+    const sim = runningSim({ minPowerW: 50 });
+    const session = new TrainerSession(sim);
+    await session.open();
+    const targetWrites = () => sim.writes.filter((w) => w.chr === CHR.ftmsControlPoint && w.data[0] === 0x05).length;
+    session.setTarget(30); // below the trainer's minimum: FTMS answers invalid parameter
+    await advance(5000);
+    expect(targetWrites()).toBe(1);
+    expect(session.refused).toEqual({ watts: 30, detail: '0x05 -> invalidParameter' });
+    await advance(6000); // the 10 s refresh still tries again, once
+    expect(targetWrites()).toBe(2);
+    session.setTarget(80);
+    await advance(1000);
+    expect(sim.targetW).toBe(80);
+    expect(session.refused).toBeUndefined();
+    await session.close();
+    sim.stop();
+  });
+
+  it('closes a driver whose init throws, so its subscription does not leak', async () => {
+    const sim = runningSim();
+    const session = new TrainerSession(sim);
+    await session.open();
+    const wahoo = (await Promise.all((await sim.services()).map((s) => s.characteristics()))).flat()
+      .find((c) => c.uuid === CHR.wahooTrainer)! as unknown as { subscribers: Set<unknown>; write: unknown };
+    wahoo.write = async () => { throw new Error('NetworkError: write failed'); };
+    await expect(session.usePath('wahoo')).rejects.toThrow('write failed');
+    expect(wahoo.subscribers.size).toBe(0);
+    await session.close();
+    sim.stop();
+  });
+
+  it('close() during a reconnect attempt stays closed', async () => {
+    const sim = runningSim();
+    const session = new TrainerSession(sim);
+    await session.open();
+    // close() completes after the attempt has taken control but before it reports "ready".
+    const usePath = session.usePath.bind(session);
+    session.usePath = async (...a) => { await usePath(...a); await session.close(); };
+    sim.drop();
+    await advance(10_000);
+    expect(session.state).toBe('closed');
+    expect(sim.isConnected()).toBe(false);
+    sim.stop();
+  });
+
   it('gives up as "lost" when the trainer never comes back', async () => {
     const sim = runningSim();
     const session = new TrainerSession(sim, { reconnectAttempts: 2 });
