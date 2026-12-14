@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { effectiveStatus, getRideStore, rideStats, type RecordStatus, type RideRecord, type SavedCapture } from '../ride/store';
+import { effectiveStatus, getRideStore, rideStats, type RecordStatus, type RideRecord } from '../ride/store';
 import { downloadCapture } from '../ble/capture';
 import { encodeRideFit } from '../export/fit';
 import { formatClock } from '../workout/timeline';
@@ -22,7 +22,7 @@ const fmt = (x: number | undefined, unit: string) => (x === undefined ? '–' : 
 
 export function RidesPage() {
   const [rides, setRides] = useState<RideRecord[]>();
-  const [lastCapture, setLastCapture] = useState<SavedCapture>();
+  const [captureRideId, setCaptureRideId] = useState<string>();
   const [open, setOpen] = useState<string>();
   const [confirmDelete, setConfirmDelete] = useState<string>();
   const [error, setError] = useState<string>();
@@ -31,13 +31,24 @@ export function RidesPage() {
     try {
       const all = await getRideStore().all();
       setRides(all.sort((a, b) => b.startedAt.localeCompare(a.startedAt)));
-      setLastCapture(await getRideStore().lastCapture().catch(() => undefined));
+      setCaptureRideId(await getRideStore().lastCaptureRideId().catch(() => undefined));
     } catch (e) {
       setError(`Could not read ride history: ${String(e)}`);
       setRides([]);
     }
   }
   useEffect(() => { void load(); }, []);
+
+  /** The capture is only loaded when asked for: it can be several MB. */
+  async function downloadLastCapture() {
+    try {
+      const c = await getRideStore().lastCapture();
+      if (c) downloadCapture(c.capture, 'ride');
+      else setError('The trainer log is no longer saved.');
+    } catch (e) {
+      setError(`Could not read the trainer log: ${String(e)}`);
+    }
+  }
 
   async function remove(id: string) {
     if (confirmDelete !== id) {
@@ -93,8 +104,8 @@ export function RidesPage() {
               <button class="primary" disabled={!r.samples.length}
                 onClick={() => downloadFile(rideFileName(r.startedAt, r.workout.name, 'fit'), encodeRideFit(r.samples))}>Download FIT</button>
               <button onClick={() => downloadFile(rideFileName(r.startedAt, r.workout.name, 'json'), JSON.stringify(r, null, 1), 'application/json')}>Ride data</button>
-              {lastCapture?.rideId === r.id && (
-                <button data-testid="ride-capture" onClick={() => downloadCapture(lastCapture.capture, 'ride')}>Trainer log</button>
+              {captureRideId === r.id && (
+                <button data-testid="ride-capture" onClick={() => void downloadLastCapture()}>Trainer log</button>
               )}
               <button onClick={() => setOpen(open === r.id ? undefined : r.id)}>{open === r.id ? 'Hide chart' : 'Show chart'}</button>
               <button onClick={() => void remove(r.id)}>{confirmDelete === r.id ? 'Tap again to delete' : 'Delete'}</button>

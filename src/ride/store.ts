@@ -40,6 +40,8 @@ export interface RideStore {
   delete(id: string): Promise<void>;
   putLastCapture(c: SavedCapture): Promise<void>;
   lastCapture(): Promise<SavedCapture | undefined>;
+  /** Which ride the saved capture belongs to, without loading the (multi-MB) capture itself. */
+  lastCaptureRideId(): Promise<string | undefined>;
 }
 
 /** An in-progress ride not saved for this long was cut off (tab closed, crash, power loss). */
@@ -48,6 +50,8 @@ export const AUTOSAVE_MS = 5000;
 /** The capture is much bigger than the samples, so it's saved less often. */
 export const CAPTURE_SAVE_MS = 30_000;
 const LAST_CAPTURE_KEY = 'last';
+/** The saved capture's ride id, stored next to it so reading it doesn't load the capture. */
+const LAST_CAPTURE_RIDE_KEY = 'lastRideId';
 export const BLOCKED_MESSAGE = 'Another OpenCycle tab is open with an older version. Close it, then reload this page.';
 
 export function effectiveStatus(r: RideRecord, now = Date.now()): RecordStatus {
@@ -91,11 +95,13 @@ export class MemoryRideStore implements RideStore {
   async put(r: RideRecord) { this.m.set(r.id, JSON.stringify(r)); }
   async get(id: string) { const v = this.m.get(id); return v ? (JSON.parse(v) as RideRecord) : undefined; }
   async all() { return [...this.m.values()].map((v) => JSON.parse(v) as RideRecord); }
+  private capRideId?: string;
   async delete(id: string) {
     this.m.delete(id);
-    if (this.cap && (JSON.parse(this.cap) as SavedCapture).rideId === id) this.cap = undefined;
+    if (this.capRideId === id) { this.cap = undefined; this.capRideId = undefined; }
   }
-  async putLastCapture(c: SavedCapture) { this.cap = JSON.stringify(c); }
+  async putLastCapture(c: SavedCapture) { this.cap = JSON.stringify(c); this.capRideId = c.rideId; }
+  async lastCaptureRideId() { return this.capRideId; }
   async lastCapture() { return this.cap ? (JSON.parse(this.cap) as SavedCapture) : undefined; }
 }
 
@@ -150,10 +156,20 @@ export class IdbRideStore implements RideStore {
   all() { return this.run('readonly', (s) => s.getAll() as IDBRequest<RideRecord[]>); }
   async delete(id: string) {
     await this.run('readwrite', (s) => s.delete(id));
-    if ((await this.lastCapture())?.rideId === id) await this.run('readwrite', (s) => s.delete(LAST_CAPTURE_KEY), 'captures');
+    if ((await this.lastCaptureRideId()) === id) {
+      await this.run('readwrite', (s) => { s.delete(LAST_CAPTURE_RIDE_KEY); return s.delete(LAST_CAPTURE_KEY); }, 'captures');
+    }
   }
-  async putLastCapture(c: SavedCapture) { await this.run('readwrite', (s) => s.put(c, LAST_CAPTURE_KEY), 'captures'); }
+  /** Both keys in one transaction, so the id always matches the capture. */
+  async putLastCapture(c: SavedCapture) {
+    await this.run('readwrite', (s) => { s.put(c, LAST_CAPTURE_KEY); return s.put(c.rideId, LAST_CAPTURE_RIDE_KEY); }, 'captures');
+  }
   lastCapture() { return this.run('readonly', (s) => s.get(LAST_CAPTURE_KEY) as IDBRequest<SavedCapture | undefined>, 'captures'); }
+  async lastCaptureRideId() {
+    const id = await this.run('readonly', (s) => s.get(LAST_CAPTURE_RIDE_KEY) as IDBRequest<string | undefined>, 'captures');
+    // Captures saved before the id had its own key: read it the slow way (once; the next ride writes the key).
+    return id ?? (await this.lastCapture())?.rideId;
+  }
 }
 
 let defaultStore: RideStore | undefined;

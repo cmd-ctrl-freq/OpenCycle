@@ -72,9 +72,7 @@ Batch 5 (last of the night):
   and overwrite it (seen as "15" typed + Enter saving the old 20:00). Now a layout effect, and commits read the
   box itself. A real but rare bug for people too (typing straight after clicking a block).
 
-**Not done, same gap on the ride page (ride code, so left for you):** the ride page doesn't release the brake when
-the tab is closed (only when leaving through the app), and the player ignores a missing cadence
-(`player.ts` ~315 only pauses on a *low* reading). The bench fixes above show the pattern.
+The ride page got the same two fixes on 2026-12-13 (branch `fixes-2026-12-13`).
 
 ### For you to decide (left alone on purpose)
 
@@ -88,6 +86,18 @@ the tab is closed (only when leaving through the app), and the player ignores a 
   `GattQueue` timeout is the one I'd do first after the ride.
 - **Storing the capture's `rideId` separately** (performance). It changes how rides are saved, so it waits
   until after the first ride.
+
+## Branch `fixes-2026-12-13` (not merged: the rider is using the live site)
+
+Merge to `main` only after the rider's ride, since a push to `main` redeploys. All unit tests (127), the build and
+the 17 Playwright tests pass on it.
+- Ride page: the brake comes off when cadence readings stop (missing counts as low) and when the tab closes.
+- Bluetooth: a GATT operation Chrome never settles fails after 10 s (discovery 30 s) instead of blocking every
+  later write.
+- A target the trainer refuses (FTMS 0x02/0x03/0x04) is not resent every 500 ms; the 10 s refresh still retries,
+  and the ride screen says so until a target is accepted.
+- A driver whose `init()` throws is closed; `close()` racing a reconnect attempt stays closed.
+- The saved trainer log's ride id has its own key; the Rides page loads the log only when you download it.
 
 ## Milestones
 
@@ -308,20 +318,13 @@ Rides and storage:
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short
       intervals and leaving gaps the FIT encoder counts as pauses (speculative; depends on Chrome's rules for a
       page with an active Bluetooth connection).
-- [ ] Performance: each 30 s capture save copies the whole growing log; the Rides page and `delete()` load the whole
-      multi-MB capture to read its `rideId` (store the id separately).
+- [ ] Performance: each 30 s capture save copies the whole growing log (about 1.3 MB for 45 min on the H3; fine
+      so far). The `rideId` part is fixed: it has its own key and the log loads only when downloaded.
 
 Trainer control (mostly other trainers than the H3):
-- [ ] A target the trainer refuses (FTMS 0x03/0x04) is retried every 500 ms forever, the old target stays on, and
-      nothing reaches the UI (`drivers.ts` ~382, `scheduler.ts`). Bites trainers with a minimum power above a
-      requested low target.
-- [ ] A driver whose `init()` throws is never closed, leaking its control-point subscription (`session.ts` ~84).
-      Also, when `usePath` throws from the bench, the session stays "ready" with no driver.
+- [ ] When `usePath` throws from the bench, the session stays "ready" with no driver. (The driver that threw is
+      now closed.)
 - [ ] FTMS replies are matched by opcode only; a reply arriving after its 3 s timeout can answer the next command.
-- [ ] `GattQueue` (`webBluetooth.ts`) has no timeout: a GATT operation Chrome never settles would block all later
-      writes while the screen looks normal.
-- [ ] A narrow window where `close()` during the reconnect loop can be followed by `usePath`/`ready` after
-      `closed`.
 
 Workouts and builder:
 - [ ] "Copy & edit" forces segments to 10 s+ and power to 30-200% FTP, so .erg/.mrc copies with short steps or

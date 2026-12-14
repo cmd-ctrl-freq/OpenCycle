@@ -146,10 +146,12 @@ describe('ride history', () => {
     const a = await ride(1);
     const b = await ride(1);
     expect((await store.lastCapture())!.rideId).toBe(b); // the new ride replaced the old log
+    expect(await store.lastCaptureRideId()).toBe(b);
     await store.delete(a);
     expect((await store.lastCapture())!.rideId).toBe(b);
     await store.delete(b);
     expect(await store.lastCapture()).toBeUndefined();
+    expect(await store.lastCaptureRideId()).toBeUndefined();
     expect(a).not.toBe(b);
   });
 
