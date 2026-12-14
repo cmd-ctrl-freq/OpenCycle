@@ -202,13 +202,23 @@ docs/testing/   tier1 (probe), tier2 (bench), tier3 (first ride) instructions
 The rider felt frequent small corrections holding the target. From the sweet-spot capture: the app's 10 s target
 re-sends cause no blips (error is the same right after a write as between writes). The corrections are the H3's
 own ERG loop: power errors swing back at a 2-3 s lag (autocorrelation −0.26), i.e. a mild ~5 s hunt of ±2-4 W,
-partly set off by cadence changes. FTMS has no setting for that loop's gain. Options:
-- [ ] Show power smoothed over 3 s on the ride screen (looks calmer; doesn't change the feel).
-- [ ] Try a block on the Wahoo path to see whether it feels different (same firmware loop, but maybe tuned
-      differently). Needs a path choice on the ride page.
-- [ ] "Soft ERG": drive the H3 in resistance or sim (slope) mode and adjust slowly from the app, on a 10-30 s
-      average, so the pedals feel like a flywheel/road and the average still lands on target. Needs an easy
-      capture of how the H3 responds to resistance levels first. Shares code with resistance mode and sim mode.
+partly set off by cadence changes. FTMS has no setting for that loop's gain.
+
+Decided 2026-12-13: no smoothed power display and no Wahoo-path experiment for now. Soft ERG goes in the backlog
+(below).
+
+## Backlog: Soft ERG
+
+Requested 2026-12-13 ("this could be freaking awesome"). A big lift; shares most of its work with resistance mode
+and sim (slope) mode.
+
+- [ ] Drive the H3 in resistance or sim (slope) mode instead of ERG, and adjust it slowly from the app on a 10-30 s
+      average of power, so the pedals feel like a flywheel/road with no constant corrections and the average still
+      lands on the target. Trade-off: second-by-second power drifts more with cadence.
+- [ ] First, an easy capture of how the H3 responds to resistance levels and grades (zone 1-2, short).
+- [ ] Decide the control loop (step size, how fast it adjusts, limits), how intervals start (a jump on the change,
+      then slow trimming), and keep the low-cadence release.
+- [ ] Probably a per-ride or per-workout choice: ERG or Soft ERG.
 
 ## Backlog: workouts left out of the library (to build later)
 
