@@ -369,4 +369,8 @@ Workouts and builder:
   exists, the ride page offers "Start with <name>" (listens up to 6 s for its advertisement, then connects; gives up
   after 30 s) plus "Choose another trainer". Elsewhere it says the browser asks each time. getDevices() has long
   been behind a Chrome flag; whether Chrome 159 on Android has it is unknown until the rider tries.
+- Advanced page (`#/advanced`, 2026-12-13): shows whether this browser has Web Bluetooth and getDevices(), the
+  remembered trainer with a Forget button, and the two Chrome flags with copy buttons (Chrome blocks links to
+  chrome://), what each does and its risk. Advice: try only the permissions-backend flag; the experimental-features
+  flag affects all browsing and isn't worth it to skip the device list.
 - Not built yet: ride history export/import between browsers, sim/slope mode (post-MVP).

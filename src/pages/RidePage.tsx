@@ -247,7 +247,7 @@ export function RidePage({ id }: { id: string }) {
           <button onClick={toggleSounds} aria-pressed={sounds}>{sounds ? 'Sounds on' : 'Sounds off'}</button>
         </div>
         {known && !canQuickStart && (
-          <p class="muted" data-testid="no-remember">This browser can't reconnect to a trainer it has used before, so pick it from the list each time.</p>
+          <p class="muted" data-testid="no-remember">This browser can't reconnect to a trainer it has used before, so pick it from the list each time. (<a href="#/advanced">Why, and a Chrome setting that may change it</a>.)</p>
         )}
         {error && <p class="bad">{error}</p>}
         {hrError && <p class="bad">{hrError}</p>}

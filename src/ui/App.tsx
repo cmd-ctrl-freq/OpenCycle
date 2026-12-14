@@ -7,6 +7,7 @@ import { WorkoutsPage } from '../pages/WorkoutsPage';
 import { RidePage } from '../pages/RidePage';
 import { RidesPage } from '../pages/RidesPage';
 import { BuilderPage } from '../pages/BuilderPage';
+import { AdvancedPage } from '../pages/AdvancedPage';
 import { installLeaveGuard } from './leaveWarning';
 import { decodeId } from './links';
 
@@ -34,6 +35,7 @@ export function App() {
     case '/bench': page = <BenchPage />; break;
     case '/workouts': page = <WorkoutsPage />; break;
     case '/rides': page = <RidesPage />; break;
+    case '/advanced': page = <AdvancedPage />; break;
     default: page = <Home />;
   }
   return (
@@ -46,6 +48,7 @@ export function App() {
           <a href="#/rides">Rides</a>
           <a href="#/probe">Probe</a>
           <a href="#/bench">Bench test</a>
+          <a href="#/advanced">Advanced</a>
         </nav>
         {isSimMode() && <span class="sim">SIMULATOR MODE</span>}
       </header>

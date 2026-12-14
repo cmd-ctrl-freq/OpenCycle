@@ -141,3 +141,28 @@ test('the next ride starts with the trainer used last, without the picker', asyn
   await page.getByRole('button', { name: 'Start with SIM H3' }).click();
   await expect(page.getByTestId('ride-target')).toHaveText(/^\d+$/, { timeout: 15_000 });
 });
+
+test('the Advanced page shows what this browser supports and can forget the trainer', async ({ page }) => {
+  await page.goto('/?sim=1#/workouts');
+  await page.getByTestId('ftp').fill('180');
+  await page.getByTestId('ftp').blur();
+  await page.goto('/?sim=1#/advanced');
+  await expect(page.getByTestId('adv-remember')).toHaveText('supported');
+  await expect(page.getByTestId('adv-known')).toContainText('None yet');
+  await expect(page.getByTestId('adv-flag')).toHaveCount(2);
+  await expect(page.getByText('chrome://flags/#enable-web-bluetooth-new-permissions-backend')).toBeVisible();
+
+  await page.goto('/?sim=1#/ride/builtin%3Aendurance-45');
+  await page.getByRole('button', { name: 'Connect trainer & start' }).click();
+  await expect(page.getByTestId('ride-target')).toHaveText(/^\d+$/, { timeout: 15_000 });
+  await page.getByRole('button', { name: 'End ride' }).click();
+  await page.getByRole('button', { name: 'Tap again to end' }).click();
+  await expect(page.getByTestId('ride-result')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Advanced' }).click();
+  await expect(page.getByTestId('adv-known')).toHaveText('SIM H3');
+  await page.getByRole('button', { name: 'Forget this trainer' }).click();
+  await expect(page.getByTestId('adv-known')).toContainText('None yet');
+  await page.goto('/?sim=1#/ride/builtin%3Aendurance-45');
+  await expect(page.getByRole('button', { name: 'Connect trainer & start' })).toBeVisible();
+});
