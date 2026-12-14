@@ -1,0 +1,9489 @@
+{
+ "workoutId": "builtin:sweetspot-3x8",
+ "workoutName": "Sweet spot 3×8",
+ "startedAt": "2026-12-14T02:22:36.074Z",
+ "status": "ended",
+ "reason": "Ride ended. Brake released.",
+ "ftpW": 180,
+ "intensity": 0.9,
+ "elapsedS": 2550,
+ "avgPowerW": 125.1,
+ "maxPowerW": 188,
+ "avgCadence": 72.9,
+ "workKj": 148,
+ "drops": 0,
+ "samples": [
+  {
+   "tS": 0,
+   "at": 1797214977953,
+   "seg": 0,
+   "target": 81,
+   "powerW": 50,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 1,
+   "at": 1797214978708,
+   "seg": 0,
+   "target": 81,
+   "powerW": 50,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2,
+   "at": 1797214979714,
+   "seg": 0,
+   "target": 81,
+   "powerW": 59,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 3,
+   "at": 1797214980719,
+   "seg": 0,
+   "target": 81,
+   "powerW": 67,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 4,
+   "at": 1797214981725,
+   "seg": 0,
+   "target": 81,
+   "powerW": 68,
+   "cadenceRpm": 60
+  },
+  {
+   "tS": 5,
+   "at": 1797214982730,
+   "seg": 0,
+   "target": 81,
+   "powerW": 79,
+   "cadenceRpm": 60
+  },
+  {
+   "tS": 6,
+   "at": 1797214983737,
+   "seg": 0,
+   "target": 81,
+   "powerW": 80,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 7,
+   "at": 1797214984741,
+   "seg": 0,
+   "target": 82,
+   "powerW": 83,
+   "cadenceRpm": 60
+  },
+  {
+   "tS": 8,
+   "at": 1797214985747,
+   "seg": 0,
+   "target": 82,
+   "powerW": 83,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 9,
+   "at": 1797214986754,
+   "seg": 0,
+   "target": 82,
+   "powerW": 78,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 10,
+   "at": 1797214987759,
+   "seg": 0,
+   "target": 82,
+   "powerW": 81,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 11,
+   "at": 1797214988765,
+   "seg": 0,
+   "target": 82,
+   "powerW": 82,
+   "cadenceRpm": 57
+  },
+  {
+   "tS": 12,
+   "at": 1797214989772,
+   "seg": 0,
+   "target": 82,
+   "powerW": 85,
+   "cadenceRpm": 57
+  },
+  {
+   "tS": 13,
+   "at": 1797214990779,
+   "seg": 0,
+   "target": 82,
+   "powerW": 81,
+   "cadenceRpm": 57
+  },
+  {
+   "tS": 14,
+   "at": 1797214991783,
+   "seg": 0,
+   "target": 82,
+   "powerW": 80,
+   "cadenceRpm": 56
+  },
+  {
+   "tS": 15,
+   "at": 1797214992789,
+   "seg": 0,
+   "target": 82,
+   "powerW": 82,
+   "cadenceRpm": 56
+  },
+  {
+   "tS": 16,
+   "at": 1797214993794,
+   "seg": 0,
+   "target": 82,
+   "powerW": 99,
+   "cadenceRpm": 56
+  },
+  {
+   "tS": 17,
+   "at": 1797214994799,
+   "seg": 0,
+   "target": 82,
+   "powerW": 145,
+   "cadenceRpm": 58
+  },
+  {
+   "tS": 18,
+   "at": 1797214995803,
+   "seg": 0,
+   "target": 82,
+   "powerW": 55,
+   "cadenceRpm": 40
+  },
+  {
+   "tS": 19,
+   "at": 1797214996809,
+   "seg": 0,
+   "target": 82,
+   "powerW": 63,
+   "cadenceRpm": 21
+  },
+  {
+   "tS": 20,
+   "at": 1797214997813,
+   "seg": 0,
+   "target": 83,
+   "powerW": 90,
+   "cadenceRpm": 18
+  },
+  {
+   "tS": 21,
+   "at": 1797214998819,
+   "seg": 0,
+   "target": 83,
+   "powerW": 85,
+   "cadenceRpm": 35
+  },
+  {
+   "tS": 22,
+   "at": 1797214999823,
+   "seg": 0,
+   "target": 83,
+   "powerW": 79,
+   "cadenceRpm": 55
+  },
+  {
+   "tS": 23,
+   "at": 1797215000828,
+   "seg": 0,
+   "target": 83,
+   "powerW": 76,
+   "cadenceRpm": 60
+  },
+  {
+   "tS": 24,
+   "at": 1797215001835,
+   "seg": 0,
+   "target": 83,
+   "powerW": 77,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 25,
+   "at": 1797215002840,
+   "seg": 0,
+   "target": 83,
+   "powerW": 82,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 26,
+   "at": 1797215003846,
+   "seg": 0,
+   "target": 83,
+   "powerW": 81,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 27,
+   "at": 1797215004851,
+   "seg": 0,
+   "target": 83,
+   "powerW": 83,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 28,
+   "at": 1797215005858,
+   "seg": 0,
+   "target": 83,
+   "powerW": 82,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 29,
+   "at": 1797215006864,
+   "seg": 0,
+   "target": 83,
+   "powerW": 82,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 30,
+   "at": 1797215007870,
+   "seg": 0,
+   "target": 83,
+   "powerW": 82,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 31,
+   "at": 1797215008877,
+   "seg": 0,
+   "target": 83,
+   "powerW": 83,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 32,
+   "at": 1797215009883,
+   "seg": 0,
+   "target": 83,
+   "powerW": 90,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 33,
+   "at": 1797215010889,
+   "seg": 0,
+   "target": 83,
+   "powerW": 83,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 34,
+   "at": 1797215011896,
+   "seg": 0,
+   "target": 84,
+   "powerW": 79,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 35,
+   "at": 1797215012902,
+   "seg": 0,
+   "target": 84,
+   "powerW": 89,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 36,
+   "at": 1797215013908,
+   "seg": 0,
+   "target": 84,
+   "powerW": 89,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 37,
+   "at": 1797215014914,
+   "seg": 0,
+   "target": 84,
+   "powerW": 85,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 38,
+   "at": 1797215015920,
+   "seg": 0,
+   "target": 84,
+   "powerW": 86,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 39,
+   "at": 1797215016925,
+   "seg": 0,
+   "target": 84,
+   "powerW": 87,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 40,
+   "at": 1797215017930,
+   "seg": 0,
+   "target": 84,
+   "powerW": 82,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 41,
+   "at": 1797215018933,
+   "seg": 0,
+   "target": 84,
+   "powerW": 82,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 42,
+   "at": 1797215019938,
+   "seg": 0,
+   "target": 84,
+   "powerW": 86,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 43,
+   "at": 1797215020942,
+   "seg": 0,
+   "target": 84,
+   "powerW": 84,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 44,
+   "at": 1797215021947,
+   "seg": 0,
+   "target": 84,
+   "powerW": 83,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 45,
+   "at": 1797215022951,
+   "seg": 0,
+   "target": 84,
+   "powerW": 86,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 46,
+   "at": 1797215023706,
+   "seg": 0,
+   "target": 84,
+   "powerW": 86,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 47,
+   "at": 1797215024710,
+   "seg": 0,
+   "target": 85,
+   "powerW": 87,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 48,
+   "at": 1797215025717,
+   "seg": 0,
+   "target": 85,
+   "powerW": 83,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 49,
+   "at": 1797215026721,
+   "seg": 0,
+   "target": 85,
+   "powerW": 84,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 50,
+   "at": 1797215027727,
+   "seg": 0,
+   "target": 85,
+   "powerW": 82,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 51,
+   "at": 1797215028731,
+   "seg": 0,
+   "target": 85,
+   "powerW": 84,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 52,
+   "at": 1797215029735,
+   "seg": 0,
+   "target": 85,
+   "powerW": 84,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 53,
+   "at": 1797215030738,
+   "seg": 0,
+   "target": 85,
+   "powerW": 85,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 54,
+   "at": 1797215031744,
+   "seg": 0,
+   "target": 85,
+   "powerW": 84,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 55,
+   "at": 1797215032748,
+   "seg": 0,
+   "target": 85,
+   "powerW": 85,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 56,
+   "at": 1797215033752,
+   "seg": 0,
+   "target": 85,
+   "powerW": 84,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 57,
+   "at": 1797215034756,
+   "seg": 0,
+   "target": 85,
+   "powerW": 85,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 58,
+   "at": 1797215035761,
+   "seg": 0,
+   "target": 85,
+   "powerW": 87,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 59,
+   "at": 1797215036765,
+   "seg": 0,
+   "target": 85,
+   "powerW": 85,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 60,
+   "at": 1797215037771,
+   "seg": 0,
+   "target": 86,
+   "powerW": 83,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 61,
+   "at": 1797215038775,
+   "seg": 0,
+   "target": 86,
+   "powerW": 84,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 62,
+   "at": 1797215039779,
+   "seg": 0,
+   "target": 86,
+   "powerW": 84,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 63,
+   "at": 1797215040784,
+   "seg": 0,
+   "target": 86,
+   "powerW": 86,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 64,
+   "at": 1797215041789,
+   "seg": 0,
+   "target": 86,
+   "powerW": 87,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 65,
+   "at": 1797215042792,
+   "seg": 0,
+   "target": 86,
+   "powerW": 85,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 66,
+   "at": 1797215043796,
+   "seg": 0,
+   "target": 86,
+   "powerW": 82,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 67,
+   "at": 1797215044801,
+   "seg": 0,
+   "target": 86,
+   "powerW": 86,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 68,
+   "at": 1797215045805,
+   "seg": 0,
+   "target": 86,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 69,
+   "at": 1797215046810,
+   "seg": 0,
+   "target": 86,
+   "powerW": 97,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 70,
+   "at": 1797215047816,
+   "seg": 0,
+   "target": 86,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 71,
+   "at": 1797215048821,
+   "seg": 0,
+   "target": 86,
+   "powerW": 98,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 72,
+   "at": 1797215049827,
+   "seg": 0,
+   "target": 86,
+   "powerW": 90,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 73,
+   "at": 1797215050832,
+   "seg": 0,
+   "target": 86,
+   "powerW": 85,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 74,
+   "at": 1797215051838,
+   "seg": 0,
+   "target": 87,
+   "powerW": 77,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 75,
+   "at": 1797215052844,
+   "seg": 0,
+   "target": 87,
+   "powerW": 80,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 76,
+   "at": 1797215053852,
+   "seg": 0,
+   "target": 87,
+   "powerW": 86,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 77,
+   "at": 1797215054857,
+   "seg": 0,
+   "target": 87,
+   "powerW": 87,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 78,
+   "at": 1797215055863,
+   "seg": 0,
+   "target": 87,
+   "powerW": 86,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 79,
+   "at": 1797215056869,
+   "seg": 0,
+   "target": 87,
+   "powerW": 85,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 80,
+   "at": 1797215057876,
+   "seg": 0,
+   "target": 87,
+   "powerW": 84,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 81,
+   "at": 1797215058881,
+   "seg": 0,
+   "target": 87,
+   "powerW": 85,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 82,
+   "at": 1797215059887,
+   "seg": 0,
+   "target": 87,
+   "powerW": 86,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 83,
+   "at": 1797215060894,
+   "seg": 0,
+   "target": 87,
+   "powerW": 86,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 84,
+   "at": 1797215061900,
+   "seg": 0,
+   "target": 87,
+   "powerW": 87,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 85,
+   "at": 1797215062907,
+   "seg": 0,
+   "target": 87,
+   "powerW": 87,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 86,
+   "at": 1797215063913,
+   "seg": 0,
+   "target": 87,
+   "powerW": 87,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 87,
+   "at": 1797215064917,
+   "seg": 0,
+   "target": 88,
+   "powerW": 87,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 88,
+   "at": 1797215065922,
+   "seg": 0,
+   "target": 88,
+   "powerW": 87,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 89,
+   "at": 1797215066926,
+   "seg": 0,
+   "target": 88,
+   "powerW": 88,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 90,
+   "at": 1797215067930,
+   "seg": 0,
+   "target": 88,
+   "powerW": 87,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 91,
+   "at": 1797215068934,
+   "seg": 0,
+   "target": 88,
+   "powerW": 89,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 92,
+   "at": 1797215069939,
+   "seg": 0,
+   "target": 88,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 93,
+   "at": 1797215070944,
+   "seg": 0,
+   "target": 88,
+   "powerW": 88,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 94,
+   "at": 1797215071947,
+   "seg": 0,
+   "target": 88,
+   "powerW": 86,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 95,
+   "at": 1797215072950,
+   "seg": 0,
+   "target": 88,
+   "powerW": 86,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 96,
+   "at": 1797215073704,
+   "seg": 0,
+   "target": 88,
+   "powerW": 86,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 97,
+   "at": 1797215074707,
+   "seg": 0,
+   "target": 88,
+   "powerW": 89,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 98,
+   "at": 1797215075714,
+   "seg": 0,
+   "target": 88,
+   "powerW": 91,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 99,
+   "at": 1797215076719,
+   "seg": 0,
+   "target": 88,
+   "powerW": 85,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 100,
+   "at": 1797215077723,
+   "seg": 0,
+   "target": 89,
+   "powerW": 87,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 101,
+   "at": 1797215078728,
+   "seg": 0,
+   "target": 89,
+   "powerW": 88,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 102,
+   "at": 1797215079733,
+   "seg": 0,
+   "target": 89,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 103,
+   "at": 1797215080740,
+   "seg": 0,
+   "target": 89,
+   "powerW": 91,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 104,
+   "at": 1797215081745,
+   "seg": 0,
+   "target": 89,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 105,
+   "at": 1797215082751,
+   "seg": 0,
+   "target": 89,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 106,
+   "at": 1797215083757,
+   "seg": 0,
+   "target": 89,
+   "powerW": 88,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 107,
+   "at": 1797215084763,
+   "seg": 0,
+   "target": 89,
+   "powerW": 87,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 108,
+   "at": 1797215085767,
+   "seg": 0,
+   "target": 89,
+   "powerW": 88,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 109,
+   "at": 1797215086774,
+   "seg": 0,
+   "target": 89,
+   "powerW": 88,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 110,
+   "at": 1797215087779,
+   "seg": 0,
+   "target": 89,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 111,
+   "at": 1797215088784,
+   "seg": 0,
+   "target": 89,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 112,
+   "at": 1797215089789,
+   "seg": 0,
+   "target": 89,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 113,
+   "at": 1797215090793,
+   "seg": 0,
+   "target": 89,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 114,
+   "at": 1797215091797,
+   "seg": 0,
+   "target": 90,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 115,
+   "at": 1797215092802,
+   "seg": 0,
+   "target": 90,
+   "powerW": 87,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 116,
+   "at": 1797215093807,
+   "seg": 0,
+   "target": 90,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 117,
+   "at": 1797215094812,
+   "seg": 0,
+   "target": 90,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 118,
+   "at": 1797215095817,
+   "seg": 0,
+   "target": 90,
+   "powerW": 89,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 119,
+   "at": 1797215096820,
+   "seg": 0,
+   "target": 90,
+   "powerW": 88,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 120,
+   "at": 1797215097825,
+   "seg": 0,
+   "target": 90,
+   "powerW": 89,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 121,
+   "at": 1797215098830,
+   "seg": 0,
+   "target": 90,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 122,
+   "at": 1797215099835,
+   "seg": 0,
+   "target": 90,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 123,
+   "at": 1797215100840,
+   "seg": 0,
+   "target": 90,
+   "powerW": 91,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 124,
+   "at": 1797215101844,
+   "seg": 0,
+   "target": 90,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 125,
+   "at": 1797215102849,
+   "seg": 0,
+   "target": 90,
+   "powerW": 90,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 126,
+   "at": 1797215103854,
+   "seg": 0,
+   "target": 90,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 127,
+   "at": 1797215104860,
+   "seg": 0,
+   "target": 91,
+   "powerW": 89,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 128,
+   "at": 1797215105866,
+   "seg": 0,
+   "target": 91,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 129,
+   "at": 1797215106872,
+   "seg": 0,
+   "target": 91,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 130,
+   "at": 1797215107877,
+   "seg": 0,
+   "target": 91,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 131,
+   "at": 1797215108883,
+   "seg": 0,
+   "target": 91,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 132,
+   "at": 1797215109889,
+   "seg": 0,
+   "target": 91,
+   "powerW": 89,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 133,
+   "at": 1797215110895,
+   "seg": 0,
+   "target": 91,
+   "powerW": 90,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 134,
+   "at": 1797215111901,
+   "seg": 0,
+   "target": 91,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 135,
+   "at": 1797215112907,
+   "seg": 0,
+   "target": 91,
+   "powerW": 92,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 136,
+   "at": 1797215113912,
+   "seg": 0,
+   "target": 91,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 137,
+   "at": 1797215114916,
+   "seg": 0,
+   "target": 91,
+   "powerW": 89,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 138,
+   "at": 1797215115920,
+   "seg": 0,
+   "target": 91,
+   "powerW": 90,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 139,
+   "at": 1797215116925,
+   "seg": 0,
+   "target": 91,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 140,
+   "at": 1797215117930,
+   "seg": 0,
+   "target": 92,
+   "powerW": 91,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 141,
+   "at": 1797215118933,
+   "seg": 0,
+   "target": 92,
+   "powerW": 98,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 142,
+   "at": 1797215119938,
+   "seg": 0,
+   "target": 92,
+   "powerW": 94,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 143,
+   "at": 1797215120941,
+   "seg": 0,
+   "target": 92,
+   "powerW": 91,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 144,
+   "at": 1797215121945,
+   "seg": 0,
+   "target": 92,
+   "powerW": 90,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 145,
+   "at": 1797215122950,
+   "seg": 0,
+   "target": 92,
+   "powerW": 93,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 146,
+   "at": 1797215123702,
+   "seg": 0,
+   "target": 92,
+   "powerW": 93,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 147,
+   "at": 1797215124708,
+   "seg": 0,
+   "target": 92,
+   "powerW": 93,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 148,
+   "at": 1797215125714,
+   "seg": 0,
+   "target": 92,
+   "powerW": 92,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 149,
+   "at": 1797215126720,
+   "seg": 0,
+   "target": 92,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 150,
+   "at": 1797215127725,
+   "seg": 0,
+   "target": 92,
+   "powerW": 90,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 151,
+   "at": 1797215128731,
+   "seg": 0,
+   "target": 92,
+   "powerW": 91,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 152,
+   "at": 1797215129736,
+   "seg": 0,
+   "target": 92,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 153,
+   "at": 1797215130741,
+   "seg": 0,
+   "target": 92,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 154,
+   "at": 1797215131746,
+   "seg": 0,
+   "target": 93,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 155,
+   "at": 1797215132751,
+   "seg": 0,
+   "target": 93,
+   "powerW": 93,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 156,
+   "at": 1797215133755,
+   "seg": 0,
+   "target": 93,
+   "powerW": 95,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 157,
+   "at": 1797215134759,
+   "seg": 0,
+   "target": 93,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 158,
+   "at": 1797215135765,
+   "seg": 0,
+   "target": 93,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 159,
+   "at": 1797215136771,
+   "seg": 0,
+   "target": 93,
+   "powerW": 93,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 160,
+   "at": 1797215137776,
+   "seg": 0,
+   "target": 93,
+   "powerW": 94,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 161,
+   "at": 1797215138781,
+   "seg": 0,
+   "target": 93,
+   "powerW": 94,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 162,
+   "at": 1797215139785,
+   "seg": 0,
+   "target": 93,
+   "powerW": 91,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 163,
+   "at": 1797215140790,
+   "seg": 0,
+   "target": 93,
+   "powerW": 92,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 164,
+   "at": 1797215141792,
+   "seg": 0,
+   "target": 93,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 165,
+   "at": 1797215142797,
+   "seg": 0,
+   "target": 93,
+   "powerW": 94,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 166,
+   "at": 1797215143800,
+   "seg": 0,
+   "target": 93,
+   "powerW": 91,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 167,
+   "at": 1797215144804,
+   "seg": 0,
+   "target": 94,
+   "powerW": 90,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 168,
+   "at": 1797215145807,
+   "seg": 0,
+   "target": 94,
+   "powerW": 98,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 169,
+   "at": 1797215146812,
+   "seg": 0,
+   "target": 94,
+   "powerW": 100,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 170,
+   "at": 1797215147815,
+   "seg": 0,
+   "target": 94,
+   "powerW": 91,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 171,
+   "at": 1797215148819,
+   "seg": 0,
+   "target": 94,
+   "powerW": 96,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 172,
+   "at": 1797215149822,
+   "seg": 0,
+   "target": 94,
+   "powerW": 92,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 173,
+   "at": 1797215150826,
+   "seg": 0,
+   "target": 94,
+   "powerW": 91,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 174,
+   "at": 1797215151830,
+   "seg": 0,
+   "target": 94,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 175,
+   "at": 1797215152834,
+   "seg": 0,
+   "target": 94,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 176,
+   "at": 1797215153837,
+   "seg": 0,
+   "target": 94,
+   "powerW": 92,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 177,
+   "at": 1797215154842,
+   "seg": 0,
+   "target": 94,
+   "powerW": 92,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 178,
+   "at": 1797215155846,
+   "seg": 0,
+   "target": 94,
+   "powerW": 94,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 179,
+   "at": 1797215156852,
+   "seg": 0,
+   "target": 94,
+   "powerW": 94,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 180,
+   "at": 1797215157858,
+   "seg": 0,
+   "target": 95,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 181,
+   "at": 1797215158863,
+   "seg": 0,
+   "target": 95,
+   "powerW": 92,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 182,
+   "at": 1797215159868,
+   "seg": 0,
+   "target": 95,
+   "powerW": 92,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 183,
+   "at": 1797215160873,
+   "seg": 0,
+   "target": 95,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 184,
+   "at": 1797215161877,
+   "seg": 0,
+   "target": 95,
+   "powerW": 97,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 185,
+   "at": 1797215162882,
+   "seg": 0,
+   "target": 95,
+   "powerW": 98,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 186,
+   "at": 1797215163887,
+   "seg": 0,
+   "target": 95,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 187,
+   "at": 1797215164892,
+   "seg": 0,
+   "target": 95,
+   "powerW": 93,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 188,
+   "at": 1797215165897,
+   "seg": 0,
+   "target": 95,
+   "powerW": 92,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 189,
+   "at": 1797215166902,
+   "seg": 0,
+   "target": 95,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 190,
+   "at": 1797215167907,
+   "seg": 0,
+   "target": 95,
+   "powerW": 95,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 191,
+   "at": 1797215168912,
+   "seg": 0,
+   "target": 95,
+   "powerW": 100,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 192,
+   "at": 1797215169917,
+   "seg": 0,
+   "target": 95,
+   "powerW": 99,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 193,
+   "at": 1797215170921,
+   "seg": 0,
+   "target": 95,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 194,
+   "at": 1797215171925,
+   "seg": 0,
+   "target": 96,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 195,
+   "at": 1797215172930,
+   "seg": 0,
+   "target": 96,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 196,
+   "at": 1797215173934,
+   "seg": 0,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 197,
+   "at": 1797215174938,
+   "seg": 0,
+   "target": 96,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 198,
+   "at": 1797215175942,
+   "seg": 0,
+   "target": 96,
+   "powerW": 97,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 199,
+   "at": 1797215176946,
+   "seg": 0,
+   "target": 96,
+   "powerW": 97,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 200,
+   "at": 1797215177949,
+   "seg": 0,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 201,
+   "at": 1797215178703,
+   "seg": 0,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 202,
+   "at": 1797215179708,
+   "seg": 0,
+   "target": 96,
+   "powerW": 95,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 203,
+   "at": 1797215180713,
+   "seg": 0,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 204,
+   "at": 1797215181715,
+   "seg": 0,
+   "target": 96,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 205,
+   "at": 1797215182719,
+   "seg": 0,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 206,
+   "at": 1797215183722,
+   "seg": 0,
+   "target": 96,
+   "powerW": 98,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 207,
+   "at": 1797215184727,
+   "seg": 0,
+   "target": 97,
+   "powerW": 97,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 208,
+   "at": 1797215185732,
+   "seg": 0,
+   "target": 97,
+   "powerW": 95,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 209,
+   "at": 1797215186736,
+   "seg": 0,
+   "target": 97,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 210,
+   "at": 1797215187741,
+   "seg": 0,
+   "target": 97,
+   "powerW": 99,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 211,
+   "at": 1797215188747,
+   "seg": 0,
+   "target": 97,
+   "powerW": 97,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 212,
+   "at": 1797215189752,
+   "seg": 0,
+   "target": 97,
+   "powerW": 98,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 213,
+   "at": 1797215190758,
+   "seg": 0,
+   "target": 97,
+   "powerW": 99,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 214,
+   "at": 1797215191762,
+   "seg": 0,
+   "target": 97,
+   "powerW": 97,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 215,
+   "at": 1797215192769,
+   "seg": 0,
+   "target": 97,
+   "powerW": 94,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 216,
+   "at": 1797215193774,
+   "seg": 0,
+   "target": 97,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 217,
+   "at": 1797215194780,
+   "seg": 0,
+   "target": 97,
+   "powerW": 98,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 218,
+   "at": 1797215195787,
+   "seg": 0,
+   "target": 97,
+   "powerW": 98,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 219,
+   "at": 1797215196791,
+   "seg": 0,
+   "target": 97,
+   "powerW": 98,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 220,
+   "at": 1797215197795,
+   "seg": 0,
+   "target": 98,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 221,
+   "at": 1797215198799,
+   "seg": 0,
+   "target": 98,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 222,
+   "at": 1797215199805,
+   "seg": 0,
+   "target": 98,
+   "powerW": 97,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 223,
+   "at": 1797215200808,
+   "seg": 0,
+   "target": 98,
+   "powerW": 99,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 224,
+   "at": 1797215201813,
+   "seg": 0,
+   "target": 98,
+   "powerW": 99,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 225,
+   "at": 1797215202818,
+   "seg": 0,
+   "target": 98,
+   "powerW": 97,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 226,
+   "at": 1797215203821,
+   "seg": 0,
+   "target": 98,
+   "powerW": 99,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 227,
+   "at": 1797215204827,
+   "seg": 0,
+   "target": 98,
+   "powerW": 100,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 228,
+   "at": 1797215205832,
+   "seg": 0,
+   "target": 98,
+   "powerW": 96,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 229,
+   "at": 1797215206835,
+   "seg": 0,
+   "target": 98,
+   "powerW": 95,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 230,
+   "at": 1797215207839,
+   "seg": 0,
+   "target": 98,
+   "powerW": 98,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 231,
+   "at": 1797215208843,
+   "seg": 0,
+   "target": 98,
+   "powerW": 97,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 232,
+   "at": 1797215209848,
+   "seg": 0,
+   "target": 98,
+   "powerW": 102,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 233,
+   "at": 1797215210853,
+   "seg": 0,
+   "target": 98,
+   "powerW": 106,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 234,
+   "at": 1797215211858,
+   "seg": 0,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 235,
+   "at": 1797215212863,
+   "seg": 0,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 236,
+   "at": 1797215213869,
+   "seg": 0,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 237,
+   "at": 1797215214874,
+   "seg": 0,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 238,
+   "at": 1797215215880,
+   "seg": 0,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 239,
+   "at": 1797215216885,
+   "seg": 0,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 240,
+   "at": 1797215217889,
+   "seg": 0,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 241,
+   "at": 1797215218894,
+   "seg": 0,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 242,
+   "at": 1797215219898,
+   "seg": 0,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 243,
+   "at": 1797215220902,
+   "seg": 0,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 244,
+   "at": 1797215221907,
+   "seg": 0,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 245,
+   "at": 1797215222912,
+   "seg": 0,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 246,
+   "at": 1797215223918,
+   "seg": 0,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 247,
+   "at": 1797215224921,
+   "seg": 0,
+   "target": 100,
+   "powerW": 100,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 248,
+   "at": 1797215225926,
+   "seg": 0,
+   "target": 100,
+   "powerW": 102,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 249,
+   "at": 1797215226931,
+   "seg": 0,
+   "target": 100,
+   "powerW": 100,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 250,
+   "at": 1797215227934,
+   "seg": 0,
+   "target": 100,
+   "powerW": 105,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 251,
+   "at": 1797215228937,
+   "seg": 0,
+   "target": 100,
+   "powerW": 100,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 252,
+   "at": 1797215229941,
+   "seg": 0,
+   "target": 100,
+   "powerW": 100,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 253,
+   "at": 1797215230944,
+   "seg": 0,
+   "target": 100,
+   "powerW": 97,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 254,
+   "at": 1797215231949,
+   "seg": 0,
+   "target": 100,
+   "powerW": 97,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 255,
+   "at": 1797215232703,
+   "seg": 0,
+   "target": 100,
+   "powerW": 97,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 256,
+   "at": 1797215233708,
+   "seg": 0,
+   "target": 100,
+   "powerW": 100,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 257,
+   "at": 1797215234713,
+   "seg": 0,
+   "target": 100,
+   "powerW": 101,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 258,
+   "at": 1797215235718,
+   "seg": 0,
+   "target": 100,
+   "powerW": 101,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 259,
+   "at": 1797215236722,
+   "seg": 0,
+   "target": 100,
+   "powerW": 102,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 260,
+   "at": 1797215237726,
+   "seg": 0,
+   "target": 101,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 261,
+   "at": 1797215238729,
+   "seg": 0,
+   "target": 101,
+   "powerW": 101,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 262,
+   "at": 1797215239733,
+   "seg": 0,
+   "target": 101,
+   "powerW": 99,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 263,
+   "at": 1797215240738,
+   "seg": 0,
+   "target": 101,
+   "powerW": 99,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 264,
+   "at": 1797215241743,
+   "seg": 0,
+   "target": 101,
+   "powerW": 101,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 265,
+   "at": 1797215242747,
+   "seg": 0,
+   "target": 101,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 266,
+   "at": 1797215243753,
+   "seg": 0,
+   "target": 101,
+   "powerW": 99,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 267,
+   "at": 1797215244758,
+   "seg": 0,
+   "target": 101,
+   "powerW": 104,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 268,
+   "at": 1797215245763,
+   "seg": 0,
+   "target": 101,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 269,
+   "at": 1797215246770,
+   "seg": 0,
+   "target": 101,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 270,
+   "at": 1797215247773,
+   "seg": 0,
+   "target": 101,
+   "powerW": 104,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 271,
+   "at": 1797215248779,
+   "seg": 0,
+   "target": 101,
+   "powerW": 103,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 272,
+   "at": 1797215249783,
+   "seg": 0,
+   "target": 101,
+   "powerW": 102,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 273,
+   "at": 1797215250789,
+   "seg": 0,
+   "target": 101,
+   "powerW": 102,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 274,
+   "at": 1797215251793,
+   "seg": 0,
+   "target": 102,
+   "powerW": 103,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 275,
+   "at": 1797215252798,
+   "seg": 0,
+   "target": 102,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 276,
+   "at": 1797215253802,
+   "seg": 0,
+   "target": 102,
+   "powerW": 103,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 277,
+   "at": 1797215254805,
+   "seg": 0,
+   "target": 102,
+   "powerW": 103,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 278,
+   "at": 1797215255810,
+   "seg": 0,
+   "target": 102,
+   "powerW": 100,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 279,
+   "at": 1797215256815,
+   "seg": 0,
+   "target": 102,
+   "powerW": 102,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 280,
+   "at": 1797215257820,
+   "seg": 0,
+   "target": 102,
+   "powerW": 103,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 281,
+   "at": 1797215258823,
+   "seg": 0,
+   "target": 102,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 282,
+   "at": 1797215259828,
+   "seg": 0,
+   "target": 102,
+   "powerW": 103,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 283,
+   "at": 1797215260834,
+   "seg": 0,
+   "target": 102,
+   "powerW": 98,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 284,
+   "at": 1797215261839,
+   "seg": 0,
+   "target": 102,
+   "powerW": 99,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 285,
+   "at": 1797215262843,
+   "seg": 0,
+   "target": 102,
+   "powerW": 100,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 286,
+   "at": 1797215263848,
+   "seg": 0,
+   "target": 102,
+   "powerW": 108,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 287,
+   "at": 1797215264853,
+   "seg": 0,
+   "target": 103,
+   "powerW": 108,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 288,
+   "at": 1797215265857,
+   "seg": 0,
+   "target": 103,
+   "powerW": 102,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 289,
+   "at": 1797215266862,
+   "seg": 0,
+   "target": 103,
+   "powerW": 102,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 290,
+   "at": 1797215267867,
+   "seg": 0,
+   "target": 103,
+   "powerW": 103,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 291,
+   "at": 1797215268872,
+   "seg": 0,
+   "target": 103,
+   "powerW": 100,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 292,
+   "at": 1797215269878,
+   "seg": 0,
+   "target": 103,
+   "powerW": 98,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 293,
+   "at": 1797215270882,
+   "seg": 0,
+   "target": 103,
+   "powerW": 102,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 294,
+   "at": 1797215271888,
+   "seg": 0,
+   "target": 103,
+   "powerW": 103,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 295,
+   "at": 1797215272893,
+   "seg": 0,
+   "target": 103,
+   "powerW": 103,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 296,
+   "at": 1797215273897,
+   "seg": 0,
+   "target": 103,
+   "powerW": 102,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 297,
+   "at": 1797215274900,
+   "seg": 0,
+   "target": 103,
+   "powerW": 101,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 298,
+   "at": 1797215275905,
+   "seg": 0,
+   "target": 103,
+   "powerW": 103,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 299,
+   "at": 1797215276910,
+   "seg": 0,
+   "target": 103,
+   "powerW": 102,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 300,
+   "at": 1797215277915,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 301,
+   "at": 1797215278920,
+   "seg": 0,
+   "target": 104,
+   "powerW": 105,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 302,
+   "at": 1797215279925,
+   "seg": 0,
+   "target": 104,
+   "powerW": 104,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 303,
+   "at": 1797215280927,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 304,
+   "at": 1797215281931,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 305,
+   "at": 1797215282936,
+   "seg": 0,
+   "target": 104,
+   "powerW": 104,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 306,
+   "at": 1797215283939,
+   "seg": 0,
+   "target": 104,
+   "powerW": 103,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 307,
+   "at": 1797215284942,
+   "seg": 0,
+   "target": 104,
+   "powerW": 105,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 308,
+   "at": 1797215285946,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 309,
+   "at": 1797215286949,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 310,
+   "at": 1797215287702,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 311,
+   "at": 1797215288707,
+   "seg": 0,
+   "target": 104,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 312,
+   "at": 1797215289712,
+   "seg": 0,
+   "target": 104,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 313,
+   "at": 1797215290717,
+   "seg": 0,
+   "target": 104,
+   "powerW": 104,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 314,
+   "at": 1797215291721,
+   "seg": 0,
+   "target": 105,
+   "powerW": 101,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 315,
+   "at": 1797215292726,
+   "seg": 0,
+   "target": 105,
+   "powerW": 103,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 316,
+   "at": 1797215293731,
+   "seg": 0,
+   "target": 105,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 317,
+   "at": 1797215294735,
+   "seg": 0,
+   "target": 105,
+   "powerW": 104,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 318,
+   "at": 1797215295741,
+   "seg": 0,
+   "target": 105,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 319,
+   "at": 1797215296746,
+   "seg": 0,
+   "target": 105,
+   "powerW": 104,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 320,
+   "at": 1797215297752,
+   "seg": 0,
+   "target": 105,
+   "powerW": 104,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 321,
+   "at": 1797215298756,
+   "seg": 0,
+   "target": 105,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 322,
+   "at": 1797215299761,
+   "seg": 0,
+   "target": 105,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 323,
+   "at": 1797215300765,
+   "seg": 0,
+   "target": 105,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 324,
+   "at": 1797215301769,
+   "seg": 0,
+   "target": 105,
+   "powerW": 102,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 325,
+   "at": 1797215302775,
+   "seg": 0,
+   "target": 105,
+   "powerW": 105,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 326,
+   "at": 1797215303781,
+   "seg": 0,
+   "target": 105,
+   "powerW": 109,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 327,
+   "at": 1797215304784,
+   "seg": 0,
+   "target": 106,
+   "powerW": 108,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 328,
+   "at": 1797215305789,
+   "seg": 0,
+   "target": 106,
+   "powerW": 105,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 329,
+   "at": 1797215306793,
+   "seg": 0,
+   "target": 106,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 330,
+   "at": 1797215307798,
+   "seg": 0,
+   "target": 106,
+   "powerW": 106,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 331,
+   "at": 1797215308803,
+   "seg": 0,
+   "target": 106,
+   "powerW": 107,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 332,
+   "at": 1797215309807,
+   "seg": 0,
+   "target": 106,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 333,
+   "at": 1797215310812,
+   "seg": 0,
+   "target": 106,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 334,
+   "at": 1797215311817,
+   "seg": 0,
+   "target": 106,
+   "powerW": 107,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 335,
+   "at": 1797215312821,
+   "seg": 0,
+   "target": 106,
+   "powerW": 108,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 336,
+   "at": 1797215313826,
+   "seg": 0,
+   "target": 106,
+   "powerW": 104,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 337,
+   "at": 1797215314829,
+   "seg": 0,
+   "target": 106,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 338,
+   "at": 1797215315833,
+   "seg": 0,
+   "target": 106,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 339,
+   "at": 1797215316837,
+   "seg": 0,
+   "target": 106,
+   "powerW": 107,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 340,
+   "at": 1797215317841,
+   "seg": 0,
+   "target": 107,
+   "powerW": 102,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 341,
+   "at": 1797215318845,
+   "seg": 0,
+   "target": 107,
+   "powerW": 107,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 342,
+   "at": 1797215319850,
+   "seg": 0,
+   "target": 107,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 343,
+   "at": 1797215320856,
+   "seg": 0,
+   "target": 107,
+   "powerW": 107,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 344,
+   "at": 1797215321861,
+   "seg": 0,
+   "target": 107,
+   "powerW": 105,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 345,
+   "at": 1797215322866,
+   "seg": 0,
+   "target": 107,
+   "powerW": 105,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 346,
+   "at": 1797215323872,
+   "seg": 0,
+   "target": 107,
+   "powerW": 111,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 347,
+   "at": 1797215324877,
+   "seg": 0,
+   "target": 107,
+   "powerW": 105,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 348,
+   "at": 1797215325882,
+   "seg": 0,
+   "target": 107,
+   "powerW": 104,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 349,
+   "at": 1797215326887,
+   "seg": 0,
+   "target": 107,
+   "powerW": 109,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 350,
+   "at": 1797215327892,
+   "seg": 0,
+   "target": 107,
+   "powerW": 108,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 351,
+   "at": 1797215328897,
+   "seg": 0,
+   "target": 107,
+   "powerW": 107,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 352,
+   "at": 1797215329902,
+   "seg": 0,
+   "target": 107,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 353,
+   "at": 1797215330907,
+   "seg": 0,
+   "target": 107,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 354,
+   "at": 1797215331912,
+   "seg": 0,
+   "target": 108,
+   "powerW": 108,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 355,
+   "at": 1797215332917,
+   "seg": 0,
+   "target": 108,
+   "powerW": 105,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 356,
+   "at": 1797215333921,
+   "seg": 0,
+   "target": 108,
+   "powerW": 108,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 357,
+   "at": 1797215334925,
+   "seg": 0,
+   "target": 108,
+   "powerW": 108,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 358,
+   "at": 1797215335929,
+   "seg": 0,
+   "target": 108,
+   "powerW": 112,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 359,
+   "at": 1797215336932,
+   "seg": 0,
+   "target": 108,
+   "powerW": 110,
+   "cadenceRpm": 65
+  },
+  {
+   "tS": 360,
+   "at": 1797215337935,
+   "seg": 0,
+   "target": 108,
+   "powerW": 109,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 361,
+   "at": 1797215338937,
+   "seg": 0,
+   "target": 108,
+   "powerW": 108,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 362,
+   "at": 1797215339940,
+   "seg": 0,
+   "target": 108,
+   "powerW": 108,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 363,
+   "at": 1797215340944,
+   "seg": 0,
+   "target": 108,
+   "powerW": 106,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 364,
+   "at": 1797215341948,
+   "seg": 0,
+   "target": 108,
+   "powerW": 107,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 365,
+   "at": 1797215342951,
+   "seg": 0,
+   "target": 108,
+   "powerW": 107,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 366,
+   "at": 1797215343704,
+   "seg": 0,
+   "target": 108,
+   "powerW": 107,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 367,
+   "at": 1797215344707,
+   "seg": 0,
+   "target": 109,
+   "powerW": 106,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 368,
+   "at": 1797215345714,
+   "seg": 0,
+   "target": 109,
+   "powerW": 108,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 369,
+   "at": 1797215346719,
+   "seg": 0,
+   "target": 109,
+   "powerW": 109,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 370,
+   "at": 1797215347723,
+   "seg": 0,
+   "target": 109,
+   "powerW": 109,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 371,
+   "at": 1797215348729,
+   "seg": 0,
+   "target": 109,
+   "powerW": 113,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 372,
+   "at": 1797215349734,
+   "seg": 0,
+   "target": 109,
+   "powerW": 113,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 373,
+   "at": 1797215350738,
+   "seg": 0,
+   "target": 109,
+   "powerW": 112,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 374,
+   "at": 1797215351744,
+   "seg": 0,
+   "target": 109,
+   "powerW": 111,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 375,
+   "at": 1797215352750,
+   "seg": 0,
+   "target": 109,
+   "powerW": 108,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 376,
+   "at": 1797215353756,
+   "seg": 0,
+   "target": 109,
+   "powerW": 108,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 377,
+   "at": 1797215354760,
+   "seg": 0,
+   "target": 109,
+   "powerW": 107,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 378,
+   "at": 1797215355765,
+   "seg": 0,
+   "target": 109,
+   "powerW": 106,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 379,
+   "at": 1797215356771,
+   "seg": 0,
+   "target": 109,
+   "powerW": 109,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 380,
+   "at": 1797215357776,
+   "seg": 0,
+   "target": 110,
+   "powerW": 111,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 381,
+   "at": 1797215358781,
+   "seg": 0,
+   "target": 110,
+   "powerW": 114,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 382,
+   "at": 1797215359785,
+   "seg": 0,
+   "target": 110,
+   "powerW": 112,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 383,
+   "at": 1797215360791,
+   "seg": 0,
+   "target": 110,
+   "powerW": 110,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 384,
+   "at": 1797215361794,
+   "seg": 0,
+   "target": 110,
+   "powerW": 112,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 385,
+   "at": 1797215362800,
+   "seg": 0,
+   "target": 110,
+   "powerW": 120,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 386,
+   "at": 1797215363804,
+   "seg": 0,
+   "target": 110,
+   "powerW": 114,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 387,
+   "at": 1797215364808,
+   "seg": 0,
+   "target": 110,
+   "powerW": 109,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 388,
+   "at": 1797215365814,
+   "seg": 0,
+   "target": 110,
+   "powerW": 109,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 389,
+   "at": 1797215366817,
+   "seg": 0,
+   "target": 110,
+   "powerW": 107,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 390,
+   "at": 1797215367822,
+   "seg": 0,
+   "target": 110,
+   "powerW": 110,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 391,
+   "at": 1797215368825,
+   "seg": 0,
+   "target": 110,
+   "powerW": 108,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 392,
+   "at": 1797215369829,
+   "seg": 0,
+   "target": 110,
+   "powerW": 110,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 393,
+   "at": 1797215370833,
+   "seg": 0,
+   "target": 110,
+   "powerW": 112,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 394,
+   "at": 1797215371837,
+   "seg": 0,
+   "target": 111,
+   "powerW": 112,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 395,
+   "at": 1797215372841,
+   "seg": 0,
+   "target": 111,
+   "powerW": 109,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 396,
+   "at": 1797215373846,
+   "seg": 0,
+   "target": 111,
+   "powerW": 109,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 397,
+   "at": 1797215374851,
+   "seg": 0,
+   "target": 111,
+   "powerW": 114,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 398,
+   "at": 1797215375856,
+   "seg": 0,
+   "target": 111,
+   "powerW": 113,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 399,
+   "at": 1797215376861,
+   "seg": 0,
+   "target": 111,
+   "powerW": 114,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 400,
+   "at": 1797215377866,
+   "seg": 0,
+   "target": 111,
+   "powerW": 111,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 401,
+   "at": 1797215378872,
+   "seg": 0,
+   "target": 111,
+   "powerW": 109,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 402,
+   "at": 1797215379878,
+   "seg": 0,
+   "target": 111,
+   "powerW": 106,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 403,
+   "at": 1797215380883,
+   "seg": 0,
+   "target": 111,
+   "powerW": 108,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 404,
+   "at": 1797215381887,
+   "seg": 0,
+   "target": 111,
+   "powerW": 113,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 405,
+   "at": 1797215382894,
+   "seg": 0,
+   "target": 111,
+   "powerW": 111,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 406,
+   "at": 1797215383899,
+   "seg": 0,
+   "target": 111,
+   "powerW": 111,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 407,
+   "at": 1797215384904,
+   "seg": 0,
+   "target": 112,
+   "powerW": 112,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 408,
+   "at": 1797215385909,
+   "seg": 0,
+   "target": 112,
+   "powerW": 112,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 409,
+   "at": 1797215386914,
+   "seg": 0,
+   "target": 112,
+   "powerW": 112,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 410,
+   "at": 1797215387918,
+   "seg": 0,
+   "target": 112,
+   "powerW": 114,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 411,
+   "at": 1797215388922,
+   "seg": 0,
+   "target": 112,
+   "powerW": 114,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 412,
+   "at": 1797215389927,
+   "seg": 0,
+   "target": 112,
+   "powerW": 113,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 413,
+   "at": 1797215390932,
+   "seg": 0,
+   "target": 112,
+   "powerW": 111,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 414,
+   "at": 1797215391936,
+   "seg": 0,
+   "target": 112,
+   "powerW": 110,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 415,
+   "at": 1797215392939,
+   "seg": 0,
+   "target": 112,
+   "powerW": 115,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 416,
+   "at": 1797215393943,
+   "seg": 0,
+   "target": 112,
+   "powerW": 113,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 417,
+   "at": 1797215394946,
+   "seg": 0,
+   "target": 112,
+   "powerW": 113,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 418,
+   "at": 1797215395951,
+   "seg": 0,
+   "target": 112,
+   "powerW": 111,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 419,
+   "at": 1797215396705,
+   "seg": 0,
+   "target": 112,
+   "powerW": 111,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 420,
+   "at": 1797215397709,
+   "seg": 0,
+   "target": 113,
+   "powerW": 110,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 421,
+   "at": 1797215398714,
+   "seg": 0,
+   "target": 113,
+   "powerW": 113,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 422,
+   "at": 1797215399719,
+   "seg": 0,
+   "target": 113,
+   "powerW": 112,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 423,
+   "at": 1797215400724,
+   "seg": 0,
+   "target": 113,
+   "powerW": 118,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 424,
+   "at": 1797215401730,
+   "seg": 0,
+   "target": 113,
+   "powerW": 115,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 425,
+   "at": 1797215402735,
+   "seg": 0,
+   "target": 113,
+   "powerW": 113,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 426,
+   "at": 1797215403740,
+   "seg": 0,
+   "target": 113,
+   "powerW": 113,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 427,
+   "at": 1797215404744,
+   "seg": 0,
+   "target": 113,
+   "powerW": 111,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 428,
+   "at": 1797215405749,
+   "seg": 0,
+   "target": 113,
+   "powerW": 111,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 429,
+   "at": 1797215406754,
+   "seg": 0,
+   "target": 113,
+   "powerW": 110,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 430,
+   "at": 1797215407757,
+   "seg": 0,
+   "target": 113,
+   "powerW": 114,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 431,
+   "at": 1797215408761,
+   "seg": 0,
+   "target": 113,
+   "powerW": 112,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 432,
+   "at": 1797215409767,
+   "seg": 0,
+   "target": 113,
+   "powerW": 111,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 433,
+   "at": 1797215410772,
+   "seg": 0,
+   "target": 113,
+   "powerW": 111,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 434,
+   "at": 1797215411778,
+   "seg": 0,
+   "target": 114,
+   "powerW": 112,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 435,
+   "at": 1797215412782,
+   "seg": 0,
+   "target": 114,
+   "powerW": 113,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 436,
+   "at": 1797215413787,
+   "seg": 0,
+   "target": 114,
+   "powerW": 112,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 437,
+   "at": 1797215414792,
+   "seg": 0,
+   "target": 114,
+   "powerW": 114,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 438,
+   "at": 1797215415796,
+   "seg": 0,
+   "target": 114,
+   "powerW": 110,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 439,
+   "at": 1797215416801,
+   "seg": 0,
+   "target": 114,
+   "powerW": 114,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 440,
+   "at": 1797215417806,
+   "seg": 0,
+   "target": 114,
+   "powerW": 114,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 441,
+   "at": 1797215418811,
+   "seg": 0,
+   "target": 114,
+   "powerW": 115,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 442,
+   "at": 1797215419815,
+   "seg": 0,
+   "target": 114,
+   "powerW": 115,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 443,
+   "at": 1797215420820,
+   "seg": 0,
+   "target": 114,
+   "powerW": 114,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 444,
+   "at": 1797215421824,
+   "seg": 0,
+   "target": 114,
+   "powerW": 116,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 445,
+   "at": 1797215422829,
+   "seg": 0,
+   "target": 114,
+   "powerW": 115,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 446,
+   "at": 1797215423833,
+   "seg": 0,
+   "target": 114,
+   "powerW": 117,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 447,
+   "at": 1797215424837,
+   "seg": 0,
+   "target": 115,
+   "powerW": 117,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 448,
+   "at": 1797215425841,
+   "seg": 0,
+   "target": 115,
+   "powerW": 112,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 449,
+   "at": 1797215426844,
+   "seg": 0,
+   "target": 115,
+   "powerW": 113,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 450,
+   "at": 1797215427847,
+   "seg": 0,
+   "target": 115,
+   "powerW": 115,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 451,
+   "at": 1797215428850,
+   "seg": 0,
+   "target": 115,
+   "powerW": 118,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 452,
+   "at": 1797215429854,
+   "seg": 0,
+   "target": 115,
+   "powerW": 117,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 453,
+   "at": 1797215430857,
+   "seg": 0,
+   "target": 115,
+   "powerW": 115,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 454,
+   "at": 1797215431862,
+   "seg": 0,
+   "target": 115,
+   "powerW": 114,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 455,
+   "at": 1797215432865,
+   "seg": 0,
+   "target": 115,
+   "powerW": 114,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 456,
+   "at": 1797215433869,
+   "seg": 0,
+   "target": 115,
+   "powerW": 113,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 457,
+   "at": 1797215434872,
+   "seg": 0,
+   "target": 115,
+   "powerW": 116,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 458,
+   "at": 1797215435876,
+   "seg": 0,
+   "target": 115,
+   "powerW": 116,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 459,
+   "at": 1797215436880,
+   "seg": 0,
+   "target": 115,
+   "powerW": 118,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 460,
+   "at": 1797215437884,
+   "seg": 0,
+   "target": 116,
+   "powerW": 116,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 461,
+   "at": 1797215438888,
+   "seg": 0,
+   "target": 116,
+   "powerW": 115,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 462,
+   "at": 1797215439891,
+   "seg": 0,
+   "target": 116,
+   "powerW": 111,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 463,
+   "at": 1797215440897,
+   "seg": 0,
+   "target": 116,
+   "powerW": 114,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 464,
+   "at": 1797215441902,
+   "seg": 0,
+   "target": 116,
+   "powerW": 112,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 465,
+   "at": 1797215442907,
+   "seg": 0,
+   "target": 116,
+   "powerW": 120,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 466,
+   "at": 1797215443912,
+   "seg": 0,
+   "target": 116,
+   "powerW": 120,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 467,
+   "at": 1797215444917,
+   "seg": 0,
+   "target": 116,
+   "powerW": 128,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 468,
+   "at": 1797215475553,
+   "seg": 0,
+   "target": 116,
+   "powerW": 70,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 469,
+   "at": 1797215476556,
+   "seg": 0,
+   "target": 116,
+   "powerW": 79,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 470,
+   "at": 1797215477558,
+   "seg": 0,
+   "target": 116,
+   "powerW": 104,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 471,
+   "at": 1797215478562,
+   "seg": 0,
+   "target": 116,
+   "powerW": 109,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 472,
+   "at": 1797215479565,
+   "seg": 0,
+   "target": 116,
+   "powerW": 68,
+   "cadenceRpm": 58
+  },
+  {
+   "tS": 473,
+   "at": 1797215480568,
+   "seg": 0,
+   "target": 116,
+   "powerW": 130,
+   "cadenceRpm": 32
+  },
+  {
+   "tS": 474,
+   "at": 1797215481572,
+   "seg": 0,
+   "target": 117,
+   "powerW": 188,
+   "cadenceRpm": 5
+  },
+  {
+   "tS": 475,
+   "at": 1797215482576,
+   "seg": 0,
+   "target": 117,
+   "powerW": 125,
+   "cadenceRpm": 26
+  },
+  {
+   "tS": 476,
+   "at": 1797215483579,
+   "seg": 0,
+   "target": 117,
+   "powerW": 102,
+   "cadenceRpm": 47
+  },
+  {
+   "tS": 477,
+   "at": 1797215484582,
+   "seg": 0,
+   "target": 117,
+   "powerW": 107,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 478,
+   "at": 1797215485336,
+   "seg": 0,
+   "target": 117,
+   "powerW": 112,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 479,
+   "at": 1797215486342,
+   "seg": 0,
+   "target": 117,
+   "powerW": 117,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 480,
+   "at": 1797215487347,
+   "seg": 0,
+   "target": 117,
+   "powerW": 119,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 481,
+   "at": 1797215488354,
+   "seg": 0,
+   "target": 117,
+   "powerW": 114,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 482,
+   "at": 1797215489359,
+   "seg": 0,
+   "target": 117,
+   "powerW": 116,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 483,
+   "at": 1797215490364,
+   "seg": 0,
+   "target": 117,
+   "powerW": 113,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 484,
+   "at": 1797215491370,
+   "seg": 0,
+   "target": 117,
+   "powerW": 113,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 485,
+   "at": 1797215492377,
+   "seg": 0,
+   "target": 117,
+   "powerW": 128,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 486,
+   "at": 1797215493383,
+   "seg": 0,
+   "target": 117,
+   "powerW": 120,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 487,
+   "at": 1797215494388,
+   "seg": 0,
+   "target": 118,
+   "powerW": 121,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 488,
+   "at": 1797215495393,
+   "seg": 0,
+   "target": 118,
+   "powerW": 124,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 489,
+   "at": 1797215496399,
+   "seg": 0,
+   "target": 118,
+   "powerW": 117,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 490,
+   "at": 1797215497405,
+   "seg": 0,
+   "target": 118,
+   "powerW": 115,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 491,
+   "at": 1797215498412,
+   "seg": 0,
+   "target": 118,
+   "powerW": 119,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 492,
+   "at": 1797215499418,
+   "seg": 0,
+   "target": 118,
+   "powerW": 118,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 493,
+   "at": 1797215500424,
+   "seg": 0,
+   "target": 118,
+   "powerW": 118,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 494,
+   "at": 1797215501429,
+   "seg": 0,
+   "target": 118,
+   "powerW": 112,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 495,
+   "at": 1797215502435,
+   "seg": 0,
+   "target": 118,
+   "powerW": 113,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 496,
+   "at": 1797215503439,
+   "seg": 0,
+   "target": 118,
+   "powerW": 109,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 497,
+   "at": 1797215504445,
+   "seg": 0,
+   "target": 118,
+   "powerW": 123,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 498,
+   "at": 1797215505451,
+   "seg": 0,
+   "target": 118,
+   "powerW": 120,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 499,
+   "at": 1797215506457,
+   "seg": 0,
+   "target": 118,
+   "powerW": 117,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 500,
+   "at": 1797215507464,
+   "seg": 0,
+   "target": 119,
+   "powerW": 117,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 501,
+   "at": 1797215508467,
+   "seg": 0,
+   "target": 119,
+   "powerW": 120,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 502,
+   "at": 1797215509472,
+   "seg": 0,
+   "target": 119,
+   "powerW": 120,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 503,
+   "at": 1797215510479,
+   "seg": 0,
+   "target": 119,
+   "powerW": 119,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 504,
+   "at": 1797215511485,
+   "seg": 0,
+   "target": 119,
+   "powerW": 121,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 505,
+   "at": 1797215512490,
+   "seg": 0,
+   "target": 119,
+   "powerW": 115,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 506,
+   "at": 1797215513495,
+   "seg": 0,
+   "target": 119,
+   "powerW": 118,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 507,
+   "at": 1797215514502,
+   "seg": 0,
+   "target": 119,
+   "powerW": 115,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 508,
+   "at": 1797215515507,
+   "seg": 0,
+   "target": 119,
+   "powerW": 113,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 509,
+   "at": 1797215516513,
+   "seg": 0,
+   "target": 119,
+   "powerW": 122,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 510,
+   "at": 1797215517518,
+   "seg": 0,
+   "target": 119,
+   "powerW": 121,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 511,
+   "at": 1797215518524,
+   "seg": 0,
+   "target": 119,
+   "powerW": 115,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 512,
+   "at": 1797215519530,
+   "seg": 0,
+   "target": 119,
+   "powerW": 119,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 513,
+   "at": 1797215520534,
+   "seg": 0,
+   "target": 119,
+   "powerW": 122,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 514,
+   "at": 1797215521539,
+   "seg": 0,
+   "target": 120,
+   "powerW": 123,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 515,
+   "at": 1797215522543,
+   "seg": 0,
+   "target": 120,
+   "powerW": 120,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 516,
+   "at": 1797215523548,
+   "seg": 0,
+   "target": 120,
+   "powerW": 119,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 517,
+   "at": 1797215524551,
+   "seg": 0,
+   "target": 120,
+   "powerW": 116,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 518,
+   "at": 1797215525555,
+   "seg": 0,
+   "target": 120,
+   "powerW": 115,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 519,
+   "at": 1797215526561,
+   "seg": 0,
+   "target": 120,
+   "powerW": 114,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 520,
+   "at": 1797215527567,
+   "seg": 0,
+   "target": 120,
+   "powerW": 124,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 521,
+   "at": 1797215528572,
+   "seg": 0,
+   "target": 120,
+   "powerW": 123,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 522,
+   "at": 1797215529576,
+   "seg": 0,
+   "target": 120,
+   "powerW": 121,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 523,
+   "at": 1797215530580,
+   "seg": 0,
+   "target": 120,
+   "powerW": 122,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 524,
+   "at": 1797215531585,
+   "seg": 0,
+   "target": 120,
+   "powerW": 121,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 525,
+   "at": 1797215532338,
+   "seg": 0,
+   "target": 120,
+   "powerW": 123,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 526,
+   "at": 1797215533342,
+   "seg": 0,
+   "target": 120,
+   "powerW": 122,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 527,
+   "at": 1797215534346,
+   "seg": 0,
+   "target": 121,
+   "powerW": 122,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 528,
+   "at": 1797215535351,
+   "seg": 0,
+   "target": 121,
+   "powerW": 118,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 529,
+   "at": 1797215536357,
+   "seg": 0,
+   "target": 121,
+   "powerW": 119,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 530,
+   "at": 1797215537362,
+   "seg": 0,
+   "target": 121,
+   "powerW": 116,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 531,
+   "at": 1797215538367,
+   "seg": 0,
+   "target": 121,
+   "powerW": 120,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 532,
+   "at": 1797215539372,
+   "seg": 0,
+   "target": 121,
+   "powerW": 118,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 533,
+   "at": 1797215540378,
+   "seg": 0,
+   "target": 121,
+   "powerW": 126,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 534,
+   "at": 1797215541383,
+   "seg": 0,
+   "target": 121,
+   "powerW": 122,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 535,
+   "at": 1797215542389,
+   "seg": 0,
+   "target": 121,
+   "powerW": 124,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 536,
+   "at": 1797215543394,
+   "seg": 0,
+   "target": 121,
+   "powerW": 122,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 537,
+   "at": 1797215544399,
+   "seg": 0,
+   "target": 121,
+   "powerW": 127,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 538,
+   "at": 1797215545404,
+   "seg": 0,
+   "target": 121,
+   "powerW": 121,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 539,
+   "at": 1797215546410,
+   "seg": 0,
+   "target": 121,
+   "powerW": 124,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 540,
+   "at": 1797215547415,
+   "seg": 0,
+   "target": 122,
+   "powerW": 117,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 541,
+   "at": 1797215548421,
+   "seg": 0,
+   "target": 122,
+   "powerW": 118,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 542,
+   "at": 1797215549427,
+   "seg": 0,
+   "target": 122,
+   "powerW": 119,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 543,
+   "at": 1797215550432,
+   "seg": 0,
+   "target": 122,
+   "powerW": 120,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 544,
+   "at": 1797215551438,
+   "seg": 0,
+   "target": 122,
+   "powerW": 123,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 545,
+   "at": 1797215552443,
+   "seg": 0,
+   "target": 122,
+   "powerW": 121,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 546,
+   "at": 1797215553447,
+   "seg": 0,
+   "target": 122,
+   "powerW": 120,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 547,
+   "at": 1797215554453,
+   "seg": 0,
+   "target": 122,
+   "powerW": 122,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 548,
+   "at": 1797215555459,
+   "seg": 0,
+   "target": 122,
+   "powerW": 124,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 549,
+   "at": 1797215556463,
+   "seg": 0,
+   "target": 122,
+   "powerW": 124,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 550,
+   "at": 1797215557469,
+   "seg": 0,
+   "target": 122,
+   "powerW": 124,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 551,
+   "at": 1797215558474,
+   "seg": 0,
+   "target": 122,
+   "powerW": 119,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 552,
+   "at": 1797215559480,
+   "seg": 0,
+   "target": 122,
+   "powerW": 120,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 553,
+   "at": 1797215560485,
+   "seg": 0,
+   "target": 122,
+   "powerW": 120,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 554,
+   "at": 1797215561490,
+   "seg": 0,
+   "target": 123,
+   "powerW": 130,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 555,
+   "at": 1797215562495,
+   "seg": 0,
+   "target": 123,
+   "powerW": 127,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 556,
+   "at": 1797215563501,
+   "seg": 0,
+   "target": 123,
+   "powerW": 123,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 557,
+   "at": 1797215564506,
+   "seg": 0,
+   "target": 123,
+   "powerW": 132,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 558,
+   "at": 1797215565511,
+   "seg": 0,
+   "target": 123,
+   "powerW": 130,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 559,
+   "at": 1797215566516,
+   "seg": 0,
+   "target": 123,
+   "powerW": 125,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 560,
+   "at": 1797215567523,
+   "seg": 0,
+   "target": 123,
+   "powerW": 132,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 561,
+   "at": 1797215568527,
+   "seg": 0,
+   "target": 123,
+   "powerW": 125,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 562,
+   "at": 1797215569533,
+   "seg": 0,
+   "target": 123,
+   "powerW": 124,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 563,
+   "at": 1797215570540,
+   "seg": 0,
+   "target": 123,
+   "powerW": 124,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 564,
+   "at": 1797215571545,
+   "seg": 0,
+   "target": 123,
+   "powerW": 122,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 565,
+   "at": 1797215572550,
+   "seg": 0,
+   "target": 123,
+   "powerW": 127,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 566,
+   "at": 1797215573554,
+   "seg": 0,
+   "target": 123,
+   "powerW": 123,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 567,
+   "at": 1797215574561,
+   "seg": 0,
+   "target": 124,
+   "powerW": 121,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 568,
+   "at": 1797215575564,
+   "seg": 0,
+   "target": 124,
+   "powerW": 125,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 569,
+   "at": 1797215576570,
+   "seg": 0,
+   "target": 124,
+   "powerW": 125,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 570,
+   "at": 1797215577574,
+   "seg": 0,
+   "target": 124,
+   "powerW": 121,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 571,
+   "at": 1797215578578,
+   "seg": 0,
+   "target": 124,
+   "powerW": 123,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 572,
+   "at": 1797215579583,
+   "seg": 0,
+   "target": 124,
+   "powerW": 123,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 573,
+   "at": 1797215580337,
+   "seg": 0,
+   "target": 124,
+   "powerW": 130,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 574,
+   "at": 1797215581342,
+   "seg": 0,
+   "target": 124,
+   "powerW": 130,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 575,
+   "at": 1797215582345,
+   "seg": 0,
+   "target": 124,
+   "powerW": 129,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 576,
+   "at": 1797215583350,
+   "seg": 0,
+   "target": 124,
+   "powerW": 124,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 577,
+   "at": 1797215584355,
+   "seg": 0,
+   "target": 124,
+   "powerW": 123,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 578,
+   "at": 1797215585360,
+   "seg": 0,
+   "target": 124,
+   "powerW": 114,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 579,
+   "at": 1797215586367,
+   "seg": 0,
+   "target": 124,
+   "powerW": 118,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 580,
+   "at": 1797215587372,
+   "seg": 0,
+   "target": 125,
+   "powerW": 124,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 581,
+   "at": 1797215588377,
+   "seg": 0,
+   "target": 125,
+   "powerW": 127,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 582,
+   "at": 1797215589382,
+   "seg": 0,
+   "target": 125,
+   "powerW": 124,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 583,
+   "at": 1797215590388,
+   "seg": 0,
+   "target": 125,
+   "powerW": 122,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 584,
+   "at": 1797215591394,
+   "seg": 0,
+   "target": 125,
+   "powerW": 129,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 585,
+   "at": 1797215592398,
+   "seg": 0,
+   "target": 125,
+   "powerW": 130,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 586,
+   "at": 1797215593402,
+   "seg": 0,
+   "target": 125,
+   "powerW": 120,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 587,
+   "at": 1797215594407,
+   "seg": 0,
+   "target": 125,
+   "powerW": 126,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 588,
+   "at": 1797215595412,
+   "seg": 0,
+   "target": 125,
+   "powerW": 129,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 589,
+   "at": 1797215596417,
+   "seg": 0,
+   "target": 125,
+   "powerW": 126,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 590,
+   "at": 1797215597421,
+   "seg": 0,
+   "target": 125,
+   "powerW": 123,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 591,
+   "at": 1797215598424,
+   "seg": 0,
+   "target": 125,
+   "powerW": 125,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 592,
+   "at": 1797215599428,
+   "seg": 0,
+   "target": 125,
+   "powerW": 126,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 593,
+   "at": 1797215600433,
+   "seg": 0,
+   "target": 125,
+   "powerW": 122,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 594,
+   "at": 1797215601438,
+   "seg": 0,
+   "target": 126,
+   "powerW": 119,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 595,
+   "at": 1797215602443,
+   "seg": 0,
+   "target": 126,
+   "powerW": 126,
+   "cadenceRpm": 74
+  },
+  {
+   "tS": 596,
+   "at": 1797215603448,
+   "seg": 0,
+   "target": 126,
+   "powerW": 126,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 597,
+   "at": 1797215604452,
+   "seg": 0,
+   "target": 126,
+   "powerW": 128,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 598,
+   "at": 1797215605456,
+   "seg": 0,
+   "target": 126,
+   "powerW": 127,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 599,
+   "at": 1797215606460,
+   "seg": 0,
+   "target": 126,
+   "powerW": 127,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 600,
+   "at": 1797215607465,
+   "seg": 1,
+   "target": 158,
+   "powerW": 128,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 601,
+   "at": 1797215608469,
+   "seg": 1,
+   "target": 158,
+   "powerW": 129,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 602,
+   "at": 1797215609473,
+   "seg": 1,
+   "target": 158,
+   "powerW": 144,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 603,
+   "at": 1797215610479,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 604,
+   "at": 1797215611485,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 605,
+   "at": 1797215612490,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 606,
+   "at": 1797215613496,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 607,
+   "at": 1797215614501,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 608,
+   "at": 1797215615507,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 609,
+   "at": 1797215616513,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 610,
+   "at": 1797215617518,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 611,
+   "at": 1797215618524,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 612,
+   "at": 1797215619530,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 613,
+   "at": 1797215620535,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 614,
+   "at": 1797215621542,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 615,
+   "at": 1797215622547,
+   "seg": 1,
+   "target": 158,
+   "powerW": 168,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 616,
+   "at": 1797215623551,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 617,
+   "at": 1797215624557,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 618,
+   "at": 1797215625562,
+   "seg": 1,
+   "target": 158,
+   "powerW": 150,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 619,
+   "at": 1797215626567,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 620,
+   "at": 1797215627571,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 621,
+   "at": 1797215628577,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 622,
+   "at": 1797215629581,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 623,
+   "at": 1797215630335,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 624,
+   "at": 1797215631340,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 625,
+   "at": 1797215632345,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 626,
+   "at": 1797215633350,
+   "seg": 1,
+   "target": 158,
+   "powerW": 166,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 627,
+   "at": 1797215634356,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 628,
+   "at": 1797215635361,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 629,
+   "at": 1797215636366,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 630,
+   "at": 1797215637372,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 631,
+   "at": 1797215638377,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 632,
+   "at": 1797215639383,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 633,
+   "at": 1797215640387,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 634,
+   "at": 1797215641392,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 635,
+   "at": 1797215642397,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 636,
+   "at": 1797215643402,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 637,
+   "at": 1797215644406,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 638,
+   "at": 1797215645411,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 639,
+   "at": 1797215646416,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 640,
+   "at": 1797215647420,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 641,
+   "at": 1797215648425,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 642,
+   "at": 1797215649430,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 643,
+   "at": 1797215650436,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 644,
+   "at": 1797215651440,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 645,
+   "at": 1797215652445,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 646,
+   "at": 1797215653449,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 647,
+   "at": 1797215654454,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 648,
+   "at": 1797215655458,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 649,
+   "at": 1797215656463,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 650,
+   "at": 1797215657469,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 651,
+   "at": 1797215658474,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 652,
+   "at": 1797215659480,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 653,
+   "at": 1797215660484,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 654,
+   "at": 1797215661488,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 655,
+   "at": 1797215662494,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 656,
+   "at": 1797215663498,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 657,
+   "at": 1797215664503,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 658,
+   "at": 1797215665508,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 659,
+   "at": 1797215666514,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 660,
+   "at": 1797215667519,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 661,
+   "at": 1797215668524,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 662,
+   "at": 1797215669529,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 663,
+   "at": 1797215670534,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 664,
+   "at": 1797215671539,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 665,
+   "at": 1797215672543,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 666,
+   "at": 1797215673548,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 667,
+   "at": 1797215674552,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 668,
+   "at": 1797215675556,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 669,
+   "at": 1797215676562,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 670,
+   "at": 1797215677567,
+   "seg": 1,
+   "target": 158,
+   "powerW": 150,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 671,
+   "at": 1797215678573,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 672,
+   "at": 1797215679577,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 673,
+   "at": 1797215680583,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 674,
+   "at": 1797215681335,
+   "seg": 1,
+   "target": 158,
+   "powerW": 150,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 675,
+   "at": 1797215682341,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 676,
+   "at": 1797215683346,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 677,
+   "at": 1797215684350,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 678,
+   "at": 1797215685354,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 679,
+   "at": 1797215686359,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 680,
+   "at": 1797215687365,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 681,
+   "at": 1797215688371,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 682,
+   "at": 1797215689376,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 683,
+   "at": 1797215690382,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 684,
+   "at": 1797215691388,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 685,
+   "at": 1797215692393,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 686,
+   "at": 1797215693399,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 687,
+   "at": 1797215694405,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 688,
+   "at": 1797215695411,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 689,
+   "at": 1797215696417,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 690,
+   "at": 1797215697421,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 691,
+   "at": 1797215698426,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 692,
+   "at": 1797215699431,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 693,
+   "at": 1797215700436,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 694,
+   "at": 1797215701442,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 695,
+   "at": 1797215702447,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 696,
+   "at": 1797215703452,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 697,
+   "at": 1797215704458,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 698,
+   "at": 1797215705464,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 699,
+   "at": 1797215706470,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 700,
+   "at": 1797215707475,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 701,
+   "at": 1797215708480,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 702,
+   "at": 1797215709485,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 703,
+   "at": 1797215710490,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 704,
+   "at": 1797215711495,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 705,
+   "at": 1797215712500,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 706,
+   "at": 1797215713505,
+   "seg": 1,
+   "target": 158,
+   "powerW": 147,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 707,
+   "at": 1797215714508,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 708,
+   "at": 1797215715513,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 709,
+   "at": 1797215716516,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 710,
+   "at": 1797215717520,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 711,
+   "at": 1797215718525,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 712,
+   "at": 1797215719531,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 713,
+   "at": 1797215720534,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 714,
+   "at": 1797215721538,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 715,
+   "at": 1797215722542,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 716,
+   "at": 1797215723547,
+   "seg": 1,
+   "target": 158,
+   "powerW": 167,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 717,
+   "at": 1797215724550,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 718,
+   "at": 1797215725555,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 719,
+   "at": 1797215726560,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 720,
+   "at": 1797215727564,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 721,
+   "at": 1797215728569,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 722,
+   "at": 1797215729575,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 723,
+   "at": 1797215730579,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 724,
+   "at": 1797215731333,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 725,
+   "at": 1797215732338,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 726,
+   "at": 1797215733343,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 727,
+   "at": 1797215734348,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 728,
+   "at": 1797215735353,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 729,
+   "at": 1797215736360,
+   "seg": 1,
+   "target": 158,
+   "powerW": 167,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 730,
+   "at": 1797215737365,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 731,
+   "at": 1797215738372,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 732,
+   "at": 1797215739378,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 733,
+   "at": 1797215740384,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 734,
+   "at": 1797215741390,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 735,
+   "at": 1797215742396,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 736,
+   "at": 1797215743402,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 737,
+   "at": 1797215744406,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 738,
+   "at": 1797215745412,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 739,
+   "at": 1797215746417,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 740,
+   "at": 1797215747423,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 741,
+   "at": 1797215748427,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 742,
+   "at": 1797215749434,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 743,
+   "at": 1797215750439,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 744,
+   "at": 1797215751444,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 745,
+   "at": 1797215752450,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 746,
+   "at": 1797215753456,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 747,
+   "at": 1797215754460,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 748,
+   "at": 1797215755465,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 749,
+   "at": 1797215756469,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 750,
+   "at": 1797215757474,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 751,
+   "at": 1797215758478,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 752,
+   "at": 1797215759482,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 753,
+   "at": 1797215760488,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 754,
+   "at": 1797215761493,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 755,
+   "at": 1797215762498,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 756,
+   "at": 1797215763503,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 757,
+   "at": 1797215764510,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 758,
+   "at": 1797215765514,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 759,
+   "at": 1797215766518,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 760,
+   "at": 1797215767522,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 761,
+   "at": 1797215768527,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 762,
+   "at": 1797215769531,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 763,
+   "at": 1797215770536,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 764,
+   "at": 1797215771541,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 765,
+   "at": 1797215772546,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 766,
+   "at": 1797215773551,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 767,
+   "at": 1797215774556,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 768,
+   "at": 1797215775560,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 769,
+   "at": 1797215776565,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 770,
+   "at": 1797215777570,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 771,
+   "at": 1797215778575,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 772,
+   "at": 1797215779580,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 773,
+   "at": 1797215780584,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 774,
+   "at": 1797215781337,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 775,
+   "at": 1797215782341,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 776,
+   "at": 1797215783347,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 75
+  },
+  {
+   "tS": 777,
+   "at": 1797215784352,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 778,
+   "at": 1797215785356,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 779,
+   "at": 1797215786362,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 780,
+   "at": 1797215787368,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 781,
+   "at": 1797215788373,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 782,
+   "at": 1797215789378,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 783,
+   "at": 1797215790382,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 784,
+   "at": 1797215791387,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 785,
+   "at": 1797215792391,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 786,
+   "at": 1797215793397,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 787,
+   "at": 1797215794403,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 788,
+   "at": 1797215795408,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 789,
+   "at": 1797215796413,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 790,
+   "at": 1797215797418,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 791,
+   "at": 1797215798422,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 792,
+   "at": 1797215799426,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 793,
+   "at": 1797215800430,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 794,
+   "at": 1797215801436,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 795,
+   "at": 1797215802441,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 796,
+   "at": 1797215803446,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 797,
+   "at": 1797215804451,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 798,
+   "at": 1797215805455,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 799,
+   "at": 1797215806460,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 800,
+   "at": 1797215807465,
+   "seg": 1,
+   "target": 158,
+   "powerW": 172,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 801,
+   "at": 1797215808468,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 802,
+   "at": 1797215809473,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 803,
+   "at": 1797215810478,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 804,
+   "at": 1797215811484,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 805,
+   "at": 1797215812489,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 806,
+   "at": 1797215813494,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 807,
+   "at": 1797215814500,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 808,
+   "at": 1797215815506,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 809,
+   "at": 1797215816510,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 810,
+   "at": 1797215817515,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 811,
+   "at": 1797215818520,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 812,
+   "at": 1797215819526,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 813,
+   "at": 1797215820530,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 814,
+   "at": 1797215821536,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 815,
+   "at": 1797215822540,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 816,
+   "at": 1797215823545,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 817,
+   "at": 1797215824550,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 818,
+   "at": 1797215825553,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 819,
+   "at": 1797215826558,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 820,
+   "at": 1797215827564,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 821,
+   "at": 1797215828569,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 822,
+   "at": 1797215829574,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 823,
+   "at": 1797215830578,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 824,
+   "at": 1797215831583,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 825,
+   "at": 1797215832335,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 826,
+   "at": 1797215833340,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 827,
+   "at": 1797215834346,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 828,
+   "at": 1797215835350,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 829,
+   "at": 1797215836355,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 830,
+   "at": 1797215837362,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 831,
+   "at": 1797215838367,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 832,
+   "at": 1797215839371,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 833,
+   "at": 1797215840375,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 834,
+   "at": 1797215841382,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 835,
+   "at": 1797215842389,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 836,
+   "at": 1797215843395,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 837,
+   "at": 1797215844400,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 838,
+   "at": 1797215845404,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 839,
+   "at": 1797215846410,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 840,
+   "at": 1797215847416,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 841,
+   "at": 1797215848420,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 842,
+   "at": 1797215849425,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 843,
+   "at": 1797215850432,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 844,
+   "at": 1797215851435,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 845,
+   "at": 1797215852441,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 846,
+   "at": 1797215853447,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 847,
+   "at": 1797215854451,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 848,
+   "at": 1797215855457,
+   "seg": 1,
+   "target": 158,
+   "powerW": 151,
+   "cadenceRpm": 86
+  },
+  {
+   "tS": 849,
+   "at": 1797215856463,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 850,
+   "at": 1797215857470,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 851,
+   "at": 1797215858475,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 852,
+   "at": 1797215859481,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 853,
+   "at": 1797215860486,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 854,
+   "at": 1797215861490,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 855,
+   "at": 1797215862495,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 856,
+   "at": 1797215863498,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 857,
+   "at": 1797215864502,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 858,
+   "at": 1797215865506,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 859,
+   "at": 1797215866509,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 860,
+   "at": 1797215867513,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 861,
+   "at": 1797215868516,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 862,
+   "at": 1797215869519,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 863,
+   "at": 1797215870523,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 864,
+   "at": 1797215871529,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 865,
+   "at": 1797215872534,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 866,
+   "at": 1797215873537,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 867,
+   "at": 1797215874541,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 868,
+   "at": 1797215875546,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 869,
+   "at": 1797215876551,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 870,
+   "at": 1797215877555,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 871,
+   "at": 1797215878560,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 872,
+   "at": 1797215879565,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 873,
+   "at": 1797215880569,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 874,
+   "at": 1797215881573,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 875,
+   "at": 1797215882577,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 876,
+   "at": 1797215883582,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 877,
+   "at": 1797215884335,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 878,
+   "at": 1797215885339,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 879,
+   "at": 1797215886343,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 880,
+   "at": 1797215887346,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 881,
+   "at": 1797215888350,
+   "seg": 1,
+   "target": 158,
+   "powerW": 151,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 882,
+   "at": 1797215889355,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 883,
+   "at": 1797215890358,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 884,
+   "at": 1797215891365,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 885,
+   "at": 1797215892370,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 886,
+   "at": 1797215893375,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 887,
+   "at": 1797215894381,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 888,
+   "at": 1797215895386,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 889,
+   "at": 1797215896392,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 890,
+   "at": 1797215897397,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 891,
+   "at": 1797215898404,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 892,
+   "at": 1797215899410,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 893,
+   "at": 1797215900416,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 894,
+   "at": 1797215901423,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 895,
+   "at": 1797215902428,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 896,
+   "at": 1797215903433,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 897,
+   "at": 1797215904438,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 898,
+   "at": 1797215905443,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 899,
+   "at": 1797215906448,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 900,
+   "at": 1797215907453,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 901,
+   "at": 1797215908458,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 902,
+   "at": 1797215909464,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 903,
+   "at": 1797215910468,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 904,
+   "at": 1797215911472,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 905,
+   "at": 1797215912478,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 906,
+   "at": 1797215913482,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 907,
+   "at": 1797215914487,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 908,
+   "at": 1797215915494,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 909,
+   "at": 1797215916499,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 910,
+   "at": 1797215917502,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 911,
+   "at": 1797215918505,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 912,
+   "at": 1797215919508,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 85
+  },
+  {
+   "tS": 913,
+   "at": 1797215920512,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 914,
+   "at": 1797215921517,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 915,
+   "at": 1797215922521,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 84
+  },
+  {
+   "tS": 916,
+   "at": 1797215923524,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 917,
+   "at": 1797215924529,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 918,
+   "at": 1797215925533,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 919,
+   "at": 1797215926536,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 920,
+   "at": 1797215927540,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 921,
+   "at": 1797215928543,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 922,
+   "at": 1797215929546,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 923,
+   "at": 1797215930551,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 924,
+   "at": 1797215931556,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 925,
+   "at": 1797215932559,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 926,
+   "at": 1797215933563,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 927,
+   "at": 1797215934567,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 928,
+   "at": 1797215935571,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 929,
+   "at": 1797215936574,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 930,
+   "at": 1797215937577,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 931,
+   "at": 1797215938581,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 932,
+   "at": 1797215939334,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 933,
+   "at": 1797215940338,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 934,
+   "at": 1797215941343,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 935,
+   "at": 1797215942347,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 936,
+   "at": 1797215943354,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 937,
+   "at": 1797215944358,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 938,
+   "at": 1797215945363,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 939,
+   "at": 1797215946368,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 940,
+   "at": 1797215947374,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 941,
+   "at": 1797215948380,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 942,
+   "at": 1797215949385,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 943,
+   "at": 1797215950390,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 944,
+   "at": 1797215951396,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 945,
+   "at": 1797215952403,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 946,
+   "at": 1797215953409,
+   "seg": 1,
+   "target": 158,
+   "powerW": 151,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 947,
+   "at": 1797215954414,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 948,
+   "at": 1797215955420,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 949,
+   "at": 1797215956425,
+   "seg": 1,
+   "target": 158,
+   "powerW": 168,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 950,
+   "at": 1797215957431,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 951,
+   "at": 1797215958436,
+   "seg": 1,
+   "target": 158,
+   "powerW": 151,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 952,
+   "at": 1797215959440,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 953,
+   "at": 1797215960444,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 954,
+   "at": 1797215961450,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 955,
+   "at": 1797215962455,
+   "seg": 1,
+   "target": 158,
+   "powerW": 153,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 956,
+   "at": 1797215963460,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 957,
+   "at": 1797215964466,
+   "seg": 1,
+   "target": 158,
+   "powerW": 173,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 958,
+   "at": 1797215965470,
+   "seg": 1,
+   "target": 158,
+   "powerW": 170,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 959,
+   "at": 1797215966474,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 960,
+   "at": 1797215967479,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 961,
+   "at": 1797215968484,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 962,
+   "at": 1797215969489,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 963,
+   "at": 1797215970495,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 964,
+   "at": 1797215971500,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 965,
+   "at": 1797215972505,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 966,
+   "at": 1797215973509,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 967,
+   "at": 1797215974513,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 968,
+   "at": 1797215975517,
+   "seg": 1,
+   "target": 158,
+   "powerW": 151,
+   "cadenceRpm": 83
+  },
+  {
+   "tS": 969,
+   "at": 1797215976521,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 970,
+   "at": 1797215977525,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 971,
+   "at": 1797215978529,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 972,
+   "at": 1797215979533,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 973,
+   "at": 1797215980537,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 974,
+   "at": 1797215981542,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 975,
+   "at": 1797215982546,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 976,
+   "at": 1797215983550,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 977,
+   "at": 1797215984554,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 978,
+   "at": 1797215985558,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 979,
+   "at": 1797215986563,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 980,
+   "at": 1797215987567,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 981,
+   "at": 1797215988571,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 982,
+   "at": 1797215989574,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 983,
+   "at": 1797215990580,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 984,
+   "at": 1797215991582,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 985,
+   "at": 1797215992336,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 986,
+   "at": 1797215993340,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 987,
+   "at": 1797215994346,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 82
+  },
+  {
+   "tS": 988,
+   "at": 1797215995350,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 989,
+   "at": 1797215996356,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 990,
+   "at": 1797215997363,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 991,
+   "at": 1797215998368,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 992,
+   "at": 1797215999373,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 993,
+   "at": 1797216000379,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 994,
+   "at": 1797216001384,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 995,
+   "at": 1797216002391,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 996,
+   "at": 1797216003398,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 997,
+   "at": 1797216004404,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 998,
+   "at": 1797216005410,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 999,
+   "at": 1797216006415,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1000,
+   "at": 1797216007421,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1001,
+   "at": 1797216008425,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1002,
+   "at": 1797216009430,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1003,
+   "at": 1797216010436,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1004,
+   "at": 1797216011442,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1005,
+   "at": 1797216012448,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1006,
+   "at": 1797216013454,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1007,
+   "at": 1797216014458,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1008,
+   "at": 1797216015464,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1009,
+   "at": 1797216016468,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1010,
+   "at": 1797216017473,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1011,
+   "at": 1797216018478,
+   "seg": 1,
+   "target": 158,
+   "powerW": 152,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1012,
+   "at": 1797216019483,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1013,
+   "at": 1797216020487,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1014,
+   "at": 1797216021492,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1015,
+   "at": 1797216022497,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1016,
+   "at": 1797216023502,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1017,
+   "at": 1797216024506,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1018,
+   "at": 1797216025512,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1019,
+   "at": 1797216026516,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1020,
+   "at": 1797216027520,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1021,
+   "at": 1797216028523,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1022,
+   "at": 1797216029528,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1023,
+   "at": 1797216030531,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1024,
+   "at": 1797216031536,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1025,
+   "at": 1797216032541,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1026,
+   "at": 1797216033545,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1027,
+   "at": 1797216034549,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1028,
+   "at": 1797216035554,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1029,
+   "at": 1797216036558,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1030,
+   "at": 1797216037561,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1031,
+   "at": 1797216038565,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1032,
+   "at": 1797216039569,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 76
+  },
+  {
+   "tS": 1033,
+   "at": 1797216040572,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1034,
+   "at": 1797216041576,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1035,
+   "at": 1797216042580,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1036,
+   "at": 1797216043334,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1037,
+   "at": 1797216044338,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1038,
+   "at": 1797216045343,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1039,
+   "at": 1797216046348,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1040,
+   "at": 1797216047354,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1041,
+   "at": 1797216048359,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1042,
+   "at": 1797216049365,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1043,
+   "at": 1797216050371,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1044,
+   "at": 1797216051377,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1045,
+   "at": 1797216052383,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1046,
+   "at": 1797216053388,
+   "seg": 1,
+   "target": 158,
+   "powerW": 166,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1047,
+   "at": 1797216054394,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1048,
+   "at": 1797216055399,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1049,
+   "at": 1797216056406,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1050,
+   "at": 1797216057411,
+   "seg": 1,
+   "target": 158,
+   "powerW": 156,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1051,
+   "at": 1797216058417,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1052,
+   "at": 1797216059423,
+   "seg": 1,
+   "target": 158,
+   "powerW": 169,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1053,
+   "at": 1797216060428,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 77
+  },
+  {
+   "tS": 1054,
+   "at": 1797216061433,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1055,
+   "at": 1797216062439,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1056,
+   "at": 1797216063445,
+   "seg": 1,
+   "target": 158,
+   "powerW": 163,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1057,
+   "at": 1797216064450,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1058,
+   "at": 1797216065455,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1059,
+   "at": 1797216066460,
+   "seg": 1,
+   "target": 158,
+   "powerW": 160,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1060,
+   "at": 1797216067467,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1061,
+   "at": 1797216068473,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1062,
+   "at": 1797216069477,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1063,
+   "at": 1797216070482,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1064,
+   "at": 1797216071488,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1065,
+   "at": 1797216072494,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1066,
+   "at": 1797216073499,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1067,
+   "at": 1797216074503,
+   "seg": 1,
+   "target": 158,
+   "powerW": 165,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1068,
+   "at": 1797216075506,
+   "seg": 1,
+   "target": 158,
+   "powerW": 159,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1069,
+   "at": 1797216076509,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1070,
+   "at": 1797216077512,
+   "seg": 1,
+   "target": 158,
+   "powerW": 164,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1071,
+   "at": 1797216078516,
+   "seg": 1,
+   "target": 158,
+   "powerW": 161,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1072,
+   "at": 1797216079520,
+   "seg": 1,
+   "target": 158,
+   "powerW": 154,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1073,
+   "at": 1797216080524,
+   "seg": 1,
+   "target": 158,
+   "powerW": 155,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1074,
+   "at": 1797216081528,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1075,
+   "at": 1797216082532,
+   "seg": 1,
+   "target": 158,
+   "powerW": 158,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1076,
+   "at": 1797216083536,
+   "seg": 1,
+   "target": 158,
+   "powerW": 162,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1077,
+   "at": 1797216084541,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1078,
+   "at": 1797216085544,
+   "seg": 1,
+   "target": 158,
+   "powerW": 157,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1079,
+   "at": 1797216086548,
+   "seg": 1,
+   "target": 158,
+   "powerW": 150,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1080,
+   "at": 1797216087553,
+   "seg": 2,
+   "target": 99,
+   "powerW": 155,
+   "cadenceRpm": 79
+  },
+  {
+   "tS": 1081,
+   "at": 1797216088557,
+   "seg": 2,
+   "target": 99,
+   "powerW": 156,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1082,
+   "at": 1797216089561,
+   "seg": 2,
+   "target": 99,
+   "powerW": 146,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1083,
+   "at": 1797216090566,
+   "seg": 2,
+   "target": 99,
+   "powerW": 127,
+   "cadenceRpm": 78
+  },
+  {
+   "tS": 1084,
+   "at": 1797216091571,
+   "seg": 2,
+   "target": 99,
+   "powerW": 122,
+   "cadenceRpm": 80
+  },
+  {
+   "tS": 1085,
+   "at": 1797216092575,
+   "seg": 2,
+   "target": 99,
+   "powerW": 81,
+   "cadenceRpm": 81
+  },
+  {
+   "tS": 1086,
+   "at": 1797216093580,
+   "seg": 2,
+   "target": 99,
+   "powerW": 83,
+   "cadenceRpm": 54
+  },
+  {
+   "tS": 1087,
+   "at": 1797216094334,
+   "seg": 2,
+   "target": 99,
+   "powerW": 92,
+   "cadenceRpm": 49
+  },
+  {
+   "tS": 1088,
+   "at": 1797216095339,
+   "seg": 2,
+   "target": 99,
+   "powerW": 93,
+   "cadenceRpm": 47
+  },
+  {
+   "tS": 1089,
+   "at": 1797216096343,
+   "seg": 2,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 1090,
+   "at": 1797216097348,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 73
+  },
+  {
+   "tS": 1091,
+   "at": 1797216098354,
+   "seg": 2,
+   "target": 99,
+   "powerW": 108,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 1092,
+   "at": 1797216099360,
+   "seg": 2,
+   "target": 99,
+   "powerW": 102,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1093,
+   "at": 1797216100364,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1094,
+   "at": 1797216101371,
+   "seg": 2,
+   "target": 99,
+   "powerW": 94,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 1095,
+   "at": 1797216102377,
+   "seg": 2,
+   "target": 99,
+   "powerW": 94,
+   "cadenceRpm": 72
+  },
+  {
+   "tS": 1096,
+   "at": 1797216103383,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 1097,
+   "at": 1797216104388,
+   "seg": 2,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 1098,
+   "at": 1797216105395,
+   "seg": 2,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 1099,
+   "at": 1797216106401,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 71
+  },
+  {
+   "tS": 1100,
+   "at": 1797216107407,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1101,
+   "at": 1797216108412,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1102,
+   "at": 1797216109417,
+   "seg": 2,
+   "target": 99,
+   "powerW": 101,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1103,
+   "at": 1797216110423,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1104,
+   "at": 1797216111428,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1105,
+   "at": 1797216112433,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1106,
+   "at": 1797216113438,
+   "seg": 2,
+   "target": 99,
+   "powerW": 101,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1107,
+   "at": 1797216114444,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1108,
+   "at": 1797216115450,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1109,
+   "at": 1797216116456,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1110,
+   "at": 1797216117462,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1111,
+   "at": 1797216118467,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1112,
+   "at": 1797216119472,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1113,
+   "at": 1797216120479,
+   "seg": 2,
+   "target": 99,
+   "powerW": 101,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1114,
+   "at": 1797216121485,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1115,
+   "at": 1797216122491,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1116,
+   "at": 1797216123497,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1117,
+   "at": 1797216124501,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1118,
+   "at": 1797216125503,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1119,
+   "at": 1797216126506,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1120,
+   "at": 1797216127511,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 1121,
+   "at": 1797216128515,
+   "seg": 2,
+   "target": 99,
+   "powerW": 102,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1122,
+   "at": 1797216129519,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1123,
+   "at": 1797216130523,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1124,
+   "at": 1797216131527,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1125,
+   "at": 1797216132532,
+   "seg": 2,
+   "target": 99,
+   "powerW": 101,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1126,
+   "at": 1797216133537,
+   "seg": 2,
+   "target": 99,
+   "powerW": 104,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1127,
+   "at": 1797216134542,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1128,
+   "at": 1797216135547,
+   "seg": 2,
+   "target": 99,
+   "powerW": 98,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1129,
+   "at": 1797216136552,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1130,
+   "at": 1797216137557,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1131,
+   "at": 1797216138560,
+   "seg": 2,
+   "target": 99,
+   "powerW": 102,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1132,
+   "at": 1797216139564,
+   "seg": 2,
+   "target": 99,
+   "powerW": 102,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1133,
+   "at": 1797216140569,
+   "seg": 2,
+   "target": 99,
+   "powerW": 94,
+   "cadenceRpm": 70
+  },
+  {
+   "tS": 1134,
+   "at": 1797216141574,
+   "seg": 2,
+   "target": 99,
+   "powerW": 92,
+   "cadenceRpm": 69
+  },
+  {
+   "tS": 1135,
+   "at": 1797216142577,
+   "seg": 2,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1136,
+   "at": 1797216143581,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1137,
+   "at": 1797216144335,
+   "seg": 2,
+   "target": 99,
+   "powerW": 99,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1138,
+   "at": 1797216145339,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1139,
+   "at": 1797216146343,
+   "seg": 2,
+   "target": 99,
+   "powerW": 102,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1140,
+   "at": 1797216147348,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 68
+  },
+  {
+   "tS": 1141,
+   "at": 1797216148353,
+   "seg": 2,
+   "target": 99,
+   "powerW": 100,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1142,
+   "at": 1797216149358,
+   "seg": 2,
+   "target": 99,
+   "powerW": 97,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 1143,
+   "at": 1797216150364,
+   "seg": 2,
+   "target": 99,
+   "powerW": 94,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 1144,
+   "at": 1797216151369,
+   "seg": 2,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 1145,
+   "at": 1797216152375,
+   "seg": 2,
+   "target": 99,
+   "powerW": 96,
+   "cadenceRpm": 66
+  },
+  {
+   "tS": 1146,
+   "at": 1797216153381,
+   "seg": 2,
+   "target": 99,
+   "powerW": 76,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1147,
+   "at": 1797216154385,
+   "seg": 2,
+   "target": 94,
+   "powerW": 98,
+   "cadenceRpm": 67
+  },
+  {
+   "tS": 1148,
+   "at": 1797216155389,
+   "seg": 2,
+   "target": 89,
+   "powerW": 112,
+   "cadenceRpm": 64
+  },
+  {
+   "tS": 1149,
+   "at": 1797216156393,
+   "seg": 2,
+   "target": 89,
+   "powerW": 92,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 1320,
+   "at": 1797216156644,
+   "seg": 3,
+   "target": 143,
+   "powerW": 92,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 1800,
+   "at": 1797216157647,
+   "seg": 4,
+   "target": 89,
+   "powerW": 86,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 1801,
+   "at": 1797216158651,
+   "seg": 4,
+   "target": 89,
+   "powerW": 111,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 2040,
+   "at": 1797216158902,
+   "seg": 5,
+   "target": 143,
+   "powerW": 111,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 2520,
+   "at": 1797216159905,
+   "seg": 6,
+   "target": 97,
+   "powerW": 125,
+   "cadenceRpm": 58
+  },
+  {
+   "tS": 2521,
+   "at": 1797216160910,
+   "seg": 6,
+   "target": 97,
+   "powerW": 125,
+   "cadenceRpm": 57
+  },
+  {
+   "tS": 2522,
+   "at": 1797216161915,
+   "seg": 6,
+   "target": 97,
+   "powerW": 113,
+   "cadenceRpm": 57
+  },
+  {
+   "tS": 2523,
+   "at": 1797216162920,
+   "seg": 6,
+   "target": 97,
+   "powerW": 106,
+   "cadenceRpm": 58
+  },
+  {
+   "tS": 2524,
+   "at": 1797216163924,
+   "seg": 6,
+   "target": 97,
+   "powerW": 103,
+   "cadenceRpm": 59
+  },
+  {
+   "tS": 2525,
+   "at": 1797216164928,
+   "seg": 6,
+   "target": 97,
+   "powerW": 98,
+   "cadenceRpm": 60
+  },
+  {
+   "tS": 2526,
+   "at": 1797216165932,
+   "seg": 6,
+   "target": 97,
+   "powerW": 97,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 2527,
+   "at": 1797216166937,
+   "seg": 6,
+   "target": 97,
+   "powerW": 96,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 2528,
+   "at": 1797216167941,
+   "seg": 6,
+   "target": 97,
+   "powerW": 97,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2529,
+   "at": 1797216168945,
+   "seg": 6,
+   "target": 97,
+   "powerW": 98,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2530,
+   "at": 1797216169948,
+   "seg": 6,
+   "target": 97,
+   "powerW": 97,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2531,
+   "at": 1797216170953,
+   "seg": 6,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2532,
+   "at": 1797216171958,
+   "seg": 6,
+   "target": 96,
+   "powerW": 98,
+   "cadenceRpm": 61
+  },
+  {
+   "tS": 2533,
+   "at": 1797216172962,
+   "seg": 6,
+   "target": 96,
+   "powerW": 99,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2534,
+   "at": 1797216173966,
+   "seg": 6,
+   "target": 96,
+   "powerW": 101,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2535,
+   "at": 1797216174969,
+   "seg": 6,
+   "target": 96,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2536,
+   "at": 1797216175973,
+   "seg": 6,
+   "target": 96,
+   "powerW": 95,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2537,
+   "at": 1797216176978,
+   "seg": 6,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2538,
+   "at": 1797216177981,
+   "seg": 6,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2539,
+   "at": 1797216178986,
+   "seg": 6,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2540,
+   "at": 1797216179990,
+   "seg": 6,
+   "target": 96,
+   "powerW": 94,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2541,
+   "at": 1797216180993,
+   "seg": 6,
+   "target": 96,
+   "powerW": 95,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2542,
+   "at": 1797216181998,
+   "seg": 6,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2543,
+   "at": 1797216183002,
+   "seg": 6,
+   "target": 96,
+   "powerW": 96,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2544,
+   "at": 1797216184006,
+   "seg": 6,
+   "target": 96,
+   "powerW": 98,
+   "cadenceRpm": 63
+  },
+  {
+   "tS": 2545,
+   "at": 1797216185010,
+   "seg": 6,
+   "target": 96,
+   "powerW": 97,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2546,
+   "at": 1797216186014,
+   "seg": 6,
+   "target": 95,
+   "powerW": 95,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2547,
+   "at": 1797216187018,
+   "seg": 6,
+   "target": 95,
+   "powerW": 93,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2548,
+   "at": 1797216188023,
+   "seg": 6,
+   "target": 95,
+   "powerW": 95,
+   "cadenceRpm": 62
+  },
+  {
+   "tS": 2549,
+   "at": 1797216189028,
+   "seg": 6,
+   "target": 95,
+   "powerW": 92,
+   "cadenceRpm": 62
+  }
+ ]
+}

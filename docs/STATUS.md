@@ -112,7 +112,7 @@ the 17 Playwright tests pass on it.
 | M3 workouts, player, ride screen (`#/workouts`, `#/ride/<id>`) | done | |
 | Pre-ride extras: ride history (`#/rides`), FIT export, HR strap, interval sounds | done | pulled forward from post-MVP at the user's request |
 | Workout library: 33 built-ins with sources, category filter | done | structures only; no branded names or files |
-| M3 result: first real ride | **pending** | `docs/testing/tier3.md` |
+| M3 result: first real ride | **done** | 2026-12-13, Sweet spot 3×8 on Android, 20 min (warm-up, one 8-min block at 158 W, then ended); `captures/2026-12-13-android-sweet-spot/`. No drops. In the block: power within ±2.4 W of target on average (sd 3.9 W), cadence 80 ± 2 rpm |
 | Controls test on Android (Chrome 159, Android 10) | **works** | 2026-12-13, Endurance 45, 3.5 min with skips; `captures/2026-12-13-android-controls-test/`. All controls, pause and end worked; ramp felt smooth; beeps audible; screen stayed awake (but was touched often). FIT uploaded to Strava cleanly (3:28, 105 W avg, 139 W max, 66 rpm, 22 kJ; distance 0 as expected). Fixed after it: skipping no longer adds the skipped time to the ride clock |
 
 ## What we know about the rider's H3
@@ -196,6 +196,19 @@ docs/testing/   tier1 (probe), tier2 (bench), tier3 (first ride) instructions
   inside the tests. Not yet uploaded to Strava or Garmin for real.
 - Protocol code is written from specs and public notes (see `docs/references.md`). Nothing is copied from GPL/AGPL
   projects.
+
+## Ride feel: ERG "micro adjustments" (rider feedback 2026-12-13)
+
+The rider felt frequent small corrections holding the target. From the sweet-spot capture: the app's 10 s target
+re-sends cause no blips (error is the same right after a write as between writes). The corrections are the H3's
+own ERG loop: power errors swing back at a 2-3 s lag (autocorrelation −0.26), i.e. a mild ~5 s hunt of ±2-4 W,
+partly set off by cadence changes. FTMS has no setting for that loop's gain. Options:
+- [ ] Show power smoothed over 3 s on the ride screen (looks calmer; doesn't change the feel).
+- [ ] Try a block on the Wahoo path to see whether it feels different (same firmware loop, but maybe tuned
+      differently). Needs a path choice on the ride page.
+- [ ] "Soft ERG": drive the H3 in resistance or sim (slope) mode and adjust slowly from the app, on a 10-30 s
+      average, so the pedals feel like a flywheel/road and the average still lands on target. Needs an easy
+      capture of how the H3 responds to resistance levels first. Shares code with resistance mode and sim mode.
 
 ## Backlog: workouts left out of the library (to build later)
 
