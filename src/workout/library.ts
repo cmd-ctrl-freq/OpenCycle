@@ -25,6 +25,21 @@ function readJson<T>(key: string, fallback: T, s = store()): T {
   }
 }
 
+/** The trainer used last, per transport (so simulator rides never replace the real trainer). */
+export interface KnownTrainer { id: string; name?: string }
+const trainerKey = (kind: string) => `opencycle.trainer.${kind}`;
+
+export function loadKnownTrainer(kind: string, s = store()): KnownTrainer | undefined {
+  const t = readJson<KnownTrainer | undefined>(trainerKey(kind), undefined, s);
+  return t && typeof t.id === 'string' && t.id ? t : undefined;
+}
+
+export function saveKnownTrainer(kind: string, t: KnownTrainer | undefined, s = store()): void {
+  if (!s) return;
+  if (t) s.setItem(trainerKey(kind), JSON.stringify({ id: t.id, name: t.name }));
+  else (s as Store & { removeItem?(k: string): void }).removeItem?.(trainerKey(kind));
+}
+
 export function loadSettings(s = store()): Settings {
   return readJson<Settings>(SETTINGS_KEY, {}, s);
 }

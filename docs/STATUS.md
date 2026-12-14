@@ -364,5 +364,9 @@ Workouts and builder:
   20-min and 8-min FTP tests. Also left out: 30/15 (15-s recoveries are too short for the H3's ~3.5 s settling) and
   the ramp test (needs "until failure" and a result screen). The H3 has only been measured on small 35 W steps;
   30/30 and 40/20 step by 100+ W, so check how they feel before trusting them.
-- Not built yet: remembering the trainer (`navigator.bluetooth.getDevices`),
-  ride history export/import between browsers, sim/slope mode (post-MVP).
+- Remembering the trainer (built 2026-12-13, not yet tried on a real browser): after a ride connects, the trainer's
+  id is saved per transport (`opencycle.trainer.<kind>` in localStorage). Where `navigator.bluetooth.getDevices()`
+  exists, the ride page offers "Start with <name>" (listens up to 6 s for its advertisement, then connects; gives up
+  after 30 s) plus "Choose another trainer". Elsewhere it says the browser asks each time. getDevices() has long
+  been behind a Chrome flag; whether Chrome 159 on Android has it is unknown until the rider tries.
+- Not built yet: ride history export/import between browsers, sim/slope mode (post-MVP).

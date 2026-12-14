@@ -159,4 +159,36 @@ export class WebBluetoothTransport implements Transport {
     const d = await navigator.bluetooth.requestDevice(options);
     return new WebDevice(d);
   }
+  canRemember(): boolean {
+    return typeof navigator !== 'undefined' && typeof navigator.bluetooth?.getDevices === 'function';
+  }
+  async rememberedDevice(id: string): Promise<BleDevice | undefined> {
+    if (!this.canRemember()) return undefined;
+    const d = (await navigator.bluetooth.getDevices()).find((x) => x.id === id);
+    if (!d) return undefined;
+    await waitForAdvertisement(d, ADVERTISEMENT_WAIT_MS);
+    return new WebDevice(d);
+  }
+}
+
+/** How long to listen for a remembered trainer before trying to connect anyway. */
+export const ADVERTISEMENT_WAIT_MS = 6000;
+
+/**
+ * Chrome on desktop often can't connect to a device from getDevices() until it has seen it advertise in
+ * this session, so listen briefly first where the browser allows it. Best effort: on a timeout or without
+ * watchAdvertisements() the caller just tries to connect.
+ */
+async function waitForAdvertisement(d: BluetoothDevice, ms: number): Promise<void> {
+  if (typeof d.watchAdvertisements !== 'function') return;
+  const abort = new AbortController();
+  try {
+    await new Promise<void>((resolve) => {
+      const timer = setTimeout(resolve, ms);
+      d.addEventListener('advertisementreceived', () => { clearTimeout(timer); resolve(); }, { once: true });
+      d.watchAdvertisements({ signal: abort.signal }).catch(() => { clearTimeout(timer); resolve(); });
+    });
+  } finally {
+    abort.abort();
+  }
 }

@@ -52,6 +52,13 @@ export interface Transport {
   readonly kind: 'web-bluetooth' | 'sim' | 'replay' | 'capacitor';
   isAvailable(): Promise<boolean>;
   requestDevice(opts: RequestOptions): Promise<BleDevice>;
+  /**
+   * Whether this browser can hand back a device chosen in an earlier visit without showing the picker
+   * (Web Bluetooth `getDevices()`; not available in every Chrome).
+   */
+  canRemember(): boolean;
+  /** A device chosen before, by id, if the browser still allows access to it; undefined otherwise. */
+  rememberedDevice(id: string): Promise<BleDevice | undefined>;
 }
 
 export const NO_PROPS: CharProps = { read: false, write: false, writeWithoutResponse: false, notify: false, indicate: false };

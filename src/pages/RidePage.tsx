@@ -9,7 +9,7 @@ import { WorkoutPlayer, type RideSummary, type RideView } from '../ride/player';
 import { RideAutosaver, getRideStore } from '../ride/store';
 import { Beeper, cueDue } from '../ride/sounds';
 import { encodeRideFit } from '../export/fit';
-import { findWorkout, loadSettings, saveSettings } from '../workout/library';
+import { findWorkout, loadKnownTrainer, loadSettings, saveKnownTrainer, saveSettings, type KnownTrainer } from '../workout/library';
 import { describeSegment, formatClock, totalDurationS } from '../workout/timeline';
 import { useLeaveWarning } from '../ui/leaveWarning';
 import { useWakeLock } from '../ui/wakeLock';
@@ -29,6 +29,16 @@ const fmt = (x: number | undefined) => (x === undefined ? '–' : `${Math.round(
 const HR_STATE: Record<HrState, string> = { connecting: 'connecting…', ready: '', reconnecting: 'reconnecting…', lost: 'lost', closed: '' };
 
 
+/** How long a "Start with …" connection may take before we give up and suggest the list. */
+const KNOWN_CONNECT_TIMEOUT_MS = 30_000;
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`no connection after ${ms / 1000} s`)), ms);
+    p.then((v) => { clearTimeout(timer); resolve(v); }, (e) => { clearTimeout(timer); reject(e); });
+  });
+}
+
 /** Asks before closing the tab mid-ride. The ride is autosaved either way. */
 export function RidePage({ id }: { id: string }) {
   const workout = findWorkout(id);
@@ -44,6 +54,9 @@ export function RidePage({ id }: { id: string }) {
   const [hrError, setHrError] = useState<string>();
   const [saveNote, setSaveNote] = useState<string>();
   const [captureNote, setCaptureNote] = useState<string>();
+  /** The trainer used last in this browser; "Start with …" reconnects to it without the picker where supported. */
+  const [known, setKnown] = useState<KnownTrainer | undefined>(() => loadKnownTrainer(getTransport().kind));
+  const [connectingKnown, setConnectingKnown] = useState(false);
   const playerRef = useRef<WorkoutPlayer | undefined>(undefined);
   const sessionRef = useRef<TrainerSession | undefined>(undefined);
   const recRef = useRef<CaptureRecorder | undefined>(undefined);
@@ -135,7 +148,7 @@ export function RidePage({ id }: { id: string }) {
     }
   }
 
-  async function start() {
+  async function start(useKnown = false) {
     setError(undefined);
     beeper.current.unlock();
     const transport = getTransport();
@@ -143,15 +156,30 @@ export function RidePage({ id }: { id: string }) {
     recRef.current = rec;
     rec.log(`workout "${workout!.name}" (${workout!.id}), ftp ${ftpW} W`);
     setPhase('connecting');
+    setConnectingKnown(useKnown);
     let session: TrainerSession;
     try {
-      const raw = await transport.requestDevice({ optionalServices: ALL_OPTIONAL_SERVICES, acceptAllDevices: true });
+      let raw;
+      if (useKnown && known) {
+        rec.log(`reconnecting to the known trainer ${known.name ?? known.id}`);
+        raw = await transport.rememberedDevice(known.id);
+        if (!raw) throw new Error('KnownTrainerUnavailable: this browser no longer has access to it');
+      } else {
+        raw = await transport.requestDevice({ optionalServices: ALL_OPTIONAL_SERVICES, acceptAllDevices: true });
+      }
       session = new TrainerSession(recordDevice(raw, rec), { log: (m) => rec.log(m) });
       sessionRef.current = session;
-      await session.open();
+      // A known trainer that's off or out of range can leave the connect hanging: give up and offer the list.
+      await (useKnown ? withTimeout(session.open(), KNOWN_CONNECT_TIMEOUT_MS) : session.open());
+      const remembered = { id: raw.id, name: raw.name ?? session.info.name };
+      saveKnownTrainer(transport.kind, remembered);
+      setKnown(remembered);
     } catch (e) {
       rec.error(String(e));
-      setError(/NotFoundError/.test(String(e)) ? 'No trainer chosen. Make sure no other app is connected to it, then retry.' : String(e));
+      const name = known?.name ?? 'the trainer';
+      setError(useKnown
+        ? `Couldn't reconnect to ${name} by itself (${String(e).replace(/^Error: /, '')}). Make sure it's awake and no other app is connected, then try again, or press "Choose another trainer".`
+        : /NotFoundError/.test(String(e)) ? 'No trainer chosen. Make sure no other app is connected to it, then retry.' : String(e));
       setPhase('ready');
       await sessionRef.current?.close(false);
       return;
@@ -185,6 +213,9 @@ export function RidePage({ id }: { id: string }) {
     <span class="muted"> · HR {hrRef.current?.name ?? ''} {HR_STATE[hrState]}</span>
   );
 
+  const canQuickStart = !!known && getTransport().canRemember();
+  const knownName = known?.name ?? 'your trainer';
+
   if (phase === 'ready' || phase === 'connecting') {
     return (
       <div class="panel">
@@ -198,12 +229,26 @@ export function RidePage({ id }: { id: string }) {
         </ul>
         <p class="muted">The workout starts when you're spinning (50+ rpm). If your cadence drops, the brake lets go and picks up again when you spin.</p>
         <div class="row">
-          <button class="primary" onClick={start} disabled={phase === 'connecting'}>
-            {phase === 'connecting' ? 'Choose the trainer…' : 'Connect trainer & start'}
-          </button>
+          {canQuickStart ? (
+            <>
+              <button class="primary" onClick={() => start(true)} disabled={phase === 'connecting'}>
+                {phase === 'connecting' && connectingKnown ? `Connecting to ${knownName}…` : `Start with ${knownName}`}
+              </button>
+              <button onClick={() => start(false)} disabled={phase === 'connecting'}>
+                {phase === 'connecting' && !connectingKnown ? 'Choose the trainer…' : 'Choose another trainer'}
+              </button>
+            </>
+          ) : (
+            <button class="primary" onClick={() => start(false)} disabled={phase === 'connecting'}>
+              {phase === 'connecting' ? 'Choose the trainer…' : 'Connect trainer & start'}
+            </button>
+          )}
           <button onClick={connectHr} disabled={hrState === 'connecting'}>{hrState === 'ready' ? 'Change heart rate strap' : 'Connect heart rate (optional)'}</button>
           <button onClick={toggleSounds} aria-pressed={sounds}>{sounds ? 'Sounds on' : 'Sounds off'}</button>
         </div>
+        {known && !canQuickStart && (
+          <p class="muted" data-testid="no-remember">This browser can't reconnect to a trainer it has used before, so pick it from the list each time.</p>
+        )}
         {error && <p class="bad">{error}</p>}
         {hrError && <p class="bad">{hrError}</p>}
       </div>

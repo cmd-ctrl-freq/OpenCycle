@@ -323,4 +323,8 @@ export class SimTransport implements Transport {
   async requestDevice(opts: RequestOptions): Promise<BleDevice> {
     return opts.services?.includes(SVC.heartRate) ? this.hr : this.trainer;
   }
+  canRemember() { return true; }
+  async rememberedDevice(id: string): Promise<BleDevice | undefined> {
+    return [this.trainer, this.hr].find((d) => d.id === id);
+  }
 }
