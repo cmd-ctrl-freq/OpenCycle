@@ -102,6 +102,7 @@ the tab is closed (only when leaving through the app), and the player ignores a 
 | Pre-ride extras: ride history (`#/rides`), FIT export, HR strap, interval sounds | done | pulled forward from post-MVP at the user's request |
 | Workout library: 33 built-ins with sources, category filter | done | structures only; no branded names or files |
 | M3 result: first real ride | **pending** | `docs/testing/tier3.md` |
+| Controls test on Android (Chrome 159, Android 10) | **works** | 2026-12-13, Endurance 45, 3.5 min with skips; `captures/2026-12-13-android-controls-test/` |
 
 ## What we know about the rider's H3
 
@@ -304,6 +305,8 @@ Fixed overnight 2026-12-13/14: see "Overnight work" above.
 Probe and bench test:
 
 Rides and storage:
+- [ ] The end screen and Rides page show the workout position as "Time", so skipping inflates it: the 3.5-min
+      controls test showed 35:06. The FIT file is right (real wall-clock time). Store and show the ridden time.
 - [ ] Background-tab throttling (tab hidden 5+ min) may make the clock jump ~60 s per tick, skipping short
       intervals and leaving gaps the FIT encoder counts as pauses (speculative; depends on Chrome's rules for a
       page with an active Bluetooth connection).
